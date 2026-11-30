@@ -388,6 +388,7 @@
     <string name="rule_quotient">regla del cociente</string>
     <string name="rule_trig">regla trigonométrica</string>
     <string name="rule_substitution">sustitución</string>
+    <string name="app_name">Nibras Fórmulas y Calculadora</string>
     <string name="nav_calculator">Calculadora</string>
     <string name="nav_math">Matemáticas</string>
     <string name="nav_physics">Física</string>
@@ -817,7 +818,7 @@
     <string name="premium_dev">En esta versión todas las funciones Premium están desbloqueadas.</string>
     <string name="premium_locked">Esta es una función Premium</string>
     <string name="pdf_saved">PDF creado</string>
-    <string name="pdf_footer">Creado con Nibras Math &amp; Physics</string>
+    <string name="pdf_footer">Creado con Nibras Fórmulas y Calculadora</string>
     <string name="fig_live">Figura (se actualiza en vivo)</string>
     <string name="fig_adjust">Ajusta con los controles</string>
     <string name="home_tools">Herramientas</string>

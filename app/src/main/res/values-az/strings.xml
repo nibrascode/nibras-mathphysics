@@ -388,6 +388,7 @@
     <string name="rule_quotient">qismət qaydası</string>
     <string name="rule_trig">triqonometrik qayda</string>
     <string name="rule_substitution">əvəzetmə</string>
+    <string name="app_name">Nibras Düsturlar Kalkulyator</string>
     <string name="nav_calculator">Kalkulyator</string>
     <string name="nav_math">Riyaziyyat</string>
     <string name="nav_physics">Fizika</string>
@@ -817,7 +818,7 @@
     <string name="premium_dev">Bu versiyada bütün Premium funksiyalar açıqdır.</string>
     <string name="premium_locked">Bu Premium funksiyadır</string>
     <string name="pdf_saved">PDF yaradıldı</string>
-    <string name="pdf_footer">Nibras Math &amp; Physics ilə yaradılıb</string>
+    <string name="pdf_footer">Nibras Düsturlar Kalkulyator ilə yaradılıb</string>
     <string name="fig_live">Şəkil (canlı yenilənir)</string>
     <string name="fig_adjust">Sürgülərlə tənzimləyin</string>
     <string name="home_tools">Alətlər</string>

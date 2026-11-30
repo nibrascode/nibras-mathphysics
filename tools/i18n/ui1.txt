@@ -1,4 +1,5 @@
 # key|en|az|ar|tr|ru|fr|de|es|pt|id|ur
+app_name|Nibras Formulas & Calculator|Nibras Düsturlar Kalkulyator|Nibras صيغ الرياضيات والفيزياء|Nibras Formül Hesap Makinesi|Nibras Формулы и Калькулятор|Nibras Formules Calculatrice|Nibras Formeln & Rechner|Nibras Fórmulas y Calculadora|Nibras Fórmulas e Calculadora|Nibras Rumus & Kalkulator|Nibras فارمولے اور کیلکولیٹر
 nav_calculator|Calculator|Kalkulyator|الآلة الحاسبة|Hesap makinesi|Калькулятор|Calculatrice|Rechner|Calculadora|Calculadora|Kalkulator|کیلکولیٹر
 nav_math|Math|Riyaziyyat|الرياضيات|Matematik|Математика|Maths|Mathe|Matemáticas|Matemática|Matematika|ریاضی
 nav_physics|Physics|Fizika|الفيزياء|Fizik|Физика|Physique|Physik|Física|Física|Fisika|طبیعیات

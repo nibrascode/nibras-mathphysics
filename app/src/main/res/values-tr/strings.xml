@@ -388,6 +388,7 @@
     <string name="rule_quotient">bölüm kuralı</string>
     <string name="rule_trig">trigonometrik kural</string>
     <string name="rule_substitution">değişken değiştirme</string>
+    <string name="app_name">Nibras Formül Hesap Makinesi</string>
     <string name="nav_calculator">Hesap makinesi</string>
     <string name="nav_math">Matematik</string>
     <string name="nav_physics">Fizik</string>
@@ -817,7 +818,7 @@
     <string name="premium_dev">Bu sürümde tüm Premium özellikler açık.</string>
     <string name="premium_locked">Bu bir Premium özelliktir</string>
     <string name="pdf_saved">PDF oluşturuldu</string>
-    <string name="pdf_footer">Nibras Math &amp; Physics ile oluşturuldu</string>
+    <string name="pdf_footer">Nibras Formül Hesap Makinesi ile oluşturuldu</string>
     <string name="fig_live">Şekil (canlı güncellenir)</string>
     <string name="fig_adjust">Kaydırıcılarla ayarlayın</string>
     <string name="home_tools">Araçlar</string>

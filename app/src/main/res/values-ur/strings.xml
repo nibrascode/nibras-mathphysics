@@ -388,6 +388,7 @@
     <string name="rule_quotient">حاصل تقسیم کا اصول</string>
     <string name="rule_trig">مثلثیاتی اصول</string>
     <string name="rule_substitution">تعویض</string>
+    <string name="app_name">Nibras فارمولے اور کیلکولیٹر</string>
     <string name="nav_calculator">کیلکولیٹر</string>
     <string name="nav_math">ریاضی</string>
     <string name="nav_physics">طبیعیات</string>
@@ -817,7 +818,7 @@
     <string name="premium_dev">اس ورژن میں تمام پریمیم فیچرز کھلے ہیں۔</string>
     <string name="premium_locked">یہ پریمیم فیچر ہے</string>
     <string name="pdf_saved">PDF بن گیا</string>
-    <string name="pdf_footer">Nibras Math &amp; Physics سے بنایا گیا</string>
+    <string name="pdf_footer">Nibras فارمولے اور کیلکولیٹر سے بنایا گیا</string>
     <string name="fig_live">شکل (فوری اپ ڈیٹ)</string>
     <string name="fig_adjust">سلائیڈر سے ایڈجسٹ کریں</string>
     <string name="home_tools">ٹولز</string>

@@ -388,6 +388,7 @@
     <string name="rule_quotient">правило частного</string>
     <string name="rule_trig">тригонометрическое правило</string>
     <string name="rule_substitution">замена переменной</string>
+    <string name="app_name">Nibras Формулы и Калькулятор</string>
     <string name="nav_calculator">Калькулятор</string>
     <string name="nav_math">Математика</string>
     <string name="nav_physics">Физика</string>
@@ -817,7 +818,7 @@
     <string name="premium_dev">В этой сборке все функции Премиум открыты.</string>
     <string name="premium_locked">Это функция Премиум</string>
     <string name="pdf_saved">PDF создан</string>
-    <string name="pdf_footer">Создано в Nibras Math &amp; Physics</string>
+    <string name="pdf_footer">Создано в Nibras Формулы и Калькулятор</string>
     <string name="fig_live">Рисунок (обновляется сразу)</string>
     <string name="fig_adjust">Меняйте ползунками</string>
     <string name="home_tools">Инструменты</string>

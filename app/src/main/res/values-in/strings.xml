@@ -388,6 +388,7 @@
     <string name="rule_quotient">aturan pembagian</string>
     <string name="rule_trig">aturan trigonometri</string>
     <string name="rule_substitution">substitusi</string>
+    <string name="app_name">Nibras Rumus &amp; Kalkulator</string>
     <string name="nav_calculator">Kalkulator</string>
     <string name="nav_math">Matematika</string>
     <string name="nav_physics">Fisika</string>
@@ -817,7 +818,7 @@
     <string name="premium_dev">Semua fitur Premium terbuka di versi ini.</string>
     <string name="premium_locked">Ini fitur Premium</string>
     <string name="pdf_saved">PDF dibuat</string>
-    <string name="pdf_footer">Dibuat dengan Nibras Math &amp; Physics</string>
+    <string name="pdf_footer">Dibuat dengan Nibras Rumus &amp; Kalkulator</string>
     <string name="fig_live">Gambar (diperbarui langsung)</string>
     <string name="fig_adjust">Atur dengan slider</string>
     <string name="home_tools">Alat</string>

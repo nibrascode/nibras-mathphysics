@@ -388,6 +388,7 @@
     <string name="rule_quotient">قاعدة القسمة</string>
     <string name="rule_trig">قاعدة مثلثية</string>
     <string name="rule_substitution">التعويض</string>
+    <string name="app_name">Nibras صيغ الرياضيات والفيزياء</string>
     <string name="nav_calculator">الآلة الحاسبة</string>
     <string name="nav_math">الرياضيات</string>
     <string name="nav_physics">الفيزياء</string>
@@ -817,7 +818,7 @@
     <string name="premium_dev">جميع ميزات بريميوم مفتوحة في هذا الإصدار.</string>
     <string name="premium_locked">هذه ميزة بريميوم</string>
     <string name="pdf_saved">تم إنشاء PDF</string>
-    <string name="pdf_footer">أُنشئ بواسطة Nibras Math &amp; Physics</string>
+    <string name="pdf_footer">أُنشئ بواسطة Nibras صيغ الرياضيات والفيزياء</string>
     <string name="fig_live">الشكل (يتحدّث مباشرة)</string>
     <string name="fig_adjust">اضبط بالمنزلقات</string>
     <string name="home_tools">الأدوات</string>

@@ -1,4 +1,4 @@
-# Nibras Math & Physics
+# Nibras Formulas & Calculator
 
 This is a native Android app (Kotlin, Jetpack Compose, Material 3) for offline mathematics and physics. It was developed by **Nibras Code**.
 - Package: `com.nibrascode.mathphysics`. The debug build uses the suffix `.debug`.
@@ -19,7 +19,7 @@ This is a native Android app (Kotlin, Jetpack Compose, Material 3) for offline m
 | Scanner | Take a photo with the system camera or pick an image. Then rotate, crop with draggable corners, and run **ML Kit Text Recognition (bundled model, on-device, offline)**. The recognised text is editable and can be sent to the equation solver or the simplifier. |
 | Storage | Room (history and custom constants) and DataStore (theme, angle unit, precision, memory, premium flag). |
 | Export | PDF export of any result with steps (Android `PdfDocument`, RTL-aware), shared via FileProvider. |
-| Languages | en, az, ar, tr, ru, fr, de, es, pt, id (`values-in`) and ur. The app has 853 strings per locale. It supports RTL for Arabic and Urdu, while math notation is always shown LTR. The in-app language picker uses per-app locales (AppCompat). |
+| Languages | en, az, ar, tr, ru, fr, de, es, pt, id (`values-in`) and ur. The app has 854 strings per locale. It supports RTL for Arabic and Urdu, while math notation is always shown LTR. The in-app language picker uses per-app locales (AppCompat). |
 
 ## Build
 ```
