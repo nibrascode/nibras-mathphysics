@@ -76,7 +76,8 @@ android {
     // The AAB is unaffected: Google Play delivers only the ABI a device needs.
     splits {
         abi {
-            isEnable = true
+            // AGP cannot shrink resources for split APKs and a bundle in one invocation, so splits are off for bundle tasks.
+            isEnable = gradle.startParameter.taskNames.none { it.contains("bundle", ignoreCase = true) }
             reset()
             include("arm64-v8a", "armeabi-v7a", "x86_64")
             isUniversalApk = true
