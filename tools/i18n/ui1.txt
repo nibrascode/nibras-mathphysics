@@ -1,0 +1,120 @@
+# key|en|az|ar|tr|ru|fr|de|es|pt|id|ur
+nav_calculator|Calculator|Kalkulyator|الآلة الحاسبة|Hesap makinesi|Калькулятор|Calculatrice|Rechner|Calculadora|Calculadora|Kalkulator|کیلکولیٹر
+nav_math|Math|Riyaziyyat|الرياضيات|Matematik|Математика|Maths|Mathe|Matemáticas|Matemática|Matematika|ریاضی
+nav_physics|Physics|Fizika|الفيزياء|Fizik|Физика|Physique|Physik|Física|Física|Fisika|طبیعیات
+nav_graph|Graph|Qrafik|الرسم البياني|Grafik|График|Graphique|Graph|Gráfica|Gráfico|Grafik|گراف
+nav_more|More|Digər|المزيد|Diğer|Ещё|Plus|Mehr|Más|Mais|Lainnya|مزید
+action_solve|Solve|Həll et|حل|Çöz|Решить|Résoudre|Lösen|Resolver|Resolver|Selesaikan|حل کریں
+action_calculate|Calculate|Hesabla|احسب|Hesapla|Вычислить|Calculer|Berechnen|Calcular|Calcular|Hitung|حساب کریں
+action_clear|Clear|Təmizlə|مسح|Temizle|Очистить|Effacer|Löschen|Borrar|Limpar|Hapus|صاف کریں
+action_copy|Copy|Kopyala|نسخ|Kopyala|Копировать|Copier|Kopieren|Copiar|Copiar|Salin|کاپی کریں
+action_share|Share|Paylaş|مشاركة|Paylaş|Поделиться|Partager|Teilen|Compartir|Compartilhar|Bagikan|شیئر کریں
+action_export_pdf|Export PDF|PDF ixrac et|تصدير PDF|PDF olarak dışa aktar|Экспорт в PDF|Exporter en PDF|Als PDF exportieren|Exportar PDF|Exportar PDF|Ekspor PDF|PDF برآمد کریں
+action_save|Save|Yadda saxla|حفظ|Kaydet|Сохранить|Enregistrer|Speichern|Guardar|Salvar|Simpan|محفوظ کریں
+action_delete|Delete|Sil|حذف|Sil|Удалить|Supprimer|Löschen|Eliminar|Excluir|Hapus|حذف کریں
+action_cancel|Cancel|Ləğv et|إلغاء|İptal|Отмена|Annuler|Abbrechen|Cancelar|Cancelar|Batal|منسوخ کریں
+action_ok|OK|OK|حسنًا|Tamam|ОК|OK|OK|Aceptar|OK|OK|ٹھیک ہے
+action_back|Back|Geri|رجوع|Geri|Назад|Retour|Zurück|Atrás|Voltar|Kembali|واپس
+action_add|Add|Əlavə et|إضافة|Ekle|Добавить|Ajouter|Hinzufügen|Añadir|Adicionar|Tambah|شامل کریں
+action_use|Use|İstifadə et|استخدام|Kullan|Использовать|Utiliser|Verwenden|Usar|Usar|Gunakan|استعمال کریں
+action_swap|Swap|Yerini dəyiş|تبديل|Yer değiştir|Поменять|Inverser|Tauschen|Intercambiar|Trocar|Tukar|تبادلہ
+action_start|Start|Başla|ابدأ|Başlat|Старт|Démarrer|Start|Iniciar|Iniciar|Mulai|شروع کریں
+action_pause|Pause|Fasilə|إيقاف مؤقت|Duraklat|Пауза|Pause|Pause|Pausa|Pausar|Jeda|روکیں
+action_reset|Reset|Sıfırla|إعادة ضبط|Sıfırla|Сбросить|Réinitialiser|Zurücksetzen|Restablecer|Redefinir|Atur ulang|ری سیٹ
+action_plot|Plot|Qur|ارسم|Çiz|Построить|Tracer|Zeichnen|Graficar|Plotar|Plot|پلاٹ کریں
+action_convert|Convert|Çevir|تحويل|Dönüştür|Перевести|Convertir|Umrechnen|Convertir|Converter|Konversi|تبدیل کریں
+copied|Copied|Kopyalandı|تم النسخ|Kopyalandı|Скопировано|Copié|Kopiert|Copiado|Copiado|Disalin|کاپی ہو گیا
+label_result|Result|Nəticə|النتيجة|Sonuç|Результат|Résultat|Ergebnis|Resultado|Resultado|Hasil|نتیجہ
+label_results|Results|Nəticələr|النتائج|Sonuçlar|Результаты|Résultats|Ergebnisse|Resultados|Resultados|Hasil|نتائج
+label_steps|Step-by-step solution|Addım-addım həll|الحل خطوة بخطوة|Adım adım çözüm|Пошаговое решение|Solution détaillée|Lösungsweg|Solución paso a paso|Solução passo a passo|Penyelesaian langkah demi langkah|مرحلہ وار حل
+label_exact|Exact|Dəqiq|دقيق|Kesin|Точно|Exact|Exakt|Exacto|Exato|Eksak|بالکل درست
+label_approx|Approximate|Təqribi|تقريبي|Yaklaşık|Приближённо|Approché|Näherung|Aproximado|Aproximado|Hampiran|تقریبی
+label_solutions|Solutions|Həllər|الحلول|Çözümler|Решения|Solutions|Lösungen|Soluciones|Soluções|Solusi|حل
+label_rejected|Rejected candidates|Rədd edilmiş namizədlər|الحلول المرفوضة|Reddedilen adaylar|Отброшенные кандидаты|Candidats rejetés|Verworfene Kandidaten|Candidatos rechazados|Candidatos rejeitados|Kandidat yang ditolak|مسترد امیدوار
+label_no_real|No real solutions|Həqiqi həll yoxdur|لا توجد حلول حقيقية|Gerçek çözüm yok|Нет действительных решений|Aucune solution réelle|Keine reellen Lösungen|No hay soluciones reales|Sem soluções reais|Tidak ada solusi real|کوئی حقیقی حل نہیں
+label_all_real|Every real number is a solution|İstənilən həqiqi ədəd həlldir|كل عدد حقيقي حل|Her gerçek sayı bir çözümdür|Любое действительное число — решение|Tout réel est solution|Jede reelle Zahl ist Lösung|Todo número real es solución|Todo número real é solução|Setiap bilangan real adalah solusi|ہر حقیقی عدد حل ہے
+label_no_solution|No solution|Həll yoxdur|لا يوجد حل|Çözüm yok|Нет решений|Aucune solution|Keine Lösung|Sin solución|Sem solução|Tidak ada solusi|کوئی حل نہیں
+label_variable|Variable|Dəyişən|المتغير|Değişken|Переменная|Variable|Variable|Variable|Variável|Variabel|متغیر
+label_solve_for|Solve for|Nəyə görə həll edilsin|حل بالنسبة إلى|Şuna göre çöz|Найти|Résoudre pour|Auflösen nach|Despejar|Resolver para|Selesaikan untuk|کس کے لیے حل کریں
+label_unknown|Unknown|Məchul|المجهول|Bilinmeyen|Неизвестное|Inconnue|Unbekannte|Incógnita|Incógnita|Yang dicari|نامعلوم
+label_known_values|Known values|Məlum qiymətlər|القيم المعلومة|Bilinen değerler|Известные значения|Valeurs connues|Bekannte Werte|Valores conocidos|Valores conhecidos|Nilai yang diketahui|معلوم قدریں
+label_value|Value|Qiymət|القيمة|Değer|Значение|Valeur|Wert|Valor|Valor|Nilai|قدر
+label_unit|Unit|Vahid|الوحدة|Birim|Единица|Unité|Einheit|Unidad|Unidade|Satuan|اکائی
+label_from|From|Haradan|من|Kaynak|Из|De|Von|De|De|Dari|سے
+label_to|To|Haraya|إلى|Hedef|В|Vers|Nach|A|Para|Ke|تک
+label_search|Search|Axtar|بحث|Ara|Поиск|Rechercher|Suchen|Buscar|Pesquisar|Cari|تلاش
+label_no_results|Nothing found|Heç nə tapılmadı|لم يُعثر على شيء|Hiçbir şey bulunamadı|Ничего не найдено|Aucun résultat|Nichts gefunden|No se encontró nada|Nada encontrado|Tidak ditemukan|کچھ نہیں ملا
+label_explanation|Simple explanation|Sadə izah|شرح مبسط|Basit açıklama|Простое объяснение|Explication simple|Einfache Erklärung|Explicación sencilla|Explicação simples|Penjelasan sederhana|آسان وضاحت
+label_formula|Formula|Düstur|القانون|Formül|Формула|Formule|Formel|Fórmula|Fórmula|Rumus|فارمولا
+label_formulas|Formulas|Düsturlar|القوانين|Formüller|Формулы|Formules|Formeln|Fórmulas|Fórmulas|Rumus|فارمولے
+label_rearranged|Rearranged formula|Çevrilmiş düstur|القانون بعد إعادة الترتيب|Düzenlenmiş formül|Преобразованная формула|Formule réarrangée|Umgestellte Formel|Fórmula despejada|Fórmula reorganizada|Rumus yang disusun ulang|ترتیب دیا گیا فارمولا
+label_dimension_ok|Units and dimensions are consistent|Vahidlər və ölçülər uyğundur|الوحدات والأبعاد متسقة|Birimler ve boyutlar tutarlı|Единицы и размерности согласованы|Unités et dimensions cohérentes|Einheiten und Dimensionen stimmen|Unidades y dimensiones coherentes|Unidades e dimensões consistentes|Satuan dan dimensi konsisten|اکائیاں اور ابعاد ہم آہنگ ہیں
+label_premium|Premium|Premium|بريميوم|Premium|Премиум|Premium|Premium|Premium|Premium|Premium|پریمیم
+label_constants_used|Constants used|İstifadə olunan sabitlər|الثوابت المستخدمة|Kullanılan sabitler|Использованные константы|Constantes utilisées|Verwendete Konstanten|Constantes usadas|Constantes usadas|Konstanta yang dipakai|استعمال شدہ مستقل
+label_input|Input|Giriş|الإدخال|Girdi|Ввод|Entrée|Eingabe|Entrada|Entrada|Masukan|ان پٹ
+label_error|Error|Xəta|خطأ|Hata|Ошибка|Erreur|Fehler|Error|Erro|Galat|خرابی
+label_optional|optional|istəyə bağlı|اختياري|isteğe bağlı|необязательно|facultatif|optional|opcional|opcional|opsional|اختیاری
+expl_found|%1$s was found from the formula %2$s using the values you entered.|%1$s daxil etdiyiniz qiymətlərlə %2$s düsturundan tapıldı.|حُسب %1$s من القانون %2$s باستخدام القيم التي أدخلتها.|%1$s, girdiğiniz değerlerle %2$s formülünden bulundu.|%1$s найдено по формуле %2$s из введённых значений.|%1$s a été obtenu par la formule %2$s avec vos valeurs.|%1$s wurde mit der Formel %2$s aus deinen Werten berechnet.|%1$s se obtuvo con la fórmula %2$s y los valores introducidos.|%1$s foi obtido pela fórmula %2$s com os valores informados.|%1$s diperoleh dari rumus %2$s dengan nilai yang Anda masukkan.|%1$s آپ کی درج کردہ قدروں سے فارمولے %2$s کے ذریعے معلوم کیا گیا۔
+expl_doubling|If %1$s is doubled, the result becomes %2$s times as large.|%1$s iki dəfə artarsa, nəticə %2$s dəfə dəyişir.|إذا ضوعف %1$s تصبح النتيجة %2$s ضعفًا.|%1$s iki katına çıkarsa sonuç %2$s katı olur.|Если удвоить %1$s, результат изменится в %2$s раз.|Si %1$s double, le résultat est multiplié par %2$s.|Verdoppelt man %1$s, wird das Ergebnis %2$s-mal so groß.|Si %1$s se duplica, el resultado se multiplica por %2$s.|Se %1$s dobrar, o resultado fica %2$s vezes maior.|Jika %1$s digandakan, hasilnya menjadi %2$s kali.|اگر %1$s دگنا ہو تو نتیجہ %2$s گنا ہو جاتا ہے۔
+expl_no_effect|%1$s does not affect the result.|%1$s nəticəyə təsir etmir.|لا يؤثر %1$s في النتيجة.|%1$s sonucu etkilemez.|%1$s не влияет на результат.|%1$s n’influence pas le résultat.|%1$s hat keinen Einfluss auf das Ergebnis.|%1$s no afecta al resultado.|%1$s não afeta o resultado.|%1$s tidak memengaruhi hasil.|%1$s نتیجے پر اثر نہیں ڈالتا۔
+expl_approx|The value was found numerically, so it is an approximation.|Qiymət ədədi üsulla tapıldı, ona görə təqribidir.|وُجدت القيمة عدديًا، لذا فهي تقريبية.|Değer sayısal olarak bulundu, bu yüzden yaklaşıktır.|Значение найдено численно, поэтому оно приближённое.|La valeur a été trouvée numériquement : c’est une approximation.|Der Wert wurde numerisch bestimmt und ist eine Näherung.|El valor se halló numéricamente, así que es aproximado.|O valor foi obtido numericamente, então é aproximado.|Nilai ditemukan secara numerik, jadi merupakan hampiran.|یہ قدر عددی طریقے سے ملی، اس لیے تقریبی ہے۔
+expl_multi|More than one value satisfies the formula; all valid ones are listed.|Düsturu birdən çox qiymət ödəyir; bütün uyğun olanlar göstərilir.|أكثر من قيمة تحقق القانون؛ عُرضت جميع القيم الصالحة.|Formülü birden fazla değer sağlıyor; geçerli olanların hepsi listelendi.|Формуле удовлетворяет несколько значений; показаны все допустимые.|Plusieurs valeurs vérifient la formule ; toutes les valeurs valides sont listées.|Mehrere Werte erfüllen die Formel; alle gültigen werden gezeigt.|Varios valores cumplen la fórmula; se muestran todos los válidos.|Mais de um valor satisfaz a fórmula; todos os válidos são listados.|Lebih dari satu nilai memenuhi rumus; semua yang valid ditampilkan.|ایک سے زیادہ قدریں فارمولے کو پورا کرتی ہیں؛ تمام درست قدریں دکھائی گئی ہیں۔
+calc_standard|Standard|Standart|قياسي|Standart|Обычный|Standard|Standard|Estándar|Padrão|Standar|معیاری
+calc_scientific|Scientific|Elmi|علمي|Bilimsel|Инженерный|Scientifique|Wissenschaftlich|Científica|Científica|Ilmiah|سائنسی
+calc_programmer|Programmer|Proqramçı|المبرمج|Programcı|Программист|Programmeur|Programmierer|Programador|Programador|Pemrogram|پروگرامر
+calc_fraction|Fractions|Kəsrlər|الكسور|Kesirler|Дроби|Fractions|Brüche|Fracciones|Frações|Pecahan|کسور
+calc_complex|Complex|Kompleks|مركب|Karmaşık|Комплексный|Complexe|Komplex|Complejo|Complexo|Kompleks|مختلط
+calc_history|History|Tarixçə|السجل|Geçmiş|История|Historique|Verlauf|Historial|Histórico|Riwayat|تاریخچہ
+calc_memory|Memory|Yaddaş|الذاكرة|Bellek|Память|Mémoire|Speicher|Memoria|Memória|Memori|میموری
+calc_constants|Constants|Sabitlər|الثوابت|Sabitler|Константы|Constantes|Konstanten|Constantes|Constantes|Konstanta|مستقل
+calc_my_constants|My constants|Mənim sabitlərim|ثوابتي|Sabitlerim|Мои константы|Mes constantes|Meine Konstanten|Mis constantes|Minhas constantes|Konstanta saya|میرے مستقل
+calc_add_constant|Add constant|Sabit əlavə et|إضافة ثابت|Sabit ekle|Добавить константу|Ajouter une constante|Konstante hinzufügen|Añadir constante|Adicionar constante|Tambah konstanta|مستقل شامل کریں
+calc_constant_name|Name (letters only)|Ad (yalnız hərflər)|الاسم (حروف فقط)|Ad (yalnızca harf)|Имя (только буквы)|Nom (lettres uniquement)|Name (nur Buchstaben)|Nombre (solo letras)|Nome (apenas letras)|Nama (huruf saja)|نام (صرف حروف)
+calc_empty_history|No calculations yet|Hələ hesablama yoxdur|لا توجد عمليات بعد|Henüz hesaplama yok|Пока нет вычислений|Aucun calcul pour l’instant|Noch keine Berechnungen|Aún no hay cálculos|Nenhum cálculo ainda|Belum ada perhitungan|ابھی کوئی حساب نہیں
+calc_clear_history|Clear history|Tarixçəni təmizlə|مسح السجل|Geçmişi temizle|Очистить историю|Effacer l’historique|Verlauf löschen|Borrar historial|Limpar histórico|Hapus riwayat|تاریخچہ صاف کریں
+calc_word_size|Word size|Söz ölçüsü|حجم الكلمة|Kelime boyutu|Разрядность|Taille de mot|Wortbreite|Tamaño de palabra|Tamanho da palavra|Ukuran word|ورڈ سائز
+calc_mixed|Mixed number|Qarışıq ədəd|عدد كسري مختلط|Tam sayılı kesir|Смешанное число|Nombre fractionnaire|Gemischte Zahl|Número mixto|Número misto|Pecahan campuran|مخلوط عدد
+calc_decimal|Decimal|Onluq|عشري|Ondalık|Десятичная|Décimal|Dezimal|Decimal|Decimal|Desimal|اعشاری
+calc_polar|Polar form|Triqonometrik forma|الصيغة القطبية|Kutupsal biçim|Тригонометрическая форма|Forme polaire|Polarform|Forma polar|Forma polar|Bentuk polar|قطبی شکل
+calc_memory_empty|Memory is empty|Yaddaş boşdur|الذاكرة فارغة|Bellek boş|Память пуста|Mémoire vide|Speicher leer|Memoria vacía|Memória vazia|Memori kosong|میموری خالی ہے
+math_equation|Equation solver|Tənlik həlledicisi|حل المعادلات|Denklem çözücü|Решение уравнений|Résolution d’équations|Gleichungslöser|Resolver ecuaciones|Resolver equações|Pemecah persamaan|مساوات حل کنندہ
+math_system|Systems of equations|Tənliklər sistemi|أنظمة المعادلات|Denklem sistemleri|Системы уравнений|Systèmes d’équations|Gleichungssysteme|Sistemas de ecuaciones|Sistemas de equações|Sistem persamaan|مساواتوں کے نظام
+math_inequality|Inequalities|Bərabərsizliklər|المتباينات|Eşitsizlikler|Неравенства|Inéquations|Ungleichungen|Inecuaciones|Inequações|Pertidaksamaan|عدم مساوات
+math_simplify|Simplify & expand|Sadələşdirmə və açma|التبسيط والفك|Sadeleştirme ve açma|Упростить и раскрыть|Simplifier et développer|Vereinfachen und ausmultiplizieren|Simplificar y desarrollar|Simplificar e expandir|Sederhanakan dan jabarkan|سادہ اور پھیلاؤ
+math_derivative|Derivatives|Törəmələr|المشتقات|Türevler|Производные|Dérivées|Ableitungen|Derivadas|Derivadas|Turunan|مشتقات
+math_integral|Integrals|İnteqrallar|التكاملات|İntegraller|Интегралы|Intégrales|Integrale|Integrales|Integrais|Integral|تکاملات
+math_limit|Limits|Limitlər|النهايات|Limitler|Пределы|Limites|Grenzwerte|Límites|Limites|Limit|حدیں
+math_ode|Differential equations|Diferensial tənliklər|المعادلات التفاضلية|Diferansiyel denklemler|Дифференциальные уравнения|Équations différentielles|Differentialgleichungen|Ecuaciones diferenciales|Equações diferenciais|Persamaan diferensial|تفرقی مساوات
+math_matrix|Matrices|Matrislər|المصفوفات|Matrisler|Матрицы|Matrices|Matrizen|Matrices|Matrizes|Matriks|میٹرکس
+math_vector|Vectors|Vektorlar|المتجهات|Vektörler|Векторы|Vecteurs|Vektoren|Vectores|Vetores|Vektor|سمتیے
+math_complex|Complex numbers|Kompleks ədədlər|الأعداد المركبة|Karmaşık sayılar|Комплексные числа|Nombres complexes|Komplexe Zahlen|Números complejos|Números complexos|Bilangan kompleks|مختلط اعداد
+math_stats|Statistics|Statistika|الإحصاء|İstatistik|Статистика|Statistiques|Statistik|Estadística|Estatística|Statistika|شماریات
+math_probability|Probability distributions|Ehtimal paylanmaları|التوزيعات الاحتمالية|Olasılık dağılımları|Распределения вероятностей|Lois de probabilité|Wahrscheinlichkeitsverteilungen|Distribuciones de probabilidad|Distribuições de probabilidade|Distribusi peluang|احتمالی تقسیم
+math_number|Number theory|Ədədlər nəzəriyyəsi|نظرية الأعداد|Sayılar teorisi|Теория чисел|Théorie des nombres|Zahlentheorie|Teoría de números|Teoria dos números|Teori bilangan|نظریہ اعداد
+math_combinatorics|Combinatorics|Kombinatorika|التوافقيات|Kombinatorik|Комбинаторика|Combinatoire|Kombinatorik|Combinatoria|Combinatória|Kombinatorika|توافقیات
+math_series|Series & sums|Sıralar və cəmlər|المتسلسلات والمجاميع|Seriler ve toplamlar|Ряды и суммы|Séries et sommes|Reihen und Summen|Series y sumas|Séries e somas|Deret dan jumlah|سلسلے اور مجموعے
+math_triangle|Triangle solver|Üçbucaq həlledicisi|حل المثلثات|Üçgen çözücü|Решение треугольников|Résolution de triangles|Dreiecksrechner|Resolver triángulos|Resolver triângulos|Pemecah segitiga|مثلث حل کنندہ
+math_coordinate|Coordinate geometry|Analitik həndəsə|الهندسة التحليلية|Analitik geometri|Аналитическая геометрия|Géométrie analytique|Analytische Geometrie|Geometría analítica|Geometria analítica|Geometri analitik|محددی جیومیٹری
+math_numeric|Numerical methods|Ədədi üsullar|الطرق العددية|Sayısal yöntemler|Численные методы|Méthodes numériques|Numerische Verfahren|Métodos numéricos|Métodos numéricos|Metode numerik|عددی طریقے
+hint_equation|e.g. x^2 - 5x + 6 = 0|məs. x^2 - 5x + 6 = 0|مثال: x^2 - 5x + 6 = 0|örn. x^2 - 5x + 6 = 0|напр. x^2 - 5x + 6 = 0|ex. x^2 - 5x + 6 = 0|z. B. x^2 - 5x + 6 = 0|p. ej. x^2 - 5x + 6 = 0|ex.: x^2 - 5x + 6 = 0|mis. x^2 - 5x + 6 = 0|مثلاً x^2 - 5x + 6 = 0
+hint_system|One equation per line, e.g. 2x + y = 5|Hər sətirdə bir tənlik, məs. 2x + y = 5|معادلة في كل سطر، مثال: 2x + y = 5|Her satıra bir denklem, örn. 2x + y = 5|По одному уравнению в строке, напр. 2x + y = 5|Une équation par ligne, ex. 2x + y = 5|Eine Gleichung pro Zeile, z. B. 2x + y = 5|Una ecuación por línea, p. ej. 2x + y = 5|Uma equação por linha, ex.: 2x + y = 5|Satu persamaan per baris, mis. 2x + y = 5|ہر سطر میں ایک مساوات، مثلاً 2x + y = 5
+hint_inequality|e.g. x^2 - 4 > 0|məs. x^2 - 4 > 0|مثال: x^2 - 4 > 0|örn. x^2 - 4 > 0|напр. x^2 - 4 > 0|ex. x^2 - 4 > 0|z. B. x^2 - 4 > 0|p. ej. x^2 - 4 > 0|ex.: x^2 - 4 > 0|mis. x^2 - 4 > 0|مثلاً x^2 - 4 > 0
+hint_function|f(x), e.g. x^2·sin(x)|f(x), məs. x^2·sin(x)|f(x)، مثال: x^2·sin(x)|f(x), örn. x^2·sin(x)|f(x), напр. x^2·sin(x)|f(x), ex. x^2·sin(x)|f(x), z. B. x^2·sin(x)|f(x), p. ej. x^2·sin(x)|f(x), ex.: x^2·sin(x)|f(x), mis. x^2·sin(x)|f(x)، مثلاً x^2·sin(x)
+hint_expression|Expression|İfadə|التعبير|İfade|Выражение|Expression|Ausdruck|Expresión|Expressão|Ekspresi|اظہار
+label_simplified|Simplified|Sadələşdirilmiş|المبسّط|Sadeleştirilmiş|Упрощённо|Simplifié|Vereinfacht|Simplificado|Simplificado|Disederhanakan|سادہ شدہ
+label_expanded|Expanded|Açılmış|المفكوك|Açılmış|Раскрыто|Développé|Ausmultipliziert|Desarrollado|Expandido|Dijabarkan|پھیلایا ہوا
+label_value_num|Numerical value|Ədədi qiymət|القيمة العددية|Sayısal değer|Численное значение|Valeur numérique|Zahlenwert|Valor numérico|Valor numérico|Nilai numerik|عددی قدر
+field_order|Order|Tərtib|الرتبة|Mertebe|Порядок|Ordre|Ordnung|Orden|Ordem|Orde|درجہ
+field_lower|Lower bound|Aşağı sərhəd|الحد الأدنى|Alt sınır|Нижний предел|Borne inférieure|Untere Grenze|Límite inferior|Limite inferior|Batas bawah|نچلی حد
+field_upper|Upper bound|Yuxarı sərhəd|الحد الأعلى|Üst sınır|Верхний предел|Borne supérieure|Obere Grenze|Límite superior|Limite superior|Batas atas|بالائی حد
+field_definite|Definite integral|Müəyyən inteqral|تكامل محدد|Belirli integral|Определённый интеграл|Intégrale définie|Bestimmtes Integral|Integral definida|Integral definida|Integral tentu|معین تکامل
+field_point|Approaches|Yaxınlaşır|يقترب من|Yaklaşır|Стремится к|Tend vers|Gegen|Tiende a|Tende a|Mendekati|قریب جاتا ہے
+side_both|Both sides|Hər iki tərəf|من الجهتين|İki taraflı|С обеих сторон|Des deux côtés|Beidseitig|Ambos lados|Ambos os lados|Dua sisi|دونوں طرف
+side_left|From the left|Soldan|من اليسار|Soldan|Слева|À gauche|Von links|Por la izquierda|Pela esquerda|Dari kiri|بائیں سے
+side_right|From the right|Sağdan|من اليمين|Sağdan|Справа|À droite|Von rechts|Por la derecha|Pela direita|Dari kanan|دائیں سے
+ode_hint|Right side of y⁽ⁿ⁾ = … using x, y, y1 (= y′), y2 (= y″)|y⁽ⁿ⁾ = … sağ tərəfi: x, y, y1 (= y′), y2 (= y″)|الطرف الأيمن من y⁽ⁿ⁾ = … باستخدام x و y و y1 (= y′) و y2 (= y″)|y⁽ⁿ⁾ = … sağ tarafı: x, y, y1 (= y′), y2 (= y″)|Правая часть y⁽ⁿ⁾ = … через x, y, y1 (= y′), y2 (= y″)|Membre droit de y⁽ⁿ⁾ = … avec x, y, y1 (= y′), y2 (= y″)|Rechte Seite von y⁽ⁿ⁾ = … mit x, y, y1 (= y′), y2 (= y″)|Lado derecho de y⁽ⁿ⁾ = … con x, y, y1 (= y′), y2 (= y″)|Lado direito de y⁽ⁿ⁾ = … com x, y, y1 (= y′), y2 (= y″)|Ruas kanan y⁽ⁿ⁾ = … dengan x, y, y1 (= y′), y2 (= y″)|y⁽ⁿ⁾ = … کا دایاں حصہ: x، y، y1 (= y′)، y2 (= y″)
+ode_initial|Initial values y(x₀), y′(x₀), … (comma separated)|Başlanğıc qiymətlər y(x₀), y′(x₀), … (vergüllə)|القيم الابتدائية y(x₀)، y′(x₀)، … (مفصولة بفواصل)|Başlangıç değerleri y(x₀), y′(x₀), … (virgülle)|Начальные значения y(x₀), y′(x₀), … (через запятую)|Valeurs initiales y(x₀), y′(x₀), … (séparées par des virgules)|Anfangswerte y(x₀), y′(x₀), … (durch Komma getrennt)|Valores iniciales y(x₀), y′(x₀), … (separados por comas)|Valores iniciais y(x₀), y′(x₀), … (separados por vírgula)|Nilai awal y(x₀), y′(x₀), … (dipisah koma)|ابتدائی قدریں y(x₀)، y′(x₀)، … (کوما سے الگ)
+ode_x_end|End x|Son x|x النهائية|Son x|Конечное x|x final|End-x|x final|x final|x akhir|آخری x
+ode_constant|Constant-coefficient a·y″ + b·y′ + c·y = 0|Sabit əmsallı a·y″ + b·y′ + c·y = 0|معاملات ثابتة a·y″ + b·y′ + c·y = 0|Sabit katsayılı a·y″ + b·y′ + c·y = 0|С постоянными коэффициентами a·y″ + b·y′ + c·y = 0|Coefficients constants a·y″ + b·y′ + c·y = 0|Konstante Koeffizienten a·y″ + b·y′ + c·y = 0|Coeficientes constantes a·y″ + b·y′ + c·y = 0|Coeficientes constantes a·y″ + b·y′ + c·y = 0|Koefisien konstan a·y″ + b·y′ + c·y = 0|مستقل عددی سر a·y″ + b·y′ + c·y = 0
+ode_numeric|Numerical solution (initial value problem)|Ədədi həll (Koşi məsələsi)|حل عددي (مسألة القيمة الابتدائية)|Sayısal çözüm (başlangıç değer problemi)|Численное решение (задача Коши)|Solution numérique (problème de Cauchy)|Numerische Lösung (Anfangswertproblem)|Solución numérica (problema de valor inicial)|Solução numérica (problema de valor inicial)|Solusi numerik (masalah nilai awal)|عددی حل (ابتدائی قدر کا مسئلہ)
+ode_value_at|y at the end point|Son nöqtədə y|y عند نقطة النهاية|Bitiş noktasında y|y в конечной точке|y au point final|y am Endpunkt|y en el punto final|y no ponto final|y di titik akhir|آخری نقطے پر y

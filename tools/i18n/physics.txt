@@ -1,0 +1,91 @@
+# key|en|az|ar|tr|ru|fr|de|es|pt|id|ur
+mod_MECHANICS|Mechanics|Mexanika|الميكانيكا|Mekanik|Механика|Mécanique|Mechanik|Mecánica|Mecânica|Mekanika|میکانیات
+mod_ELECTROMAGNETISM|Electricity & Magnetism|Elektrik və maqnetizm|الكهرباء والمغناطيسية|Elektrik ve Manyetizma|Электричество и магнетизм|Électricité et magnétisme|Elektrizität und Magnetismus|Electricidad y magnetismo|Eletricidade e magnetismo|Listrik dan Magnet|برق اور مقناطیسیت
+mod_THERMODYNAMICS|Thermodynamics|Termodinamika|الديناميكا الحرارية|Termodinamik|Термодинамика|Thermodynamique|Thermodynamik|Termodinámica|Termodinâmica|Termodinamika|حرحرکیات
+mod_WAVES_OPTICS|Waves & Optics|Dalğalar və optika|الموجات والبصريات|Dalgalar ve Optik|Волны и оптика|Ondes et optique|Wellen und Optik|Ondas y óptica|Ondas e óptica|Gelombang dan Optik|موجیں اور بصریات
+mod_MODERN|Modern Physics|Müasir fizika|الفيزياء الحديثة|Modern Fizik|Современная физика|Physique moderne|Moderne Physik|Física moderna|Física moderna|Fisika Modern|جدید طبیعیات
+mod_MATHEMATICS|Mathematics formulas|Riyaziyyat düsturları|قوانين رياضية|Matematik formülleri|Математические формулы|Formules mathématiques|Mathematische Formeln|Fórmulas matemáticas|Fórmulas matemáticas|Rumus matematika|ریاضی کے فارمولے
+topic_KINEMATICS|Kinematics|Kinematika|علم الحركة|Kinematik|Кинематика|Cinématique|Kinematik|Cinemática|Cinemática|Kinematika|حرکیات
+topic_DYNAMICS|Dynamics (Newton’s laws)|Dinamika (Nyuton qanunları)|الديناميكا (قوانين نيوتن)|Dinamik (Newton yasaları)|Динамика (законы Ньютона)|Dynamique (lois de Newton)|Dynamik (Newtonsche Gesetze)|Dinámica (leyes de Newton)|Dinâmica (leis de Newton)|Dinamika (hukum Newton)|حرکیات (نیوٹن کے قوانین)
+topic_FRICTION|Friction|Sürtünmə|الاحتكاك|Sürtünme|Трение|Frottement|Reibung|Fricción|Atrito|Gesekan|رگڑ
+topic_WORK_ENERGY|Work, energy & power|İş, enerji və güc|الشغل والطاقة والقدرة|İş, enerji ve güç|Работа, энергия и мощность|Travail, énergie et puissance|Arbeit, Energie und Leistung|Trabajo, energía y potencia|Trabalho, energia e potência|Usaha, energi, dan daya|کام، توانائی اور طاقت
+topic_MOMENTUM|Momentum & collisions|İmpuls və toqquşmalar|كمية الحركة والتصادمات|Momentum ve çarpışmalar|Импульс и столкновения|Quantité de mouvement et chocs|Impuls und Stöße|Momento y choques|Momento e colisões|Momentum dan tumbukan|معیار حرکت اور تصادم
+topic_CIRCULAR|Circular motion|Çevrə üzrə hərəkət|الحركة الدائرية|Dairesel hareket|Движение по окружности|Mouvement circulaire|Kreisbewegung|Movimiento circular|Movimento circular|Gerak melingkar|دائروی حرکت
+topic_GRAVITATION|Gravitation|Qravitasiya|الجاذبية|Kütle çekimi|Гравитация|Gravitation|Gravitation|Gravitación|Gravitação|Gravitasi|کشش ثقل
+topic_PROJECTILE|Projectile motion|Maili atılmış cismin hərəkəti|حركة المقذوفات|Eğik atış|Движение брошенного тела|Mouvement d’un projectile|Schiefer Wurf|Tiro parabólico|Lançamento oblíquo|Gerak parabola|پھینکے گئے جسم کی حرکت
+topic_ROTATION|Rotation|Fırlanma|الحركة الدورانية|Dönme|Вращение|Rotation|Rotation|Rotación|Rotação|Rotasi|گردش
+topic_OSCILLATIONS|Oscillations|Rəqslər|الاهتزازات|Salınımlar|Колебания|Oscillations|Schwingungen|Oscilaciones|Oscilações|Osilasi|ارتعاشات
+topic_FLUIDS|Fluids|Mayelər və qazlar|الموائع|Akışkanlar|Жидкости и газы|Fluides|Fluide|Fluidos|Fluidos|Fluida|سیال
+topic_CIRCUITS|Electric circuits|Elektrik dövrələri|الدوائر الكهربائية|Elektrik devreleri|Электрические цепи|Circuits électriques|Stromkreise|Circuitos eléctricos|Circuitos elétricos|Rangkaian listrik|برقی سرکٹ
+topic_ELECTROSTATICS|Electrostatics|Elektrostatika|الكهرباء الساكنة|Elektrostatik|Электростатика|Électrostatique|Elektrostatik|Electrostática|Eletrostática|Elektrostatika|سکونی برق
+topic_CAPACITANCE|Capacitors|Kondensatorlar|المكثفات|Kondansatörler|Конденсаторы|Condensateurs|Kondensatoren|Condensadores|Capacitores|Kapasitor|کپیسٹر
+topic_MAGNETISM|Magnetism|Maqnetizm|المغناطيسية|Manyetizma|Магнетизм|Magnétisme|Magnetismus|Magnetismo|Magnetismo|Kemagnetan|مقناطیسیت
+topic_INDUCTION|Electromagnetic induction|Elektromaqnit induksiyası|الحث الكهرومغناطيسي|Elektromanyetik indüksiyon|Электромагнитная индукция|Induction électromagnétique|Elektromagnetische Induktion|Inducción electromagnética|Indução eletromagnética|Induksi elektromagnetik|برقی مقناطیسی امالہ
+topic_HEAT|Heat & calorimetry|İstilik və kalorimetriya|الحرارة والمسعرية|Isı ve kalorimetri|Теплота и калориметрия|Chaleur et calorimétrie|Wärme und Kalorimetrie|Calor y calorimetría|Calor e calorimetria|Kalor dan kalorimetri|حرارت اور حرارت پیمائی
+topic_GAS_LAWS|Gas laws|Qaz qanunları|قوانين الغازات|Gaz yasaları|Газовые законы|Lois des gaz|Gasgesetze|Leyes de los gases|Leis dos gases|Hukum gas|گیس کے قوانین
+topic_THERMO_LAWS|Laws of thermodynamics|Termodinamikanın qanunları|قوانين الديناميكا الحرارية|Termodinamik yasaları|Законы термодинамики|Principes de la thermodynamique|Hauptsätze der Thermodynamik|Leyes de la termodinámica|Leis da termodinâmica|Hukum termodinamika|حرحرکیات کے قوانین
+topic_WAVES|Waves|Dalğalar|الموجات|Dalgalar|Волны|Ondes|Wellen|Ondas|Ondas|Gelombang|موجیں
+topic_SOUND|Sound|Səs|الصوت|Ses|Звук|Son|Schall|Sonido|Som|Bunyi|آواز
+topic_OPTICS|Optics|Optika|البصريات|Optik|Оптика|Optique|Optik|Óptica|Óptica|Optika|بصریات
+topic_RELATIVITY|Special relativity|Xüsusi nisbilik nəzəriyyəsi|النسبية الخاصة|Özel görelilik|Специальная теория относительности|Relativité restreinte|Spezielle Relativitätstheorie|Relatividad especial|Relatividade restrita|Relativitas khusus|خصوصی نظریہ اضافیت
+topic_QUANTUM|Quantum physics|Kvant fizikası|فيزياء الكم|Kuantum fiziği|Квантовая физика|Physique quantique|Quantenphysik|Física cuántica|Física quântica|Fisika kuantum|کوانٹم طبیعیات
+topic_ATOMIC|Atomic physics|Atom fizikası|الفيزياء الذرية|Atom fiziği|Атомная физика|Physique atomique|Atomphysik|Física atómica|Física atômica|Fisika atom|جوہری طبیعیات
+topic_NUCLEAR|Nuclear physics|Nüvə fizikası|الفيزياء النووية|Nükleer fizik|Ядерная физика|Physique nucléaire|Kernphysik|Física nuclear|Física nuclear|Fisika inti|نیوکلیائی طبیعیات
+topic_GEOMETRY_2D|Plane geometry|Planimetriya|الهندسة المستوية|Düzlem geometri|Планиметрия|Géométrie plane|Ebene Geometrie|Geometría plana|Geometria plana|Geometri bidang|مستوی جیومیٹری
+topic_GEOMETRY_3D|Solid geometry|Stereometriya|الهندسة الفراغية|Uzay geometri|Стереометрия|Géométrie dans l’espace|Raumgeometrie|Geometría del espacio|Geometria espacial|Geometri ruang|ٹھوس جیومیٹری
+topic_TRIGONOMETRY|Trigonometry|Triqonometriya|حساب المثلثات|Trigonometri|Тригонометрия|Trigonométrie|Trigonometrie|Trigonometría|Trigonometria|Trigonometri|مثلثیات
+topic_COORDINATE|Coordinate geometry|Analitik həndəsə|الهندسة التحليلية|Analitik geometri|Аналитическая геометрия|Géométrie analytique|Analytische Geometrie|Geometría analítica|Geometria analítica|Geometri analitik|محددی جیومیٹری
+topic_FINANCE|Interest & growth|Faiz və artım|الفائدة والنمو|Faiz ve büyüme|Проценты и рост|Intérêts et croissance|Zinsen und Wachstum|Interés y crecimiento|Juros e crescimento|Bunga dan pertumbuhan|سود اور نمو
+q_DIMENSIONLESS|Number (dimensionless)|Ədəd (ölçüsüz)|عدد (بلا أبعاد)|Sayı (boyutsuz)|Число (безразмерное)|Nombre (sans dimension)|Zahl (dimensionslos)|Número (adimensional)|Número (adimensional)|Bilangan (tanpa dimensi)|عدد (بے بعد)
+q_LENGTH|Length|Uzunluq|الطول|Uzunluk|Длина|Longueur|Länge|Longitud|Comprimento|Panjang|لمبائی
+q_AREA|Area|Sahə|المساحة|Alan|Площадь|Aire|Fläche|Área|Área|Luas|رقبہ
+q_VOLUME|Volume|Həcm|الحجم|Hacim|Объём|Volume|Volumen|Volumen|Volume|Volume|حجم
+q_MASS|Mass|Kütlə|الكتلة|Kütle|Масса|Masse|Masse|Masa|Massa|Massa|کمیت
+q_TIME|Time|Zaman|الزمن|Zaman|Время|Temps|Zeit|Tiempo|Tempo|Waktu|وقت
+q_SPEED|Speed|Sürət|السرعة|Hız|Скорость|Vitesse|Geschwindigkeit|Velocidad|Velocidade|Kecepatan|رفتار
+q_ACCELERATION|Acceleration|Təcil|التسارع|İvme|Ускорение|Accélération|Beschleunigung|Aceleración|Aceleração|Percepatan|اسراع
+q_FORCE|Force|Qüvvə|القوة|Kuvvet|Сила|Force|Kraft|Fuerza|Força|Gaya|قوت
+q_ENERGY|Energy|Enerji|الطاقة|Enerji|Энергия|Énergie|Energie|Energía|Energia|Energi|توانائی
+q_POWER|Power|Güc|القدرة|Güç|Мощность|Puissance|Leistung|Potencia|Potência|Daya|طاقت
+q_PRESSURE|Pressure|Təzyiq|الضغط|Basınç|Давление|Pression|Druck|Presión|Pressão|Tekanan|دباؤ
+q_TEMPERATURE|Temperature|Temperatur|درجة الحرارة|Sıcaklık|Температура|Température|Temperatur|Temperatura|Temperatura|Suhu|درجہ حرارت
+q_TEMPERATURE_DIFF|Temperature change|Temperatur dəyişməsi|تغير درجة الحرارة|Sıcaklık değişimi|Изменение температуры|Variation de température|Temperaturänderung|Cambio de temperatura|Variação de temperatura|Perubahan suhu|درجہ حرارت میں تبدیلی
+q_FREQUENCY|Frequency|Tezlik|التردد|Frekans|Частота|Fréquence|Frequenz|Frecuencia|Frequência|Frekuensi|تعدد
+q_CURRENT|Electric current|Elektrik cərəyanı|التيار الكهربائي|Elektrik akımı|Сила тока|Courant électrique|Stromstärke|Corriente eléctrica|Corrente elétrica|Arus listrik|برقی رو
+q_VOLTAGE|Voltage|Gərginlik|فرق الجهد|Gerilim|Напряжение|Tension|Spannung|Voltaje|Tensão|Tegangan|وولٹیج
+q_RESISTANCE|Resistance|Müqavimət|المقاومة|Direnç|Сопротивление|Résistance|Widerstand|Resistencia|Resistência|Hambatan|مزاحمت
+q_DENSITY|Density|Sıxlıq|الكثافة|Yoğunluk|Плотность|Masse volumique|Dichte|Densidad|Densidade|Massa jenis|کثافت
+q_DATA|Data size|Məlumat həcmi|حجم البيانات|Veri boyutu|Объём данных|Taille de données|Datenmenge|Tamaño de datos|Tamanho de dados|Ukuran data|ڈیٹا کا حجم
+q_ANGLE|Angle|Bucaq|الزاوية|Açı|Угол|Angle|Winkel|Ángulo|Ângulo|Sudut|زاویہ
+q_CHARGE|Electric charge|Elektrik yükü|الشحنة الكهربائية|Elektrik yükü|Электрический заряд|Charge électrique|Elektrische Ladung|Carga eléctrica|Carga elétrica|Muatan listrik|برقی بار
+q_CAPACITANCE|Capacitance|Elektrik tutumu|السعة الكهربائية|Sığa|Ёмкость|Capacité|Kapazität|Capacitancia|Capacitância|Kapasitansi|برقی گنجائش
+q_INDUCTANCE|Inductance|İnduktivlik|المحاثة|Endüktans|Индуктивность|Inductance|Induktivität|Inductancia|Indutância|Induktansi|امالیت
+q_MAGNETIC_FIELD|Magnetic field|Maqnit induksiyası|المجال المغناطيسي|Manyetik alan|Магнитная индукция|Champ magnétique|Magnetische Flussdichte|Campo magnético|Campo magnético|Medan magnet|مقناطیسی میدان
+q_MAGNETIC_FLUX|Magnetic flux|Maqnit seli|التدفق المغناطيسي|Manyetik akı|Магнитный поток|Flux magnétique|Magnetischer Fluss|Flujo magnético|Fluxo magnético|Fluks magnet|مقناطیسی بہاؤ
+q_ELECTRIC_FIELD|Electric field|Elektrik sahəsi|المجال الكهربائي|Elektrik alanı|Напряжённость электрического поля|Champ électrique|Elektrische Feldstärke|Campo eléctrico|Campo elétrico|Medan listrik|برقی میدان
+q_MOMENTUM|Momentum|İmpuls|كمية الحركة|Momentum|Импульс|Quantité de mouvement|Impuls|Momento lineal|Momento linear|Momentum|معیار حرکت
+q_ANGULAR_VELOCITY|Angular velocity|Bucaq sürəti|السرعة الزاوية|Açısal hız|Угловая скорость|Vitesse angulaire|Winkelgeschwindigkeit|Velocidad angular|Velocidade angular|Kecepatan sudut|زاویائی رفتار
+q_ANGULAR_ACCELERATION|Angular acceleration|Bucaq təcili|التسارع الزاوي|Açısal ivme|Угловое ускорение|Accélération angulaire|Winkelbeschleunigung|Aceleración angular|Aceleração angular|Percepatan sudut|زاویائی اسراع
+q_TORQUE|Torque|Qüvvə momenti|العزم|Tork|Момент силы|Moment de force|Drehmoment|Par de torsión|Torque|Torsi|ٹارک
+q_MOMENT_OF_INERTIA|Moment of inertia|Ətalət momenti|عزم القصور الذاتي|Eylemsizlik momenti|Момент инерции|Moment d’inertie|Trägheitsmoment|Momento de inercia|Momento de inércia|Momen inersia|جمودی معیار اثر
+q_ANGULAR_MOMENTUM|Angular momentum|İmpuls momenti|كمية الحركة الزاوية|Açısal momentum|Момент импульса|Moment cinétique|Drehimpuls|Momento angular|Momento angular|Momentum sudut|زاویائی معیار حرکت
+q_SPRING_CONSTANT|Spring constant|Codluq əmsalı|ثابت النابض|Yay sabiti|Жёсткость пружины|Raideur du ressort|Federkonstante|Constante del resorte|Constante elástica|Konstanta pegas|اسپرنگ مستقل
+q_SPECIFIC_HEAT|Specific heat capacity|Xüsusi istilik tutumu|السعة الحرارية النوعية|Öz ısı|Удельная теплоёмкость|Capacité thermique massique|Spezifische Wärmekapazität|Calor específico|Calor específico|Kalor jenis|مخصوص حرارت
+q_LATENT_HEAT|Latent heat|Gizli istilik|الحرارة الكامنة|Gizli ısı|Удельная теплота фазового перехода|Chaleur latente|Latente Wärme|Calor latente|Calor latente|Kalor laten|مخفی حرارت
+q_AMOUNT|Amount of substance|Maddə miqdarı|كمية المادة|Madde miktarı|Количество вещества|Quantité de matière|Stoffmenge|Cantidad de sustancia|Quantidade de matéria|Jumlah zat|مادے کی مقدار
+q_MOLAR_MASS|Molar mass|Molyar kütlə|الكتلة المولية|Molar kütle|Молярная масса|Masse molaire|Molare Masse|Masa molar|Massa molar|Massa molar|مولر کمیت
+q_INTENSITY|Intensity|İntensivlik|الشدة|Şiddet|Интенсивность|Intensité|Intensität|Intensidad|Intensidade|Intensitas|شدت
+q_SOUND_LEVEL|Sound level|Səs səviyyəsi|مستوى الصوت|Ses düzeyi|Уровень звука|Niveau sonore|Schallpegel|Nivel sonoro|Nível sonoro|Taraf intensitas bunyi|آواز کی سطح
+q_ACTIVITY|Radioactivity|Radioaktivlik|النشاط الإشعاعي|Radyoaktivite|Активность|Activité|Aktivität|Actividad|Atividade|Aktivitas|تابکاری
+q_DECAY_CONSTANT|Decay constant|Parçalanma sabiti|ثابت الاضمحلال|Bozunma sabiti|Постоянная распада|Constante de désintégration|Zerfallskonstante|Constante de desintegración|Constante de decaimento|Konstanta peluruhan|انحطاط مستقل
+q_THERMAL_EXPANSION|Expansion coefficient|Genişlənmə əmsalı|معامل التمدد|Genleşme katsayısı|Коэффициент расширения|Coefficient de dilatation|Ausdehnungskoeffizient|Coeficiente de dilatación|Coeficiente de dilatação|Koefisien muai|پھیلاؤ کا عددی سر
+q_THERMAL_CONDUCTIVITY|Thermal conductivity|İstilikkeçirmə|الموصلية الحرارية|Isıl iletkenlik|Теплопроводность|Conductivité thermique|Wärmeleitfähigkeit|Conductividad térmica|Condutividade térmica|Konduktivitas termal|حرارتی موصلیت
+q_HEAT_FLOW|Heat flow|İstilik seli|التدفق الحراري|Isı akışı|Тепловой поток|Flux thermique|Wärmestrom|Flujo de calor|Fluxo de calor|Laju kalor|حرارت کا بہاؤ
+q_OPTICAL_POWER|Optical power|Optik qüvvə|القوة البصرية|Optik güç|Оптическая сила|Vergence|Brechkraft|Potencia óptica|Vergência|Kuat lensa|بصری طاقت
+q_LINEAR_DENSITY|Linear density|Xətti sıxlıq|الكثافة الطولية|Doğrusal yoğunluk|Линейная плотность|Masse linéique|Längenbezogene Masse|Densidad lineal|Densidade linear|Massa per satuan panjang|خطی کثافت
+q_RESISTIVITY|Resistivity|Xüsusi müqavimət|المقاومية|Özdirenç|Удельное сопротивление|Résistivité|Spezifischer Widerstand|Resistividad|Resistividade|Hambatan jenis|مخصوص مزاحمت
+q_FLOW_RATE|Flow rate|Axın sərfi|معدل التدفق|Debi|Расход|Débit|Volumenstrom|Caudal|Vazão|Debit|بہاؤ کی شرح
+q_PER_LENGTH|Wavenumber|Dalğa ədədi|العدد الموجي|Dalga sayısı|Волновое число|Nombre d’onde|Wellenzahl|Número de onda|Número de onda|Bilangan gelombang|موجی عدد
+q_ENERGY_DENSITY|Energy density|Enerji sıxlığı|كثافة الطاقة|Enerji yoğunluğu|Плотность энергии|Densité d’énergie|Energiedichte|Densidad de energía|Densidade de energia|Rapat energi|توانائی کی کثافت
+q_MONEY|Amount of money|Pul məbləği|المبلغ|Para miktarı|Сумма денег|Montant|Geldbetrag|Cantidad de dinero|Quantia|Jumlah uang|رقم
+q_RATE|Rate|Dərəcə|المعدل|Oran|Ставка|Taux|Rate|Tasa|Taxa|Laju|شرح

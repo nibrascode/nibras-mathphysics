@@ -1,0 +1,131 @@
+# key|en|az|ar|tr|ru|fr|de|es|pt|id|ur
+mat_a|Matrix A|A matrisi|المصفوفة A|A matrisi|Матрица A|Matrice A|Matrix A|Matriz A|Matriz A|Matriks A|میٹرکس A
+mat_b|Matrix B|B matrisi|المصفوفة B|B matrisi|Матрица B|Matrice B|Matrix B|Matriz B|Matriz B|Matriks B|میٹرکس B
+mat_hint|Rows on separate lines, numbers separated by spaces or commas|Sətirlər ayrı-ayrı xətlərdə, ədədlər boşluq və ya vergüllə|كل صف في سطر، والأعداد مفصولة بمسافات أو فواصل|Satırlar ayrı satırlarda, sayılar boşluk veya virgülle|Строки на отдельных линиях, числа через пробел или запятую|Une ligne par rangée, nombres séparés par espaces ou virgules|Zeilen untereinander, Zahlen durch Leerzeichen oder Komma getrennt|Filas en líneas separadas, números separados por espacios o comas|Linhas separadas, números separados por espaços ou vírgulas|Baris terpisah, angka dipisah spasi atau koma|ہر قطار الگ سطر میں، اعداد خالی جگہ یا کوما سے الگ
+mat_det|Determinant|Determinant|المحدد|Determinant|Определитель|Déterminant|Determinante|Determinante|Determinante|Determinan|ڈیٹرمیننٹ
+mat_inverse|Inverse|Tərs matris|المعكوس|Ters matris|Обратная|Inverse|Inverse|Inversa|Inversa|Invers|معکوس
+mat_transpose|Transpose|Transponə|المنقول|Devrik|Транспонированная|Transposée|Transponierte|Traspuesta|Transposta|Transpos|ٹرانسپوز
+mat_rank|Rank|Ranq|الرتبة|Rank|Ранг|Rang|Rang|Rango|Posto|Rank|رینک
+mat_rref|Reduced row echelon form|Pilləli forma (RREF)|الشكل الدرجي المختزل|İndirgenmiş satır eşelon biçimi|Ступенчатый вид (приведённый)|Forme échelonnée réduite|Reduzierte Stufenform|Forma escalonada reducida|Forma escalonada reduzida|Bentuk eselon baris tereduksi|مختصر قطار درجہ شکل
+mat_eigen|Eigenvalues|Məxsusi ədədlər|القيم الذاتية|Özdeğerler|Собственные значения|Valeurs propres|Eigenwerte|Valores propios|Autovalores|Nilai eigen|ذاتی قدریں
+mat_charpoly|Characteristic polynomial|Xarakteristik çoxhədli|كثيرة الحدود المميزة|Karakteristik polinom|Характеристический многочлен|Polynôme caractéristique|Charakteristisches Polynom|Polinomio característico|Polinômio característico|Polinomial karakteristik|خصوصی کثیر رقمی
+mat_trace|Trace|İz|الأثر|İz|След|Trace|Spur|Traza|Traço|Trace|ٹریس
+mat_add|A + B|A + B|A + B|A + B|A + B|A + B|A + B|A + B|A + B|A + B|A + B
+mat_sub|A − B|A − B|A − B|A − B|A − B|A − B|A − B|A − B|A − B|A − B|A − B
+mat_mul|A × B|A × B|A × B|A × B|A × B|A × B|A × B|A × B|A × B|A × B|A × B
+mat_nullspace|Null space basis|Nüvənin bazisi|أساس الفضاء الصفري|Sıfır uzayı tabanı|Базис ядра|Base du noyau|Basis des Kerns|Base del núcleo|Base do núcleo|Basis ruang nol|صفری فضا کی بنیاد
+vec_a|Vector a|a vektoru|المتجه a|a vektörü|Вектор a|Vecteur a|Vektor a|Vector a|Vetor a|Vektor a|سمتیہ a
+vec_b|Vector b|b vektoru|المتجه b|b vektörü|Вектор b|Vecteur b|Vektor b|Vector b|Vetor b|Vektor b|سمتیہ b
+vec_c|Vector c (for triple product)|c vektoru (qarışıq hasil üçün)|المتجه c (للضرب الثلاثي)|c vektörü (karma çarpım için)|Вектор c (для смешанного произведения)|Vecteur c (produit mixte)|Vektor c (Spatprodukt)|Vector c (producto mixto)|Vetor c (produto misto)|Vektor c (hasil kali tripel)|سمتیہ c (تہرے حاصل ضرب کے لیے)
+vec_hint|Components separated by commas, e.g. 1, 2, 3|Komponentlər vergüllə, məs. 1, 2, 3|المركبات مفصولة بفواصل، مثال: 1, 2, 3|Bileşenler virgülle, örn. 1, 2, 3|Компоненты через запятую, напр. 1, 2, 3|Composantes séparées par des virgules, ex. 1, 2, 3|Komponenten durch Komma getrennt, z. B. 1, 2, 3|Componentes separados por comas, p. ej. 1, 2, 3|Componentes separados por vírgula, ex.: 1, 2, 3|Komponen dipisah koma, mis. 1, 2, 3|اجزاء کوما سے الگ، مثلاً 1, 2, 3
+vec_dot|Dot product|Skalyar hasil|الضرب القياسي|Skaler çarpım|Скалярное произведение|Produit scalaire|Skalarprodukt|Producto escalar|Produto escalar|Hasil kali titik|نقطی حاصل ضرب
+vec_cross|Cross product|Vektorial hasil|الضرب الاتجاهي|Vektörel çarpım|Векторное произведение|Produit vectoriel|Kreuzprodukt|Producto vectorial|Produto vetorial|Hasil kali silang|سمتی حاصل ضرب
+vec_norm|Length (norm)|Uzunluq (norma)|الطول (المعيار)|Uzunluk (norm)|Длина (норма)|Norme|Länge (Norm)|Módulo (norma)|Módulo (norma)|Panjang (norma)|لمبائی (نارم)
+vec_angle|Angle between vectors|Vektorlar arasındakı bucaq|الزاوية بين المتجهين|Vektörler arası açı|Угол между векторами|Angle entre les vecteurs|Winkel zwischen Vektoren|Ángulo entre vectores|Ângulo entre vetores|Sudut antarvektor|سمتیوں کے درمیان زاویہ
+vec_projection|Projection of a onto b|a-nın b üzərinə proyeksiyası|إسقاط a على b|a’nın b üzerine izdüşümü|Проекция a на b|Projection de a sur b|Projektion von a auf b|Proyección de a sobre b|Projeção de a sobre b|Proyeksi a pada b|a کا b پر ظل
+vec_unit|Unit vector of a|a-nın vahid vektoru|متجه الوحدة لـ a|a’nın birim vektörü|Единичный вектор a|Vecteur unitaire de a|Einheitsvektor von a|Vector unitario de a|Vetor unitário de a|Vektor satuan a|a کا اکائی سمتیہ
+vec_triple|Triple product a·(b×c)|Qarışıq hasil a·(b×c)|الضرب الثلاثي a·(b×c)|Karma çarpım a·(b×c)|Смешанное произведение a·(b×c)|Produit mixte a·(b×c)|Spatprodukt a·(b×c)|Producto mixto a·(b×c)|Produto misto a·(b×c)|Hasil kali tripel a·(b×c)|تہرا حاصل ضرب a·(b×c)
+cx_hint|Use i for the imaginary unit, e.g. (3+4i)/(1-2i)|Xəyali vahid üçün i yazın, məs. (3+4i)/(1-2i)|استخدم i للوحدة التخيلية، مثال: (3+4i)/(1-2i)|Sanal birim için i kullanın, örn. (3+4i)/(1-2i)|Мнимая единица — i, напр. (3+4i)/(1-2i)|Utilisez i pour l’unité imaginaire, ex. (3+4i)/(1-2i)|i ist die imaginäre Einheit, z. B. (3+4i)/(1-2i)|Usa i como unidad imaginaria, p. ej. (3+4i)/(1-2i)|Use i como unidade imaginária, ex.: (3+4i)/(1-2i)|Gunakan i untuk satuan imajiner, mis. (3+4i)/(1-2i)|خیالی اکائی کے لیے i لکھیں، مثلاً (3+4i)/(1-2i)
+cx_rect|Rectangular form|Cəbri forma|الصيغة الجبرية|Cebirsel biçim|Алгебраическая форма|Forme algébrique|Kartesische Form|Forma binómica|Forma algébrica|Bentuk persegi|مستطیلی شکل
+cx_modulus|Modulus|Modul|المقياس|Modül|Модуль|Module|Betrag|Módulo|Módulo|Modulus|مقیاس
+cx_argument|Argument|Arqument|السعة|Argüman|Аргумент|Argument|Argument|Argumento|Argumento|Argumen|زاویہ (آرگیومنٹ)
+cx_conjugate|Conjugate|Qoşma|المرافق|Eşlenik|Сопряжённое|Conjugué|Konjugierte|Conjugado|Conjugado|Sekawan|مزدوج
+cx_roots|n-th roots|n-ci dərəcədən köklər|الجذور النونية|n. dereceden kökler|Корни n-й степени|Racines n-ièmes|n-te Wurzeln|Raíces n-ésimas|Raízes n-ésimas|Akar pangkat n|n ویں جذر
+st_data|Data (separated by spaces or commas)|Verilənlər (boşluq və ya vergüllə)|البيانات (مفصولة بمسافات أو فواصل)|Veriler (boşluk veya virgülle)|Данные (через пробел или запятую)|Données (séparées par espaces ou virgules)|Daten (durch Leerzeichen oder Komma getrennt)|Datos (separados por espacios o comas)|Dados (separados por espaços ou vírgulas)|Data (dipisah spasi atau koma)|ڈیٹا (خالی جگہ یا کوما سے الگ)
+st_x|x values|x qiymətləri|قيم x|x değerleri|Значения x|Valeurs de x|x-Werte|Valores de x|Valores de x|Nilai x|x کی قدریں
+st_y|y values|y qiymətləri|قيم y|y değerleri|Значения y|Valeurs de y|y-Werte|Valores de y|Valores de y|Nilai y|y کی قدریں
+st_summary|Descriptive statistics|Təsviri statistika|الإحصاء الوصفي|Betimsel istatistik|Описательная статистика|Statistiques descriptives|Deskriptive Statistik|Estadística descriptiva|Estatística descritiva|Statistika deskriptif|وضاحتی شماریات
+st_regression|Linear regression|Xətti reqressiya|الانحدار الخطي|Doğrusal regresyon|Линейная регрессия|Régression linéaire|Lineare Regression|Regresión lineal|Regressão linear|Regresi linear|خطی رجعت
+st_n|Count|Say|العدد|Adet|Количество|Effectif|Anzahl|Cantidad|Quantidade|Jumlah data|تعداد
+st_sum|Sum|Cəm|المجموع|Toplam|Сумма|Somme|Summe|Suma|Soma|Jumlah|مجموعہ
+st_mean|Mean|Orta qiymət|المتوسط|Ortalama|Среднее|Moyenne|Mittelwert|Media|Média|Rata-rata|اوسط
+st_median|Median|Median|الوسيط|Medyan|Медиана|Médiane|Median|Mediana|Mediana|Median|وسطانیہ
+st_mode|Mode|Moda|المنوال|Mod|Мода|Mode|Modus|Moda|Moda|Modus|عادہ
+st_min|Minimum|Minimum|الأصغر|Minimum|Минимум|Minimum|Minimum|Mínimo|Mínimo|Minimum|کم از کم
+st_max|Maximum|Maksimum|الأكبر|Maksimum|Максимум|Maximum|Maximum|Máximo|Máximo|Maksimum|زیادہ سے زیادہ
+st_range|Range|Variasiya genişliyi|المدى|Açıklık|Размах|Étendue|Spannweite|Rango|Amplitude|Jangkauan|وسعت
+st_q1|First quartile Q1|Birinci kvartil Q1|الربيع الأول Q1|Birinci çeyrek Q1|Первый квартиль Q1|Premier quartile Q1|Erstes Quartil Q1|Primer cuartil Q1|Primeiro quartil Q1|Kuartil pertama Q1|پہلا چوتھائی Q1
+st_q3|Third quartile Q3|Üçüncü kvartil Q3|الربيع الثالث Q3|Üçüncü çeyrek Q3|Третий квартиль Q3|Troisième quartile Q3|Drittes Quartil Q3|Tercer cuartil Q3|Terceiro quartil Q3|Kuartil ketiga Q3|تیسرا چوتھائی Q3
+st_iqr|Interquartile range|Kvartillərarası genişlik|المدى الربيعي|Çeyrekler açıklığı|Межквартильный размах|Écart interquartile|Interquartilsabstand|Rango intercuartílico|Amplitude interquartil|Jangkauan antarkuartil|بین چوتھائی وسعت
+st_var_pop|Population variance|Populyasiya dispersiyası|تباين المجتمع|Kitle varyansı|Дисперсия генеральной совокупности|Variance (population)|Varianz (Grundgesamtheit)|Varianza poblacional|Variância populacional|Varians populasi|آبادی کا تغیر
+st_var_sample|Sample variance|Seçmə dispersiyası|تباين العينة|Örneklem varyansı|Выборочная дисперсия|Variance (échantillon)|Stichprobenvarianz|Varianza muestral|Variância amostral|Varians sampel|نمونے کا تغیر
+st_sd_pop|Population standard deviation|Populyasiya standart kənarlaşması|الانحراف المعياري للمجتمع|Kitle standart sapması|Стандартное отклонение (совокупность)|Écart type (population)|Standardabweichung (Grundgesamtheit)|Desviación típica poblacional|Desvio-padrão populacional|Simpangan baku populasi|آبادی کا معیاری انحراف
+st_sd_sample|Sample standard deviation|Seçmə standart kənarlaşması|الانحراف المعياري للعينة|Örneklem standart sapması|Стандартное отклонение (выборка)|Écart type (échantillon)|Standardabweichung (Stichprobe)|Desviación típica muestral|Desvio-padrão amostral|Simpangan baku sampel|نمونے کا معیاری انحراف
+st_geo_mean|Geometric mean|Həndəsi orta|الوسط الهندسي|Geometrik ortalama|Среднее геометрическое|Moyenne géométrique|Geometrisches Mittel|Media geométrica|Média geométrica|Rata-rata geometrik|ہندسی اوسط
+st_harm_mean|Harmonic mean|Harmonik orta|الوسط التوافقي|Harmonik ortalama|Среднее гармоническое|Moyenne harmonique|Harmonisches Mittel|Media armónica|Média harmônica|Rata-rata harmonik|ہارمونک اوسط
+st_skew|Skewness|Asimmetriya|الالتواء|Çarpıklık|Асимметрия|Asymétrie|Schiefe|Asimetría|Assimetria|Kemencengan|جھکاؤ
+st_slope|Slope|Bucaq əmsalı|الميل|Eğim|Наклон|Pente|Steigung|Pendiente|Inclinação|Kemiringan|ڈھلوان
+st_intercept|Intercept|Sərbəst hədd|المقطع|Kesişim|Свободный член|Ordonnée à l’origine|Achsenabschnitt|Intercepto|Intercepto|Intersep|قطع
+st_r|Correlation r|Korrelyasiya r|الارتباط r|Korelasyon r|Корреляция r|Corrélation r|Korrelation r|Correlación r|Correlação r|Korelasi r|ارتباط r
+pr_normal|Normal|Normal|الطبيعي|Normal|Нормальное|Normale|Normal|Normal|Normal|Normal|نارمل
+pr_binomial|Binomial|Binomial|ذات الحدين|Binom|Биномиальное|Binomiale|Binomial|Binomial|Binomial|Binomial|دو رقمی
+pr_poisson|Poisson|Puasson|بواسون|Poisson|Пуассона|Poisson|Poisson|Poisson|Poisson|Poisson|پوائسون
+pr_geometric|Geometric|Həndəsi|الهندسي|Geometrik|Геометрическое|Géométrique|Geometrisch|Geométrica|Geométrica|Geometrik|ہندسی
+pr_exponential|Exponential|Eksponensial|الأسي|Üstel|Экспоненциальное|Exponentielle|Exponential|Exponencial|Exponencial|Eksponensial|قوت نمائی
+pr_uniform|Uniform|Bərabər|المنتظم|Düzgün|Равномерное|Uniforme|Gleichverteilung|Uniforme|Uniforme|Seragam|یکساں
+pr_t|Student t|Styudent t|ستيودنت t|Student t|Стьюдента t|Student t|Student-t|t de Student|t de Student|t Student|سٹوڈنٹ t
+pr_chi2|Chi-square|Xi-kvadrat|كاي تربيع|Ki-kare|Хи-квадрат|Khi-deux|Chi-Quadrat|Chi cuadrado|Qui-quadrado|Chi-kuadrat|کائی مربع
+pr_pdf|Probability (density)|Ehtimal (sıxlıq)|الاحتمال (الكثافة)|Olasılık (yoğunluk)|Вероятность (плотность)|Probabilité (densité)|Wahrscheinlichkeit (Dichte)|Probabilidad (densidad)|Probabilidade (densidade)|Peluang (kepadatan)|احتمال (کثافت)
+pr_cdf|Cumulative P(X ≤ x)|Kumulyativ P(X ≤ x)|التراكمي P(X ≤ x)|Kümülatif P(X ≤ x)|Функция распределения P(X ≤ x)|Cumulative P(X ≤ x)|Verteilungsfunktion P(X ≤ x)|Acumulada P(X ≤ x)|Acumulada P(X ≤ x)|Kumulatif P(X ≤ x)|مجموعی P(X ≤ x)
+pr_inverse|Inverse (x for probability p)|Tərs (p ehtimalı üçün x)|المعكوس (x للاحتمال p)|Ters (p olasılığı için x)|Обратная (x для вероятности p)|Inverse (x pour la probabilité p)|Quantil (x zur Wahrscheinlichkeit p)|Inversa (x para la probabilidad p)|Inversa (x para a probabilidade p)|Invers (x untuk peluang p)|معکوس (احتمال p کے لیے x)
+pr_upper|Upper tail P(X > x)|Yuxarı quyruq P(X > x)|الذيل الأعلى P(X > x)|Üst kuyruk P(X > x)|Правый хвост P(X > x)|Queue droite P(X > x)|Oberes Ende P(X > x)|Cola superior P(X > x)|Cauda superior P(X > x)|Ekor atas P(X > x)|بالائی دم P(X > x)
+nt_number|Integer n|Tam ədəd n|العدد الصحيح n|Tam sayı n|Целое n|Entier n|Ganze Zahl n|Entero n|Inteiro n|Bilangan bulat n|صحیح عدد n
+nt_second|Second integer m (for GCD/LCM)|İkinci tam ədəd m (ƏBOB/ƏKOB üçün)|العدد الثاني m (للقاسم والمضاعف المشترك)|İkinci tam sayı m (EBOB/EKOK için)|Второе число m (для НОД/НОК)|Deuxième entier m (PGCD/PPCM)|Zweite Zahl m (ggT/kgV)|Segundo entero m (MCD/MCM)|Segundo inteiro m (MDC/MMC)|Bilangan kedua m (FPB/KPK)|دوسرا عدد m (عاد اعظم/ذو اضعاف اقل)
+nt_prime|Prime?|Sadə ədəddir?|عدد أولي؟|Asal mı?|Простое?|Premier ?|Primzahl?|¿Primo?|Primo?|Prima?|مفرد عدد؟
+nt_yes|Yes|Bəli|نعم|Evet|Да|Oui|Ja|Sí|Sim|Ya|ہاں
+nt_no|No|Xeyr|لا|Hayır|Нет|Non|Nein|No|Não|Tidak|نہیں
+nt_factor|Prime factorization|Sadə vuruqlara ayırma|التحليل إلى عوامل أولية|Asal çarpanlara ayırma|Разложение на простые множители|Décomposition en facteurs premiers|Primfaktorzerlegung|Factorización prima|Fatoração em primos|Faktorisasi prima|مفرد اجزائے ضربی
+nt_divisors|Divisors|Bölənlər|القواسم|Bölenler|Делители|Diviseurs|Teiler|Divisores|Divisores|Pembagi|قاسم
+nt_gcd|Greatest common divisor|Ən böyük ortaq bölən|القاسم المشترك الأكبر|En büyük ortak bölen|НОД|PGCD|ggT|MCD|MDC|FPB|عاد اعظم
+nt_lcm|Least common multiple|Ən kiçik ortaq bölünən|المضاعف المشترك الأصغر|En küçük ortak kat|НОК|PPCM|kgV|MCM|MMC|KPK|ذو اضعاف اقل
+nt_phi|Euler’s totient φ(n)|Eyler funksiyası φ(n)|دالة أويلر φ(n)|Euler fonksiyonu φ(n)|Функция Эйлера φ(n)|Indicatrice d’Euler φ(n)|Eulersche Phi-Funktion φ(n)|Función φ de Euler|Função φ de Euler|Fungsi totient Euler φ(n)|اویلر کا φ(n)
+nt_next_prime|Next prime|Növbəti sadə ədəd|العدد الأولي التالي|Sonraki asal|Следующее простое|Nombre premier suivant|Nächste Primzahl|Siguiente primo|Próximo primo|Prima berikutnya|اگلا مفرد عدد
+cb_n|n (total)|n (cəmi)|n (الكلي)|n (toplam)|n (всего)|n (total)|n (gesamt)|n (total)|n (total)|n (total)|n (کل)
+cb_k|k (chosen)|k (seçilən)|k (المختار)|k (seçilen)|k (выбрано)|k (choisis)|k (ausgewählt)|k (elegidos)|k (escolhidos)|k (dipilih)|k (منتخب)
+cb_perm|Permutations P(n, k)|Yerləşdirmələr P(n, k)|التباديل P(n, k)|Permütasyon P(n, k)|Размещения A(n, k)|Arrangements A(n, k)|Variationen P(n, k)|Variaciones P(n, k)|Arranjos A(n, k)|Permutasi P(n, k)|ترتیبات P(n, k)
+cb_comb|Combinations C(n, k)|Kombinasiyalar C(n, k)|التوافيق C(n, k)|Kombinasyon C(n, k)|Сочетания C(n, k)|Combinaisons C(n, k)|Kombinationen C(n, k)|Combinaciones C(n, k)|Combinações C(n, k)|Kombinasi C(n, k)|انتخابات C(n, k)
+cb_fact|Factorial n!|Faktorial n!|المضروب n!|Faktöriyel n!|Факториал n!|Factorielle n!|Fakultät n!|Factorial n!|Fatorial n!|Faktorial n!|فیکٹوریل n!
+cb_rep|With repetition|Təkrarla|مع التكرار|Tekrarlı|С повторениями|Avec répétition|Mit Wiederholung|Con repetición|Com repetição|Dengan pengulangan|تکرار کے ساتھ
+se_sum|Finite sum Σ|Sonlu cəm Σ|مجموع منته Σ|Sonlu toplam Σ|Конечная сумма Σ|Somme finie Σ|Endliche Summe Σ|Suma finita Σ|Soma finita Σ|Jumlah hingga Σ|محدود مجموعہ Σ
+se_product|Finite product Π|Sonlu hasil Π|جداء منته Π|Sonlu çarpım Π|Конечное произведение Π|Produit fini Π|Endliches Produkt Π|Producto finito Π|Produto finito Π|Hasil kali hingga Π|محدود حاصل ضرب Π
+se_infinite|Infinite series|Sonsuz sıra|متسلسلة لا نهائية|Sonsuz seri|Бесконечный ряд|Série infinie|Unendliche Reihe|Serie infinita|Série infinita|Deret tak hingga|لامحدود سلسلہ
+se_arith|Arithmetic progression|Ədədi silsilə|متتالية حسابية|Aritmetik dizi|Арифметическая прогрессия|Suite arithmétique|Arithmetische Folge|Progresión aritmética|Progressão aritmética|Barisan aritmetika|حسابی ترقی
+se_geom|Geometric progression|Həndəsi silsilə|متتالية هندسية|Geometrik dizi|Геометрическая прогрессия|Suite géométrique|Geometrische Folge|Progresión geométrica|Progressão geométrica|Barisan geometri|ہندسی ترقی
+se_term|General term (in n)|Ümumi hədd (n ilə)|الحد العام (بدلالة n)|Genel terim (n ile)|Общий член (через n)|Terme général (en n)|Allgemeines Glied (in n)|Término general (en n)|Termo geral (em n)|Suku umum (dalam n)|عمومی رقم (n میں)
+se_first|First term a₁|Birinci hədd a₁|الحد الأول a₁|İlk terim a₁|Первый член a₁|Premier terme a₁|Erstes Glied a₁|Primer término a₁|Primeiro termo a₁|Suku pertama a₁|پہلی رقم a₁
+se_diff|Common difference d|Fərq d|الأساس d|Ortak fark d|Разность d|Raison d|Differenz d|Diferencia d|Razão d|Beda d|مشترک فرق d
+se_ratio|Common ratio r|Vuruq q (r)|الأساس r|Ortak oran r|Знаменатель r|Raison r|Quotient r|Razón r|Razão r|Rasio r|مشترک نسبت r
+se_count|Number of terms n|Hədlərin sayı n|عدد الحدود n|Terim sayısı n|Число членов n|Nombre de termes n|Anzahl der Glieder n|Número de términos n|Número de termos n|Banyak suku n|ارقام کی تعداد n
+se_nth|n-th term|n-ci hədd|الحد النوني|n. terim|n-й член|n-ième terme|n-tes Glied|Término n-ésimo|n-ésimo termo|Suku ke-n|n ویں رقم
+se_partial|Sum of n terms|n həddin cəmi|مجموع n حد|n terimin toplamı|Сумма n членов|Somme des n termes|Summe von n Gliedern|Suma de n términos|Soma de n termos|Jumlah n suku|n ارقام کا مجموعہ
+se_inf_sum|Sum to infinity|Sonsuz cəm|المجموع إلى ما لا نهاية|Sonsuz toplam|Сумма бесконечной прогрессии|Somme infinie|Unendliche Summe|Suma infinita|Soma infinita|Jumlah tak hingga|لامحدود تک مجموعہ
+se_diverges|The series diverges|Sıra dağılır|المتسلسلة متباعدة|Seri ıraksaktır|Ряд расходится|La série diverge|Die Reihe divergiert|La serie diverge|A série diverge|Deret divergen|سلسلہ منتشر ہے
+tri_hint|Enter any 3 values including at least one side; angles in degrees|Ən azı bir tərəf daxil olmaqla 3 qiymət daxil edin; bucaqlar dərəcə ilə|أدخل 3 قيم منها ضلع واحد على الأقل؛ الزوايا بالدرجات|En az bir kenar dahil 3 değer girin; açılar derece cinsinden|Введите 3 величины, хотя бы одну сторону; углы в градусах|Saisissez 3 valeurs dont au moins un côté ; angles en degrés|3 Werte eingeben, mindestens eine Seite; Winkel in Grad|Introduce 3 valores con al menos un lado; ángulos en grados|Digite 3 valores com pelo menos um lado; ângulos em graus|Masukkan 3 nilai dengan minimal satu sisi; sudut dalam derajat|کم از کم ایک ضلع سمیت 3 قدریں درج کریں؛ زاویے ڈگری میں
+tri_area|Area|Sahə|المساحة|Alan|Площадь|Aire|Fläche|Área|Área|Luas|رقبہ
+tri_perimeter|Perimeter|Perimetr|المحيط|Çevre|Периметр|Périmètre|Umfang|Perímetro|Perímetro|Keliling|احاطہ
+tri_inradius|Inradius|Daxilə çəkilmiş çevrənin radiusu|نصف قطر الدائرة الداخلية|İç teğet çember yarıçapı|Радиус вписанной окружности|Rayon du cercle inscrit|Inkreisradius|Radio inscrito|Raio inscrito|Jari-jari lingkaran dalam|اندرونی دائرے کا رداس
+tri_circumradius|Circumradius|Xaricə çəkilmiş çevrənin radiusu|نصف قطر الدائرة المحيطة|Çevrel çember yarıçapı|Радиус описанной окружности|Rayon du cercle circonscrit|Umkreisradius|Radio circunscrito|Raio circunscrito|Jari-jari lingkaran luar|بیرونی دائرے کا رداس
+tri_solution|Triangle %1$s|Üçbucaq %1$s|المثلث %1$s|Üçgen %1$s|Треугольник %1$s|Triangle %1$s|Dreieck %1$s|Triángulo %1$s|Triângulo %1$s|Segitiga %1$s|مثلث %1$s
+co_two_points|Two points|İki nöqtə|نقطتان|İki nokta|Две точки|Deux points|Zwei Punkte|Dos puntos|Dois pontos|Dua titik|دو نقاط
+co_circle3|Circle through three points|Üç nöqtədən keçən çevrə|دائرة تمر بثلاث نقاط|Üç noktadan geçen çember|Окружность через три точки|Cercle passant par trois points|Kreis durch drei Punkte|Circunferencia por tres puntos|Circunferência por três pontos|Lingkaran melalui tiga titik|تین نقاط سے گزرتا دائرہ
+co_polygon|Polygon area (shoelace)|Çoxbucaqlının sahəsi (Qauss düsturu)|مساحة المضلع (صيغة شو لايس)|Çokgen alanı (ayakkabı bağı)|Площадь многоугольника (формула Гаусса)|Aire d’un polygone (formule du lacet)|Polygonfläche (Gaußsche Trapezformel)|Área de polígono (fórmula del cordón)|Área de polígono (fórmula do cadarço)|Luas poligon (rumus tali sepatu)|کثیر الاضلاع کا رقبہ (شو لیس)
+co_points_hint|Points as x,y; one per line|Nöqtələr x,y şəklində; hər sətirdə biri|النقاط بالشكل x,y؛ نقطة في كل سطر|Noktalar x,y biçiminde; her satıra bir tane|Точки в виде x,y; по одной в строке|Points sous la forme x,y ; un par ligne|Punkte als x,y; einer pro Zeile|Puntos como x,y; uno por línea|Pontos como x,y; um por linha|Titik sebagai x,y; satu per baris|نقاط x,y کی شکل میں؛ ہر سطر میں ایک
+co_distance|Distance|Məsafə|المسافة|Uzaklık|Расстояние|Distance|Abstand|Distancia|Distância|Jarak|فاصلہ
+co_midpoint|Midpoint|Orta nöqtə|نقطة المنتصف|Orta nokta|Середина|Milieu|Mittelpunkt|Punto medio|Ponto médio|Titik tengah|درمیانی نقطہ
+co_slope|Slope|Bucaq əmsalı|الميل|Eğim|Угловой коэффициент|Pente|Steigung|Pendiente|Inclinação|Gradien|ڈھلوان
+co_line|Line equation|Düz xəttin tənliyi|معادلة المستقيم|Doğru denklemi|Уравнение прямой|Équation de la droite|Geradengleichung|Ecuación de la recta|Equação da reta|Persamaan garis|خط کی مساوات
+co_center|Center|Mərkəz|المركز|Merkez|Центр|Centre|Mittelpunkt|Centro|Centro|Pusat|مرکز
+co_radius|Radius|Radius|نصف القطر|Yarıçap|Радиус|Rayon|Radius|Radio|Raio|Jari-jari|رداس
+co_vertical|Vertical line (slope undefined)|Şaquli xətt (bucaq əmsalı yoxdur)|مستقيم رأسي (الميل غير معرّف)|Dikey doğru (eğim tanımsız)|Вертикальная прямая (коэффициент не определён)|Droite verticale (pente indéfinie)|Senkrechte Gerade (Steigung undefiniert)|Recta vertical (pendiente indefinida)|Reta vertical (inclinação indefinida)|Garis vertikal (gradien tak terdefinisi)|عمودی خط (ڈھلوان غیر متعین)
+nm_newton|Newton’s method|Nyuton üsulu|طريقة نيوتن|Newton yöntemi|Метод Ньютона|Méthode de Newton|Newton-Verfahren|Método de Newton|Método de Newton|Metode Newton|نیوٹن کا طریقہ
+nm_bisection|Bisection|Yarıya bölmə|التنصيف|İkiye bölme|Бисекция|Dichotomie|Bisektion|Bisección|Bissecção|Biseksi|تنصیف
+nm_secant|Secant|Kəsən üsulu|القاطع|Kiriş|Секущих|Sécante|Sekante|Secante|Secante|Secant|قاطع
+nm_trapezoid|Trapezoidal rule|Trapesiya düsturu|قاعدة شبه المنحرف|Yamuk kuralı|Метод трапеций|Méthode des trapèzes|Trapezregel|Regla del trapecio|Regra do trapézio|Aturan trapesium|ذوزنقہ کا اصول
+nm_simpson|Simpson’s rule|Simpson düsturu|قاعدة سمبسون|Simpson kuralı|Метод Симпсона|Méthode de Simpson|Simpsonregel|Regla de Simpson|Regra de Simpson|Aturan Simpson|سمپسن کا اصول
+nm_start|Starting value x₀|Başlanğıc qiymət x₀|القيمة الابتدائية x₀|Başlangıç değeri x₀|Начальное значение x₀|Valeur initiale x₀|Startwert x₀|Valor inicial x₀|Valor inicial x₀|Nilai awal x₀|ابتدائی قدر x₀
+nm_second|Second value x₁ / interval end|İkinci qiymət x₁ / aralığın sonu|القيمة الثانية x₁ / نهاية المجال|İkinci değer x₁ / aralık sonu|Второе значение x₁ / конец отрезка|Seconde valeur x₁ / fin de l’intervalle|Zweiter Wert x₁ / Intervallende|Segundo valor x₁ / fin del intervalo|Segundo valor x₁ / fim do intervalo|Nilai kedua x₁ / akhir interval|دوسری قدر x₁ / وقفے کا اختتام
+nm_n|Subintervals n|Alt aralıqlar n|عدد الفترات الجزئية n|Alt aralık n|Число разбиений n|Sous-intervalles n|Teilintervalle n|Subintervalos n|Subintervalos n|Subinterval n|ذیلی وقفے n
+nm_iterations|Iterations|İterasiyalar|التكرارات|Yinelemeler|Итерации|Itérations|Iterationen|Iteraciones|Iterações|Iterasi|تکرار
+nm_root|Root|Kök|الجذر|Kök|Корень|Racine|Nullstelle|Raíz|Raiz|Akar|جذر
+nm_no_converge|Did not converge|Yığılmadı|لم تتقارب|Yakınsamadı|Не сошлось|N’a pas convergé|Nicht konvergiert|No convergió|Não convergiu|Tidak konvergen|مرتکز نہیں ہوا
+nm_reference|Reference value (adaptive Gauss–Kronrod)|İstinad qiyməti (adaptiv Qauss–Kronrod)|القيمة المرجعية (غاوس–كرونرود التكيفي)|Referans değer (uyarlamalı Gauss–Kronrod)|Эталон (адаптивный Гаусс–Кронрод)|Valeur de référence (Gauss–Kronrod adaptatif)|Referenzwert (adaptives Gauß–Kronrod)|Valor de referencia (Gauss–Kronrod adaptativo)|Valor de referência (Gauss–Kronrod adaptativo)|Nilai acuan (Gauss–Kronrod adaptif)|حوالہ قدر (موافقتی گاؤس–کرونروڈ)
