@@ -1,0 +1,214 @@
+package com.nibrascode.mathphysics.ui.graph
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.positionChanged
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.nibrascode.mathphysics.R
+import com.nibrascode.mathphysics.engine.core.*
+import com.nibrascode.mathphysics.engine.solve.RootFinding
+import com.nibrascode.mathphysics.ui.common.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlin.math.*
+
+data class Viewport(val cx: Double = 0.0, val cy: Double = 0.0, val halfW: Double = 10.0)
+
+private data class Analysis(val roots: List<Pair<Int, Double>>, val extrema: List<Triple<Int, Double, Boolean>>, val intersections: List<Triple<Pair<Int, Int>, Double, Double>>)
+
+/** Finds sign changes on a fine grid, then polishes each bracket with Brent's method. */
+private fun rootsOf(f: (Double) -> Double, a: Double, b: Double, n: Int = 800): List<Double> {
+    val out = ArrayList<Double>()
+    var x0 = a; var y0 = f(a)
+    for (i in 1..n) {
+        val x1 = a + (b - a) * i / n; val y1 = f(x1)
+        if (y0.isFinite() && y1.isFinite()) {
+            if (y0 == 0.0) out += x0
+            else if (y0 * y1 < 0) {
+                RootFinding.brent(f, x0, x1)?.let { r ->
+                    // discard poles: |f| must actually be small near r
+                    val scale = max(1.0, max(abs(y0), abs(y1)))
+                    if (abs(f(r)) < 1e-6 * scale) out += r
+                }
+            }
+        }
+        x0 = x1; y0 = y1
+    }
+    return out.distinctBy { (it * 1e9).roundToLong() }
+}
+
+private fun analyse(fs: List<Pair<Int, (Double) -> Double>>, a: Double, b: Double): Analysis {
+    val roots = fs.flatMap { (i, f) -> rootsOf(f, a, b).map { i to it } }
+    val h = (b - a) * 1e-5
+    val ext = fs.flatMap { (i, f) ->
+        val d = { x: Double -> (f(x + h) - f(x - h)) / (2 * h) }
+        rootsOf(d, a, b).mapNotNull { x ->
+            val dd = (f(x + 10 * h) - 2 * f(x) + f(x - 10 * h)); if (!dd.isFinite() || abs(dd) < 1e-14) null else Triple(i, x, dd > 0)
+        }
+    }
+    val inter = ArrayList<Triple<Pair<Int, Int>, Double, Double>>()
+    for (p in fs.indices) for (q in p + 1 until fs.size) {
+        val (i, f) = fs[p]; val (j, g) = fs[q]
+        rootsOf({ x -> f(x) - g(x) }, a, b).forEach { x -> inter += Triple(i to j, x, f(x)) }
+    }
+    return Analysis(roots.take(40), ext.take(40), inter.take(40))
+}
+
+@Composable
+fun GraphScreen() {
+    val env = LocalEnv.current
+    val funcs = remember { mutableStateListOf("sin(x)", "x^2/10 - 1") }
+    var vp by remember { mutableStateOf(Viewport()) }
+    var trace by remember { mutableStateOf<Double?>(null) }
+    val angle = env.settings.angle
+    val compiled = funcs.map { t -> runCatching { val e = Parser.parseExpr(t); if ((e.variables() - setOf("x")).isNotEmpty()) throw MathException(ErrorCode.UNKNOWN_VARIABLE, (e.variables() - setOf("x")).first()); Compiler.compile(e, listOf("x"), angle) } }
+    val fns: List<Pair<Int, (Double) -> Double>> = compiled.mapIndexedNotNull { i, r -> r.getOrNull()?.let { g -> val buf = DoubleArray(1); i to { x: Double -> buf[0] = x; g(buf) } } }
+    var analysis by remember { mutableStateOf<Analysis?>(null) }
+    LaunchedEffect(funcs.toList(), vp, angle) {
+        analysis = null
+        kotlinx.coroutines.delay(150)
+        val a = vp.cx - vp.halfW; val b = vp.cx + vp.halfW
+        val local = funcs.mapIndexedNotNull { i, t -> runCatching { val g = Compiler.compile(Parser.parseExpr(t), listOf("x"), angle); val buf = DoubleArray(1); i to { x: Double -> buf[0] = x; g(buf) } }.getOrNull() }
+        analysis = withContext(Dispatchers.Default) { runCatching { analyse(local, a, b) }.getOrNull() }
+    }
+    ToolScaffold(stringResource(R.string.nav_graph), actions = {
+        IconButton(onClick = { vp = Viewport(); trace = null }) { Icon(Icons.Default.CenterFocusStrong, stringResource(R.string.graph_reset)) }
+    }) {
+        GraphCanvas(fns, vp, { vp = it }, trace, { trace = it }, analysis)
+        Text(stringResource(R.string.graph_trace), style = MaterialTheme.typography.bodySmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { vp = vp.copy(halfW = vp.halfW / 1.5) }) { Icon(Icons.Default.ZoomIn, null) }
+            OutlinedButton(onClick = { vp = vp.copy(halfW = vp.halfW * 1.5) }) { Icon(Icons.Default.ZoomOut, null) }
+        }
+        funcs.forEachIndexed { i, t ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(14.dp).clip(CircleShape).background(SERIES_COLORS[i % SERIES_COLORS.size])); Spacer(Modifier.width(8.dp))
+                ExprField(t, { funcs[i] = it }, "y${i + 1} = …", Modifier.weight(1f))
+                IconButton(onClick = { funcs.removeAt(i) }) { Icon(Icons.Default.Delete, stringResource(R.string.action_delete)) }
+            }
+            compiled.getOrNull(i)?.exceptionOrNull()?.let { if (t.isNotBlank()) ErrorCard(it) }
+        }
+        if (funcs.size < 6) OutlinedButton(onClick = { funcs.add("") }) { Icon(Icons.Default.Add, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.graph_add)) }
+        trace?.let { x ->
+            ResultCard(stringResource(R.string.graph_values_at), Exactness.APPROXIMATE) {
+                fns.forEach { (i, f) -> ValueRow("y${i + 1}(${env.fmt(x)})", env.fmt(f(x))) }
+            }
+        }
+        val a = analysis
+        if (a == null) LinearProgressIndicator(Modifier.fillMaxWidth()) else ResultCard(stringResource(R.string.graph_analysis), Exactness.APPROXIMATE) {
+            if (a.roots.isNotEmpty()) { Text(stringResource(R.string.graph_roots), style = MaterialTheme.typography.labelLarge)
+                a.roots.forEach { (i, x) -> ValueRow("y${i + 1}", "x = ${env.fmt(x)}") } }
+            if (a.extrema.isNotEmpty()) { Text(stringResource(R.string.graph_extrema), style = MaterialTheme.typography.labelLarge)
+                a.extrema.forEach { (i, x, min) -> ValueRow("y${i + 1} " + stringResource(if (min) R.string.graph_min else R.string.graph_max), "(${env.fmt(x)}, ${env.fmt(fns.first { it.first == i }.second(x))})") } }
+            if (a.intersections.isNotEmpty()) { Text(stringResource(R.string.graph_intersections), style = MaterialTheme.typography.labelLarge)
+                a.intersections.forEach { (p, x, y) -> ValueRow("y${p.first + 1} ∩ y${p.second + 1}", "(${env.fmt(x)}, ${env.fmt(y)})") } }
+            if (a.roots.isEmpty() && a.extrema.isEmpty() && a.intersections.isEmpty()) Text(stringResource(R.string.label_no_results))
+        }
+    }
+}
+
+@Composable
+private fun GraphCanvas(fns: List<Pair<Int, (Double) -> Double>>, vp: Viewport, onVp: (Viewport) -> Unit, trace: Double?, onTrace: (Double?) -> Unit, analysis: Analysis?) {
+    val tm = rememberTextMeasurer()
+    val grid = MaterialTheme.colorScheme.outlineVariant
+    val axis = MaterialTheme.colorScheme.onSurfaceVariant
+    val bg = MaterialTheme.colorScheme.surfaceContainerLow
+    val vpState = rememberUpdatedState(vp)
+    Canvas(
+        Modifier.fillMaxWidth().height(340.dp).clip(RoundedCornerShape(16.dp)).background(bg).pointerInput(Unit) {
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                var multi = false
+                val w = size.width.toDouble()
+                fun xAt(px: Float) = vpState.value.cx - vpState.value.halfW + px / w * 2 * vpState.value.halfW
+                onTrace(xAt(down.position.x))
+                do {
+                    val ev = awaitPointerEvent()
+                    val n = ev.changes.count { it.pressed }
+                    if (n >= 2) {
+                        multi = true; onTrace(null)
+                        val z = ev.calculateZoom(); val pan = ev.calculatePan(); val c = ev.calculateCentroid()
+                        val v = vpState.value; val unit = 2 * v.halfW / w
+                        val nh = (v.halfW / z).coerceIn(1e-6, 1e6)
+                        val fx = v.cx - v.halfW + (c.x - pan.x) * unit; val fy = v.cy + (size.height / 2f - (c.y - pan.y)) * unit
+                        val nu = 2 * nh / w
+                        val ncx = fx - c.x * nu + nh
+                        val ncy = fy - (size.height / 2f - c.y) * nu
+                        onVp(Viewport(ncx, ncy, nh))
+                    } else if (n == 1 && !multi) {
+                        val ch = ev.changes.first { it.pressed }
+                        onTrace(xAt(ch.position.x))
+                    } else if (n == 1 && multi) {
+                        val pan = ev.calculatePan(); val v = vpState.value; val unit = 2 * v.halfW / w
+                        onVp(v.copy(cx = v.cx - pan.x * unit, cy = v.cy + pan.y * unit))
+                    }
+                    ev.changes.forEach { if (it.positionChanged()) it.consume() }
+                } while (ev.changes.any { it.pressed })
+            }
+        }
+    ) {
+        val unit = 2 * vp.halfW / size.width
+        val x0 = vp.cx - vp.halfW
+        val halfH = size.height / 2 * unit
+        fun sx(x: Double) = ((x - x0) / unit).toFloat()
+        fun sy(y: Double) = (size.height / 2 - (y - vp.cy) / unit).toFloat()
+        // grid with "nice" spacing
+        val raw = vp.halfW / 5; val mag = 10.0.pow(floor(log10(raw))); val step = listOf(1.0, 2.0, 5.0, 10.0).map { it * mag }.first { it >= raw }
+        var gx = ceil(x0 / step) * step
+        while (gx <= vp.cx + vp.halfW) { drawLine(grid, Offset(sx(gx), 0f), Offset(sx(gx), size.height), 1f)
+            if (abs(gx) > step / 2) drawText(tm, NumberFormatter.format(gx, 4), Offset(sx(gx) + 2, (sy(0.0) + 2).coerceIn(0f, size.height - 16)), TextStyle(color = axis, fontSize = 9.sp)); gx += step }
+        var gy = ceil((vp.cy - halfH) / step) * step
+        while (gy <= vp.cy + halfH) { drawLine(grid, Offset(0f, sy(gy)), Offset(size.width, sy(gy)), 1f)
+            if (abs(gy) > step / 2) drawText(tm, NumberFormatter.format(gy, 4), Offset((sx(0.0) + 3).coerceIn(0f, size.width - 30), sy(gy) - 14), TextStyle(color = axis, fontSize = 9.sp)); gy += step }
+        drawLine(axis, Offset(0f, sy(0.0)), Offset(size.width, sy(0.0)), 1.6f)
+        drawLine(axis, Offset(sx(0.0), 0f), Offset(sx(0.0), size.height), 1.6f)
+        val n = size.width.toInt().coerceAtMost(1400)
+        for ((i, f) in fns) {
+            val col = SERIES_COLORS[i % SERIES_COLORS.size]
+            val p = Path(); var pen = false; var lastY = 0.0
+            for (k in 0..n) {
+                val x = x0 + 2 * vp.halfW * k / n; val y = f(x)
+                if (!y.isFinite() || abs(y - vp.cy) > halfH * 50 || (pen && abs(y - lastY) > halfH * 4)) { pen = false; lastY = y; continue }
+                if (!pen) p.moveTo(sx(x), sy(y)) else p.lineTo(sx(x), sy(y))
+                pen = true; lastY = y
+            }
+            drawPath(p, col, style = Stroke(3.5f))
+        }
+        analysis?.let { a ->
+            a.roots.forEach { (_, x) -> drawCircle(Color.White, 5f, Offset(sx(x), sy(0.0))); drawCircle(axis, 5f, Offset(sx(x), sy(0.0)), style = Stroke(2f)) }
+            a.extrema.forEach { (i, x, _) -> fns.firstOrNull { it.first == i }?.let { (_, f) -> drawCircle(SERIES_COLORS[i % SERIES_COLORS.size], 5f, Offset(sx(x), sy(f(x)))) } }
+            a.intersections.forEach { (_, x, y) -> drawCircle(Color(0xFFE0525B), 6f, Offset(sx(x), sy(y)), style = Stroke(2.5f)) }
+        }
+        trace?.let { x ->
+            drawLine(axis, Offset(sx(x), 0f), Offset(sx(x), size.height), 1f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)))
+            fns.forEach { (i, f) -> val y = f(x); if (y.isFinite()) drawCircle(SERIES_COLORS[i % SERIES_COLORS.size], 7f, Offset(sx(x), sy(y))) }
+        }
+    }
+}

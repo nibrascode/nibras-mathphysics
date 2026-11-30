@@ -1,0 +1,95 @@
+package com.nibrascode.mathphysics.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.nibrascode.mathphysics.R
+import com.nibrascode.mathphysics.data.AppContainer
+import com.nibrascode.mathphysics.data.AppSettings
+import com.nibrascode.mathphysics.ui.calc.CalculatorScreen
+import com.nibrascode.mathphysics.ui.common.AppEnv
+import com.nibrascode.mathphysics.ui.common.LocalEnv
+import com.nibrascode.mathphysics.ui.tools.ConverterScreen
+import com.nibrascode.mathphysics.ui.graph.GraphScreen
+import com.nibrascode.mathphysics.ui.math.MathHome
+import com.nibrascode.mathphysics.ui.math.MathToolScreen
+import com.nibrascode.mathphysics.ui.more.*
+import com.nibrascode.mathphysics.ui.physics.FormulaScreen
+import com.nibrascode.mathphysics.ui.physics.PhysicsHome
+import com.nibrascode.mathphysics.ui.physics.TopicScreen
+import com.nibrascode.mathphysics.ui.tools.ScanScreen
+import com.nibrascode.mathphysics.ui.sim.SimScreen
+import com.nibrascode.mathphysics.ui.sim.SimsHome
+import com.nibrascode.mathphysics.ui.three.ThreeHome
+import com.nibrascode.mathphysics.ui.three.ThreeScreen
+
+private data class Dest(val route: String, val label: Int, val icon: ImageVector)
+private val DESTS = listOf(
+    Dest("calc", R.string.nav_calculator, Icons.Default.Calculate),
+    Dest("math", R.string.nav_math, Icons.Default.Functions),
+    Dest("physics", R.string.nav_physics, Icons.Default.Science),
+    Dest("graph", R.string.nav_graph, Icons.Default.ShowChart),
+    Dest("more", R.string.nav_more, Icons.Default.Apps)
+)
+
+@Composable
+fun NibrasRoot(container: AppContainer, settings: AppSettings) {
+    val nav = rememberNavController()
+    val env = remember(settings) { AppEnv(container, settings, navigate = { nav.navigate(it) }, back = { nav.popBackStack() }) }
+    val entry by nav.currentBackStackEntryAsState()
+    val current = entry?.destination?.route
+    val topLevel = DESTS.any { it.route == current }
+    val wide = LocalConfiguration.current.screenWidthDp >= 600
+    fun go(route: String) = nav.navigate(route) {
+        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true; restoreState = true
+    }
+    CompositionLocalProvider(LocalEnv provides env) {
+        Row(Modifier.fillMaxSize()) {
+            if (wide) NavigationRail {
+                DESTS.forEach { d -> NavigationRailItem(selected = current == d.route, onClick = { go(d.route) }, icon = { Icon(d.icon, null) }, label = { Text(stringResource(d.label)) }) }
+            }
+            Scaffold(Modifier.weight(1f), contentWindowInsets = WindowInsets(0), bottomBar = {
+                if (!wide && topLevel) NavigationBar {
+                    DESTS.forEach { d -> NavigationBarItem(selected = current == d.route, onClick = { go(d.route) }, icon = { Icon(d.icon, null) }, label = { Text(stringResource(d.label), maxLines = 1) }) }
+                }
+            }) { pad ->
+                NavHost(nav, startDestination = "calc", modifier = Modifier.padding(pad)) {
+                    composable("calc") { CalculatorScreen() }
+                    composable("math") { MathHome() }
+                    composable("math/{tool}?q={q}", arguments = listOf(navArgument("q") { type = NavType.StringType; nullable = true; defaultValue = null })) {
+                        MathToolScreen(it.arguments?.getString("tool") ?: "equation", it.arguments?.getString("q"))
+                    }
+                    composable("physics") { PhysicsHome() }
+                    composable("topic/{topic}") { TopicScreen(it.arguments?.getString("topic")!!) }
+                    composable("formula/{id}") { FormulaScreen(it.arguments?.getString("id")!!) }
+                    composable("graph") { GraphScreen() }
+                    composable("more") { MoreScreen() }
+                    composable("three") { ThreeHome() }
+                    composable("three/{id}") { ThreeScreen(it.arguments?.getString("id")!!) }
+                    composable("sims") { SimsHome() }
+                    composable("sim/{id}") { SimScreen(it.arguments?.getString("id")!!) }
+                    composable("converter") { ConverterScreen() }
+                    composable("scan") { ScanScreen() }
+                    composable("history") { HistoryScreen() }
+                    composable("settings") { SettingsScreen() }
+                    composable("premium") { PremiumScreen() }
+                    composable("about") { AboutScreen() }
+                }
+            }
+        }
+    }
+}
