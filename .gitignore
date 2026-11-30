@@ -9,3 +9,7 @@ local.properties
 /release-artifacts/*.aab
 *.jks
 *.keystore
+signing.properties
+*.p12
+.env
+.env.*
