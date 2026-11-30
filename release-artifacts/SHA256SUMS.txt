@@ -1,7 +1,10 @@
 d00f644be8be54f462d760844918d8692779a4d8d8e9dc631704c35ad12f78e6  nibras-mathphysics-1.0.0-arm64-v8a-debug.apk
+12ccece77dfdad1f0c9059dda289288428bb45e5fe51a19cc73400cdcf0238e3  nibras-mathphysics-1.0.0-arm64-v8a-release-debugsigned.apk
 4abba0d5c39c944af9112bc2da459e491cda587fba7037322af8b5ca2715a498  nibras-mathphysics-1.0.0-arm64-v8a-release-unsigned.apk
 5b3728d1c44ce43728bbf956281258a5cf56e7558e9791d3994f973bc9a65585  nibras-mathphysics-1.0.0-armeabi-v7a-release-unsigned.apk
 db316789f5fd1753491e6b2034ca67915ee22fb03de7074e52b615f2fc23dac4  nibras-mathphysics-1.0.0-universal-debug.apk
+72b4369ef6665f15121331634759445cd1edf28acd98e34f02c2722d941deefe  nibras-mathphysics-1.0.0-universal-release-debugsigned.apk
 9f35d7f423a0ea3be3561c3c2680c518cfa492f0b32378c2252ab2cbfd4724f0  nibras-mathphysics-1.0.0-universal-release-unsigned.apk
+ba500026f48e3eb928fbc997d54384eefc1b17322159abf3ac4a53879c5acbe4  nibras-mathphysics-1.0.0-x86_64-release-debugsigned.apk
 1d4bdc1c0a7ea68641717dcdfa2730f11c5334e54d5589e11ea7280944d35d3d  nibras-mathphysics-1.0.0-x86_64-release-unsigned.apk
 2fcc4cb697ef9b2da2b8f7fdb060c131c876fc7a835cfd26cde8755e573013e4  nibras-mathphysics-1.0.0-release-unsigned.aab

@@ -218,7 +218,7 @@ private fun Key(label: String, modifier: Modifier, small: Boolean = false, tone:
     Surface(onClick = onClick, color = bg, contentColor = fg, shape = MaterialTheme.shapes.medium, modifier = modifier.height(if (small) 40.dp else 56.dp)) {
         Box(contentAlignment = Alignment.Center) {
             if (label == "⌫") Icon(Icons.AutoMirrored.Filled.Backspace, null)
-            else Text(label.removeSuffix("("), fontSize = if (small) 14.sp else 22.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+            else Text(if (label.length > 1) label.removeSuffix("(") else label, fontSize = if (small) 14.sp else 22.sp, fontWeight = FontWeight.Medium, maxLines = 1)
         }
     }
 }
