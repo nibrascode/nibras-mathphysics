@@ -1,0 +1,62 @@
+# Nibras Math & Physics
+
+This is a native Android app (Kotlin, Jetpack Compose, Material 3) for offline mathematics and physics. It was developed by **Nibras Code**.
+- Package: `com.nibrascode.mathphysics`. The debug build uses the suffix `.debug`.
+- minSdk 26 (Android 8.0). target/compileSdk 37.
+- It does not use a WebView. It requests **no INTERNET permission and no CAMERA permission**: the scanner uses the system camera app or the photo picker.
+
+## Features
+| Area | What is implemented |
+|---|---|
+| Calculator | Modes: standard, scientific, programmer (HEX/DEC/OCT/BIN, bitwise), fraction (exact rationals, mixed numbers) and complex. Also included: history, memory (MC/MR/M+/M−), `ans`, DEG/RAD/GRAD, and user-defined constants stored in Room plus built-in physical constants. |
+| Symbolic/numeric engine | Own parser with correct precedence and implicit multiplication. Exact rational arithmetic and a simplifier. Derivatives with steps. Integrals (symbolic rules plus adaptive Simpson / Gauss–Kronrod style numerics). Limits. Linear/quadratic/cubic/quartic/polynomial and numeric solvers. Systems, inequalities, ODEs (numeric RK4, plus constant-coefficient closed forms). Matrices (exact determinant, inverse, RREF with row operations, rank, null space, characteristic polynomial, eigenvalues). Vectors, complex numbers, statistics/regression, distributions, number theory, combinatorics, series, triangle solver (including the ambiguous SSA case) and coordinate geometry. Every result is labelled **Exact** or **Approximate**. |
+| Graphing | Up to 6 functions. Pinch-zoom and two-finger pan. Touch trace. Automatic roots, extrema and intersections in the visible range, using a sign-change scan plus Brent's method, with poles filtered out. |
+| Physics | 185 formulas in 31 topics and 6 modules. The **universal formula solver** solves for any variable: symbolic isolation, with a numeric fallback. It shows steps with substituted SI values, uses unit pickers per quantity, checks dimensional consistency, applies domain constraints (positive / acute angle) with rejected candidates, notes periodic solutions, and gives a plain-language explanation ("if m doubles, F doubles"). |
+| Live figures | About 45 formulas show a live figure: projectile, pendulum, spring, lens, circuits, Snell, waves, circular motion, orbits, 3D solids, free fall and blocks/incline. Each known value has a slider. Results and the figure update while you drag. |
+| 3D module | Own software renderer on a Compose Canvas: perspective projection, painter's algorithm and Lambert-style shading, with no GL or 3D engine. One finger rotates; two fingers zoom and pan. Contents: 14 solids with live volume, area, lateral/base area, diagonal and slant height from sliders; surfaces z=f(x,y); parametric curves and surfaces; 3D vectors (dot, cross, angle); a force diagram (resultant and direction angles); electric field lines (RK4); Kepler orbits in 3D (animated); a spherical pendulum (RK4, with L_z and energy-drift readout); and a 3D spring. |
+| Simulations | Animated simulations, each with sliders and live outputs: projectile (exact vs RK4 with quadratic drag), free fall (with drag), incline with static/kinetic friction and force arrows, pendulum (RK4, small-angle vs exact AGM period), damped spring (regimes), RC charging and RLC AC with a resonance curve, wave superposition (beats) and standing waves, planetary orbit (velocity-Verlet/RK), and a thin-lens ray diagram. |
+| Unit converter | 24 categories, including the 18 required. Uses 34-digit BigDecimal and shows a table of all units. |
+| Scanner | Take a photo with the system camera or pick an image. Then rotate, crop with draggable corners, and run **ML Kit Text Recognition (bundled model, on-device, offline)**. The recognised text is editable and can be sent to the equation solver or the simplifier. |
+| Storage | Room (history and custom constants) and DataStore (theme, angle unit, precision, memory, premium flag). |
+| Export | PDF export of any result with steps (Android `PdfDocument`, RTL-aware), shared via FileProvider. |
+| Languages | en, az, ar, tr, ru, fr, de, es, pt, id (`values-in`) and ur. The app has 853 strings per locale. It supports RTL for Arabic and Urdu, while math notation is always shown LTR. The in-app language picker uses per-app locales (AppCompat). |
+
+## Build
+```
+./gradlew testDebugUnitTest      # 70 JVM tests (engine, physics, simulations, 3D geometry, UI logic)
+./gradlew assembleDebug          # per-ABI + universal debug APKs
+./gradlew bundleRelease          # AAB (R8 + resource shrinking)
+./gradlew assembleRelease        # per-ABI + universal release APKs
+```
+Toolchain: JDK 21, Gradle 9.6, AGP 9.5.3 (built-in Kotlin 2.4.20), Compose BOM 2026.11.01.
+
+### Signing
+Release signing is read **only** from environment variables:
+- `NMP_KEYSTORE_PATH`
+- `NMP_KEYSTORE_PASSWORD`
+- `NMP_KEY_ALIAS`
+- `NMP_KEY_PASSWORD`
+- optionally `NMP_VERSION_CODE`
+
+Without them, release outputs are **unsigned**. Before installing an unsigned APK, sign it with `apksigner` (or use Play App Signing for the AAB). No keystore is stored in the repo.
+
+## Premium
+- **Always free:** calculators, the equation solver, basic formulas, unit conversion, basic solids, graphs and simulations.
+- **Premium:** advanced 3D (torus/ellipsoid/capsule, surfaces, parametric plots, field lines, orbits, spherical pendulum), the 20 premium formulas, unlimited history (free keeps 50) and PDF export.
+- **Google Play Billing is not integrated yet.** `BuildConfig.PREMIUM_ENFORCED = false`, so every feature is unlocked and nothing is sold. To ship it, add Play Billing in `PremiumScreen` (marked `TODO(billing)`), call `SettingsRepository.setPremium(true)` on a verified purchase, and flip `PREMIUM_ENFORCED` to `true` in `app/build.gradle.kts`.
+
+## Known limitations (honest list)
+- **Symbolic engine.** It is not a full CAS: no symbolic integration by parts/partial fractions for every case, no symbolic eigenvectors, and no general symbolic ODE solving beyond constant-coefficient linear ODEs. In those cases it falls back to numerics, clearly marked *Approximate*. If it fails, it says so; it never returns a fabricated result.
+- **Scanner.**
+  - It recognises printed text lines. It does **not** understand 2D layout (stacked fractions, exponents written as superscripts, matrices), and handwriting support is limited to what ML Kit's Latin model can read. The user edits the result before solving.
+  - The bundled OCR model adds about 7–11 MB of native code per ABI. That is why per-ABI APKs are produced; Google Play serves only one ABI from the AAB.
+- **Graph analysis.** It is numeric and limited to the visible range. Tangential roots without a sign change (e.g. x²) are found as extrema, not roots.
+- **3D renderer.** It uses the painter's algorithm, so intersecting surfaces can show minor sorting artefacts. It is intentionally lightweight, with no GPU.
+- **Simulations.** They are idealised: point masses, no rolling, linear viscous damping, and quadratic drag in the projectile and free-fall models.
+- **Translations.** They were written for this project and have not been reviewed by professional native-speaker translators.
+- **Billing.** Not integrated (see Premium).
+
+## Licenses
+- AndroidX, Jetpack Compose, Room, DataStore, Navigation and Kotlin: Apache License 2.0.
+- Google ML Kit Text Recognition: ML Kit Terms of Service.
+- The math, physics, simulation and 3D engines were written from scratch for this project. Open-source projects were used only as conceptual references; no code was copied.
