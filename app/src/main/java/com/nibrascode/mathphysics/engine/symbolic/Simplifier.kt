@@ -16,6 +16,15 @@ import java.math.BigInteger
 
 object Simplifier {
 
+    private val mode = ThreadLocal.withInitial { AngleMode.RAD }
+
+    /** Runs [block] with the given angle unit; exact trig values are only used in radians. */
+    fun <T> withAngle(angle: AngleMode, block: () -> T): T {
+        val prev = mode.get()
+        mode.set(angle)
+        try { return block() } finally { mode.set(prev) }
+    }
+
     fun simplify(e: Expr): Expr {
         var cur = e
         repeat(4) {
@@ -65,8 +74,8 @@ object Simplifier {
                 }
                 if (a is Pow && a.exp is Num && (a.exp as Num).value.isInteger && !(a.exp as Num).value.num.testBit(0)) return a
             }
-            "sin", "cos", "tan" -> specialTrig(name, a)?.let { return it }
-            "asin", "acos", "atan" -> specialInverseTrig(name, a)?.let { return it }
+            "sin", "cos", "tan" -> if (mode.get() == AngleMode.RAD) specialTrig(name, a)?.let { return it }
+            "asin", "acos", "atan" -> if (mode.get() == AngleMode.RAD) specialInverseTrig(name, a)?.let { return it }
             "sinh", "tanh", "asinh", "atanh" -> if (a == ZERO) return ZERO
             "cosh" -> if (a == ZERO) return ONE
         }
@@ -74,7 +83,7 @@ object Simplifier {
             try { Evaluator.evalExact(Fn(name, args))?.let { return Num(it) } } catch (ex: MathException) { if (ex.code == ErrorCode.DIVISION_BY_ZERO) throw ex }
         }
         if (args.all { it is Num || it is Real } && args.any { it is Real }) {
-            return Real(Evaluator.eval(Fn(name, args)))
+            return Real(Evaluator.eval(Fn(name, args), EvalContext(angle = mode.get())))
         }
         return Fn(name, args)
     }
