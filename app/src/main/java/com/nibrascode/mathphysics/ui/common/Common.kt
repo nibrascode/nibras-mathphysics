@@ -65,11 +65,11 @@ inline fun <T> attempt(block: () -> T): Result<T> = try { Result.success(block()
 // ------------------------------------------------------------------ layout
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ToolScaffold(title: String, scroll: Boolean = true, actions: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
+fun ToolScaffold(title: String, scroll: Boolean = true, topLevel: Boolean = false, actions: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
     val env = LocalEnv.current
     Scaffold(topBar = {
         TopAppBar(title = { Text(title, maxLines = 1) }, navigationIcon = {
-            IconButton(onClick = env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back)) }
+            if (!topLevel) IconButton(onClick = env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back)) }
         }, actions = actions)
     }) { pad ->
         val m = Modifier.padding(pad).fillMaxSize().let { if (scroll) it.verticalScroll(rememberScrollState()) else it }

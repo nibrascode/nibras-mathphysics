@@ -19,6 +19,7 @@ import com.nibrascode.mathphysics.engine.sim.SpringOscillator
 import com.nibrascode.mathphysics.engine.three.*
 import com.nibrascode.mathphysics.ui.common.*
 import com.nibrascode.mathphysics.ui.i18n.L10n
+import com.nibrascode.mathphysics.ui.sim.d
 import kotlin.math.*
 
 private data class ThreeTool(val id: String, val title: Int, val icon: ImageVector, val premium: Boolean)
@@ -91,7 +92,7 @@ fun SolidsPanel() {
     var kind by rememberSaveable { mutableStateOf(SolidKind.CUBOID) }
     val values = remember { mutableStateMapOf<String, Double>() }
     val p = kind.params.associateWith { values["${kind.name}.$it"] ?: paramDefault(kind, it) }
-    val view = rememberViewState(distance = 13.0)
+    val view = rememberViewState(distance = 9.0)
     ChipRow(SolidKind.entries, kind, { k -> stringResource(L10n.solid(k)) + if (k.premium && !env.premium) " 🔒" else "" }) { kind = it }
     if (kind.premium && !env.premium) { PremiumGate {}; return }
     val measures = remember(kind, p) { attempt { Solids.measures(kind, p) } }
@@ -104,7 +105,7 @@ fun SolidsPanel() {
         val v = p[name]!!
         val label = paramLabel(name)?.let { stringResource(it) + " $name" } ?: name
         LabeledSlider(label, v.toFloat(), paramRange(name), if (name == "n") v.toInt().toString() else env.fmt(v), steps = if (name == "n") 8 else 0) {
-            values["${kind.name}.$name"] = if (name == "n") it.roundToInt().toDouble() else (it * 100).roundToInt() / 100.0
+            values["${kind.name}.$name"] = if (name == "n") it.roundToInt().d() else (it * 100).roundToInt() / 100.0
         }
     }
     measures.onFailure { ErrorCard(it) }.onSuccess { m ->
@@ -132,7 +133,7 @@ fun VectorsPanel() {
     val comps = remember { mutableStateListOf(2.0, 1.0, 1.0, -1.0, 2.0, 0.5) }
     val a = V3(comps[0], comps[1], comps[2]); val b = V3(comps[3], comps[4], comps[5])
     val c = a cross b
-    val view = rememberViewState(9.0)
+    val view = rememberViewState(6.5)
     val k = 2.2 / maxOf(a.norm, b.norm, c.norm, 1e-9)
     Viewport3D(Scene(arrows = listOf(SceneArrow(V3.ZERO, a * k, Coral, "a"), SceneArrow(V3.ZERO, b * k, Steel, "b"), SceneArrow(V3.ZERO, c * k, Gold, "a×b")), axes = 2.6), view)
     listOf("a", "b").forEachIndexed { vi, n ->
@@ -160,7 +161,7 @@ fun ForcesPanel() {
     val maxN = (valid.map { it.norm } + res.norm).maxOrNull()?.coerceAtLeast(1e-9) ?: 1.0
     val k = 2.2 / maxN
     val colors = listOf(Coral, Steel, Teal, Color(0xFF9C6ADE), Color(0xFF8D6E63), Color(0xFFEC407A))
-    val view = rememberViewState(9.0)
+    val view = rememberViewState(6.5)
     Viewport3D(Scene(
         arrows = valid.mapIndexed { i, v -> SceneArrow(V3.ZERO, v * k, colors[i % colors.size], "F${i + 1}") } + SceneArrow(V3.ZERO, res * k, Gold, "R"),
         balls = listOf(SceneBall(V3.ZERO, 0.25, Color(0xFF90A4AE))), axes = 2.6), view)
@@ -210,8 +211,8 @@ fun SurfacePanel() {
     val presets = listOf("sin(x)*cos(y)", "x^2-y^2", "exp(-(x^2+y^2))", "sin(sqrt(x^2+y^2))", "x*y")
     ExprField(text, { text = it }, "z = f(x, y)")
     ChipRow(presets, text, { it }) { text = it }
-    LabeledSlider(stringResource(R.string.td_range), range, 0.5f..10f, env.fmt(range.toDouble())) { range = (it * 10).roundToInt() / 10f }
-    val r = remember(text, range, env.settings.angle) { attempt { val m = Plot3D.surface(text, range.toDouble(), 36, env.settings.angle); val fit = Fit(m.vertices, false); fit.mesh(m) to fit } }
+    LabeledSlider(stringResource(R.string.td_range), range, 0.5f..10f, env.fmt(range.d())) { range = (it * 10).roundToInt() / 10f }
+    val r = remember(text, range, env.settings.angle) { attempt { val m = Plot3D.surface(text, range.d(), 36, env.settings.angle); val fit = Fit(m.vertices, false); fit.mesh(m) to fit } }
     val view = rememberViewState(10.0)
     r.onFailure { ErrorCard(it) }.onSuccess { (m, fit) ->
         Viewport3D(Scene(meshes = listOf(SceneMesh(m, Teal)), axes = 2.4), view, height = 340.dp)
@@ -227,8 +228,8 @@ fun CurvePanel() {
     var zs by rememberSaveable { mutableStateOf("t/5") }
     var t1 by rememberSaveable { mutableStateOf(20f) }
     ExprField(xs, { xs = it }, "x(t)"); ExprField(ys, { ys = it }, "y(t)"); ExprField(zs, { zs = it }, "z(t)")
-    LabeledSlider(stringResource(R.string.td_t_range) + " 0 …", t1, 1f..60f, env.fmt(t1.toDouble())) { t1 = it.roundToInt().toFloat() }
-    val r = remember(xs, ys, zs, t1) { attempt { val pts = Plot3D.parametricCurve(xs, ys, zs, 0.0, t1.toDouble(), 800); val fit = Fit(pts, true); pts.map { fit(it) } to fit } }
+    LabeledSlider(stringResource(R.string.td_t_range) + " 0 …", t1, 1f..60f, env.fmt(t1.d())) { t1 = it.roundToInt().toFloat() }
+    val r = remember(xs, ys, zs, t1) { attempt { val pts = Plot3D.parametricCurve(xs, ys, zs, 0.0, t1.d(), 800); val fit = Fit(pts, true); pts.map { fit(it) } to fit } }
     val view = rememberViewState(10.0)
     r.onFailure { ErrorCard(it) }.onSuccess { (pts, fit) ->
         Viewport3D(Scene(lines = listOf(SceneLine(pts, Coral, 4f)), balls = listOfNotNull(pts.lastOrNull { it.isFinite }?.let { SceneBall(it, 0.12, Gold) }), axes = 2.4), view)
@@ -260,13 +261,13 @@ fun FieldPanel() {
     var sep by rememberSaveable { mutableStateOf(2f) }
     val names = listOf(R.string.td_dipole, R.string.td_like, R.string.td_single, R.string.td_quad)
     ChipRow(names.indices.toList(), config, { stringResource(names[it]) }) { config = it }
-    if (config < 2) LabeledSlider("|q₂| / |q₁|", q2, 0.2f..3f, env.fmt(q2.toDouble())) { q2 = (it * 10).roundToInt() / 10f }
-    if (config != 2) LabeledSlider(stringResource(R.string.td_separation), sep, 1f..3f, env.fmt(sep.toDouble())) { sep = (it * 10).roundToInt() / 10f }
+    if (config < 2) LabeledSlider("|q₂| / |q₁|", q2, 0.2f..3f, env.fmt(q2.d())) { q2 = (it * 10).roundToInt() / 10f }
+    if (config != 2) LabeledSlider(stringResource(R.string.td_separation), sep, 1f..3f, env.fmt(sep.d())) { sep = (it * 10).roundToInt() / 10f }
     val charges = remember(config, q2, sep) {
         val d = sep / 2.0
         when (config) {
-            0 -> listOf(PointCharge(1.0, V3(-d, 0.0, 0.0)), PointCharge(-q2.toDouble(), V3(d, 0.0, 0.0)))
-            1 -> listOf(PointCharge(1.0, V3(-d, 0.0, 0.0)), PointCharge(q2.toDouble(), V3(d, 0.0, 0.0)))
+            0 -> listOf(PointCharge(1.0, V3(-d, 0.0, 0.0)), PointCharge(-q2.d(), V3(d, 0.0, 0.0)))
+            1 -> listOf(PointCharge(1.0, V3(-d, 0.0, 0.0)), PointCharge(q2.d(), V3(d, 0.0, 0.0)))
             2 -> listOf(PointCharge(1.0, V3.ZERO))
             else -> listOf(PointCharge(1.0, V3(d, d, 0.0)), PointCharge(-1.0, V3(-d, d, 0.0)), PointCharge(1.0, V3(-d, -d, 0.0)), PointCharge(-1.0, V3(d, -d, 0.0)))
         }
@@ -291,15 +292,15 @@ fun OrbitPanel() {
     var node by rememberSaveable { mutableStateOf(0f) }
     val running = remember { mutableStateOf(true) }
     val t = animatedTime(running.value)
-    val period = a.toDouble().pow(1.5) // years when a is in AU (Sun)
-    val path = remember(a, e, inc, node) { Orbit3D.points(a.toDouble(), e.toDouble(), Math.toRadians(inc.toDouble()), Math.toRadians(node.toDouble()), 0.0, 240) }
-    val planet = Orbit3D.positionAt(a.toDouble(), e.toDouble(), Math.toRadians(inc.toDouble()), Math.toRadians(node.toDouble()), 0.0, t / (4 * period))
+    val period = a.d().pow(1.5) // years when a is in AU (Sun)
+    val path = remember(a, e, inc, node) { Orbit3D.points(a.d(), e.d(), Math.toRadians(inc.d()), Math.toRadians(node.d()), 0.0, 240) }
+    val planet = Orbit3D.positionAt(a.d(), e.d(), Math.toRadians(inc.d()), Math.toRadians(node.d()), 0.0, t / (4 * period))
     val view = rememberViewState(12.0, pitch = 0.6)
     Viewport3D(Scene(lines = listOf(SceneLine(path, Teal, 2.5f), SceneLine(listOf(V3.ZERO, planet), Color.Gray.copy(alpha = 0.5f), 1.5f)),
         balls = listOf(SceneBall(V3.ZERO, 0.3, Color(0xFFFFA000)), SceneBall(planet, 0.14, Steel)), axes = 0.0), view, height = 320.dp)
     PlayPause(running)
-    LabeledSlider(stringResource(R.string.td_semi_major) + " (AU)", a, 0.5f..4f, env.fmt(a.toDouble())) { a = (it * 10).roundToInt() / 10f }
-    LabeledSlider(stringResource(R.string.p_eccentricity), e, 0f..0.9f, env.fmt(e.toDouble())) { e = (it * 100).roundToInt() / 100f }
+    LabeledSlider(stringResource(R.string.td_semi_major) + " (AU)", a, 0.5f..4f, env.fmt(a.d())) { a = (it * 10).roundToInt() / 10f }
+    LabeledSlider(stringResource(R.string.p_eccentricity), e, 0f..0.9f, env.fmt(e.d())) { e = (it * 100).roundToInt() / 100f }
     LabeledSlider(stringResource(R.string.p_inclination), inc, 0f..90f, "${inc.roundToInt()}°") { inc = it.roundToInt().toFloat() }
     LabeledSlider(stringResource(R.string.td_node), node, 0f..360f, "${node.roundToInt()}°") { node = it.roundToInt().toFloat() }
     ResultCard(exactness = Exactness.APPROXIMATE) {
@@ -343,8 +344,8 @@ fun SphericalPendulumPanel() {
     var th0 by rememberSaveable { mutableStateOf(40f) }
     var swirl by rememberSaveable { mutableStateOf(1.2f) }
     val running = remember { mutableStateOf(true) }
-    val sp = remember(len) { SphericalPendulum(len.toDouble()) }
-    var state by remember(len, th0, swirl) { mutableStateOf(doubleArrayOf(Math.toRadians(th0.toDouble()), 0.0, 0.0, swirl / max(sin(Math.toRadians(th0.toDouble())), 0.05))) }
+    val sp = remember(len) { SphericalPendulum(len.d()) }
+    var state by remember(len, th0, swirl) { mutableStateOf(doubleArrayOf(Math.toRadians(th0.d()), 0.0, 0.0, swirl / max(sin(Math.toRadians(th0.d())), 0.05))) }
     val trail = remember(len, th0, swirl) { mutableStateListOf<V3>() }
     val e0 = remember(len, th0, swirl) { sp.energyPerMass(state) }
     LaunchedEffect(running.value, len, th0, swirl) {
@@ -367,9 +368,9 @@ fun SphericalPendulumPanel() {
         balls = listOf(SceneBall(pos, 0.18, Coral), SceneBall(V3.ZERO, 0.06, Color.DarkGray)),
         meshes = listOf(SceneMesh(Meshes.box(1.2, 1.2, 0.08).let { m -> m.copy(vertices = m.vertices.map { it + V3(0.0, 0.0, 0.04) }) }, Color(0xFF8D6E63)))), view, height = 320.dp)
     PlayPause(running)
-    LabeledSlider(stringResource(R.string.p_length) + " (m)", len, 0.5f..3f, env.fmt(len.toDouble())) { len = (it * 10).roundToInt() / 10f }
+    LabeledSlider(stringResource(R.string.p_length) + " (m)", len, 0.5f..3f, env.fmt(len.d())) { len = (it * 10).roundToInt() / 10f }
     LabeledSlider(stringResource(R.string.p_angle), th0, 5f..80f, "${th0.roundToInt()}°") { th0 = it.roundToInt().toFloat() }
-    LabeledSlider(stringResource(R.string.td_swirl) + " (m/s)", swirl, 0f..4f, env.fmt(swirl.toDouble())) { swirl = (it * 10).roundToInt() / 10f }
+    LabeledSlider(stringResource(R.string.td_swirl) + " (m/s)", swirl, 0f..4f, env.fmt(swirl.d())) { swirl = (it * 10).roundToInt() / 10f }
     ResultCard(exactness = Exactness.APPROXIMATE) {
         ValueRow(stringResource(R.string.o_period_small), "${env.fmt(2 * PI * sqrt(len / 9.80665))} s")
         ValueRow(stringResource(R.string.td_lz), env.fmt(sp.lz(state)))
@@ -387,7 +388,7 @@ fun Spring3DPanel() {
     var damping by rememberSaveable { mutableStateOf(0.2f) }
     var coils by rememberSaveable { mutableStateOf(10f) }
     val running = remember { mutableStateOf(true) }
-    val osc = remember(m, k, amp, damping) { SpringOscillator(m.toDouble(), k.toDouble(), damping.toDouble(), amp.toDouble(), 0.0) }
+    val osc = remember(m, k, amp, damping) { SpringOscillator(m.d(), k.d(), damping.d(), amp.d(), 0.0) }
     var t0 by remember(m, k, amp, damping) { mutableDoubleStateOf(0.0) }
     val t = animatedTime(running.value) - 0.0
     LaunchedEffect(m, k, amp, damping) { t0 = t }
@@ -395,20 +396,20 @@ fun Spring3DPanel() {
     val x = osc.position(tt)
     val rest = 2.2
     val bottom = -(rest + x)
-    val helix = remember(coils, bottom) { Meshes.helix(0.3, 0.0, bottom + 0.3, coils.toDouble(), 360) }
+    val helix = remember(coils, bottom) { Meshes.helix(0.3, 0.0, bottom + 0.3, coils.d(), 360) }
     val view = rememberViewState(9.0, pitch = 0.2)
     Viewport3D(Scene(
         meshes = listOf(SceneMesh(Meshes.box(1.4, 1.4, 0.12).let { b -> b.copy(vertices = b.vertices.map { it + V3(0.0, 0.0, 0.06) }) }, Color(0xFF8D6E63))),
         lines = listOf(SceneLine(helix, Color(0xFF90A4AE), 4f), SceneLine(listOf(V3(0.9, 0.0, -rest), V3(1.3, 0.0, -rest)), Color.Gray, 2f)),
-        balls = listOf(SceneBall(V3(0.0, 0.0, bottom), 0.3 * m.toDouble().pow(1.0 / 3), Coral))).copy(), view, height = 340.dp)
+        balls = listOf(SceneBall(V3(0.0, 0.0, bottom), 0.3 * m.d().pow(1.0 / 3), Coral))).copy(), view, height = 340.dp)
     PlayPause(running)
-    LabeledSlider(stringResource(R.string.p_mass) + " (kg)", m, 0.2f..5f, env.fmt(m.toDouble())) { m = (it * 10).roundToInt() / 10f }
-    LabeledSlider(stringResource(R.string.p_stiffness) + " (N/m)", k, 2f..100f, env.fmt(k.toDouble())) { k = it.roundToInt().toFloat() }
-    LabeledSlider(stringResource(R.string.p_amplitude) + " (m)", amp, 0.05f..1f, env.fmt(amp.toDouble())) { amp = (it * 100).roundToInt() / 100f }
-    LabeledSlider(stringResource(R.string.p_damping) + " (kg/s)", damping, 0f..5f, env.fmt(damping.toDouble())) { damping = (it * 10).roundToInt() / 10f }
+    LabeledSlider(stringResource(R.string.p_mass) + " (kg)", m, 0.2f..5f, env.fmt(m.d())) { m = (it * 10).roundToInt() / 10f }
+    LabeledSlider(stringResource(R.string.p_stiffness) + " (N/m)", k, 2f..100f, env.fmt(k.d())) { k = it.roundToInt().toFloat() }
+    LabeledSlider(stringResource(R.string.p_amplitude) + " (m)", amp, 0.05f..1f, env.fmt(amp.d())) { amp = (it * 100).roundToInt() / 100f }
+    LabeledSlider(stringResource(R.string.p_damping) + " (kg/s)", damping, 0f..5f, env.fmt(damping.d())) { damping = (it * 10).roundToInt() / 10f }
     LabeledSlider(stringResource(R.string.td_coils), coils, 4f..20f, coils.roundToInt().toString()) { coils = it.roundToInt().toFloat() }
     ResultCard(exactness = Exactness.EXACT) {
-        ValueRow(stringResource(R.string.o_period), "T = 2π√(m/k) = ${env.fmt(2 * PI * sqrt(m.toDouble() / k))} s")
+        ValueRow(stringResource(R.string.o_period), "T = 2π√(m/k) = ${env.fmt(2 * PI * sqrt(m.d() / k))} s")
         ValueRow("x(t)", "${env.fmt(x)} m")
         ValueRow(stringResource(R.string.o_energy), "${env.fmt(osc.energy(tt))} J")
         ValueRow(stringResource(R.string.o_regime), stringResource(regimeLabel(osc.regime)))

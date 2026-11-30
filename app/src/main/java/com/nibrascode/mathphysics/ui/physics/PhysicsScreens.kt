@@ -39,13 +39,13 @@ fun PhysicsHome() {
     val env = LocalEnv.current
     var query by rememberSaveable { mutableStateOf("") }
     val ctx = LocalContext.current
-    ToolScaffold(stringResource(R.string.nav_physics)) {
+    ToolScaffold(stringResource(R.string.nav_physics), topLevel = true) {
         OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.label_search)) }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true)
         if (query.isNotBlank()) {
             val q = query.trim().lowercase()
             val hits = FormulaLibrary.all.filter { f ->
                 val name = L10n.formula(f.id)?.let { ctx.getString(it) } ?: f.id
-                name.lowercase().contains(q) || f.equation.lowercase().contains(q) || ctx.getString(L10n.topic(f.topic)).lowercase().contains(q)
+                name.lowercase().contains(q) || f.id.replace('_', ' ').contains(q) || f.equation.lowercase().contains(q) || ctx.getString(L10n.topic(f.topic)).lowercase().contains(q)
             }
             if (hits.isEmpty()) Text(stringResource(R.string.label_no_results))
             hits.take(60).forEach { FormulaRow(it) }

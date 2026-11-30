@@ -83,7 +83,7 @@ object FormulaFigures {
             drawLine(Color(0xFF6D4C41), w.p(0.0, y0), w.p(range, 0.0).copy(y = w.p(0.0, y0).y), 0f)
             arrow(w.p(0.0, y0), w.p(vx * 0.15 * ref / max(v0, 1e-9), y0 + vy * 0.15 * ref / max(v0, 1e-9)), Color(0xFF6A1B9A), 4f)
             if (hmax.isFinite()) drawLine(Color(0xFFE53935).copy(alpha = 0.6f), w.p(vx * vy / g, 0.0), w.p(vx * vy / g, hmax), 2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)))
-            drawBall(w.p(vx * tt, y0 + vy * tt - g * tt * tt / 2), 10f, Color(0xFFFF7043))
+            ball(w.p(vx * tt, y0 + vy * tt - g * tt * tt / 2), 10f, Color(0xFFFF7043))
         }
     }
 
@@ -96,7 +96,7 @@ object FormulaFigures {
         SimCanvas(220.dp) {
             val w = World(-ref * 1.6, ref * 1.6, -ref * 2.6, ref * 0.2, size.width, size.height)
             val piv = w.p(0.0, 0.0); drawRect(Color(0xFF6D4C41), piv - Offset(40f, 6f), Size(80f, 6f))
-            val bob = w.p(len * sin(th), -len * cos(th)); drawLine(Color(0xFF37474F), piv, bob, 2.5f); drawBall(bob, 14f, Color(0xFFFFB300))
+            val bob = w.p(len * sin(th), -len * cos(th)); drawLine(Color(0xFF37474F), piv, bob, 2.5f); ball(bob, 14f, Color(0xFFFFB300))
         }
     }
 
@@ -228,7 +228,7 @@ object FormulaFigures {
             drawLine(Color(0xFF37474F), c, pos, 2f)
             val tang = Offset(-sin(ang).toFloat(), -cos(ang).toFloat()) * (40f * sign(om).toFloat())
             arrow(pos, pos + tang, Color(0xFF6A1B9A)); arrow(pos, pos + (c - pos) * (30f / rad.coerceAtLeast(1f)), Color(0xFFE53935))
-            drawCircle(Color.DarkGray, 4f, c); drawBall(pos, 12f, Color(0xFF42A5F5))
+            drawCircle(Color.DarkGray, 4f, c); ball(pos, 12f, Color(0xFF42A5F5))
         }
     }
 
@@ -241,10 +241,10 @@ object FormulaFigures {
             val w = World(-ref * 1.6, ref * 1.6, -ref * 1.6, ref * 1.6, size.width, size.height)
             val c = w.p(0.0, 0.0); val rad = (r * w.s).toFloat()
             drawCircle(Color(0xFF4FC3F7).copy(alpha = 0.5f), rad, c, style = Stroke(1.5f))
-            drawBall(c, 18f, Color(0xFF66BB6A))
+            ball(c, 18f, Color(0xFF66BB6A))
             val ang = t * 0.8
             val pos = w.p(r * cos(ang), r * sin(ang))
-            drawBall(pos, 7f, Color(0xFFB0BEC5))
+            ball(pos, 7f, Color(0xFFB0BEC5))
             if (escape) arrow(pos, pos + Offset(-sin(ang).toFloat(), -cos(ang).toFloat()) * 50f, Color(0xFFFF7043))
         }
     }
@@ -269,7 +269,7 @@ object FormulaFigures {
             val w = World(-ref * 0.7, ref * 0.7, -ref * 0.05, ref * 1.3, size.width, size.height)
             ground(w.p(0.0, 0.0).y)
             drawLine(Color(0xFF1E88E5), w.p(-ref * 0.2, h), w.p(-ref * 0.2, 0.0), 2f); drawLine(Color(0xFF1E88E5), w.p(-ref * 0.25, h), w.p(-ref * 0.15, h), 2f)
-            drawBall(w.p(0.0, max(0.0, h - g * tt * tt / 2)) + Offset(0f, -10f), 10f, Color(0xFFFF7043))
+            ball(w.p(0.0, max(0.0, h - g * tt * tt / 2)) + Offset(0f, -10f), 10f, Color(0xFFFF7043))
         }
     }
 

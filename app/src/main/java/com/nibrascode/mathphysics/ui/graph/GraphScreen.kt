@@ -98,7 +98,7 @@ fun GraphScreen() {
         val local = funcs.mapIndexedNotNull { i, t -> runCatching { val g = Compiler.compile(Parser.parseExpr(t), listOf("x"), angle); val buf = DoubleArray(1); i to { x: Double -> buf[0] = x; g(buf) } }.getOrNull() }
         analysis = withContext(Dispatchers.Default) { runCatching { analyse(local, a, b) }.getOrNull() }
     }
-    ToolScaffold(stringResource(R.string.nav_graph), actions = {
+    ToolScaffold(stringResource(R.string.nav_graph), topLevel = true, actions = {
         IconButton(onClick = { vp = Viewport(); trace = null }) { Icon(Icons.Default.CenterFocusStrong, stringResource(R.string.graph_reset)) }
     }) {
         GraphCanvas(fns, vp, { vp = it }, trace, { trace = it }, analysis)

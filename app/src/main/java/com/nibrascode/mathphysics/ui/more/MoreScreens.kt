@@ -40,7 +40,7 @@ fun MoreScreen() {
         MoreItem("settings", R.string.settings_title, Icons.Default.Settings),
         MoreItem("about", R.string.settings_about, Icons.Default.Info),
     )
-    ToolScaffold(stringResource(R.string.nav_more)) {
+    ToolScaffold(stringResource(R.string.nav_more), topLevel = true) {
         items.forEach { it ->
             ListItem(headlineContent = { Text(stringResource(it.label)) }, leadingContent = { Icon(it.icon, null, tint = MaterialTheme.colorScheme.primary) },
                 trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) }, modifier = Modifier.clickable { env.navigate(it.route) })

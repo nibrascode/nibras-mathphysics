@@ -28,7 +28,7 @@ android {
         versionCode = (System.getenv("NMP_VERSION_CODE") ?: "1").toInt()
         versionName = "1.0.0"
         vectorDrawables.useSupportLibrary = true
-        // Premium gating is wired through PremiumManager. Until Google Play Billing products are
+        // Premium gating lives in data/Data.kt (object Premium). Until Google Play Billing products are
         // configured, enforcement is OFF so every feature is usable (see README "Premium").
         buildConfigField("boolean", "PREMIUM_ENFORCED", "false")
     }
@@ -70,6 +70,17 @@ android {
     androidResources {
         localeFilters += listOf("en", "az", "ar", "tr", "ru", "fr", "de", "es", "pt", "in", "ur")
         generateLocaleConfig = false
+    }
+
+    // Per-ABI release APKs keep downloads small (the bundled offline OCR model ships native code per ABI).
+    // The AAB is unaffected: Google Play delivers only the ABI a device needs.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
+        }
     }
 
     packaging {

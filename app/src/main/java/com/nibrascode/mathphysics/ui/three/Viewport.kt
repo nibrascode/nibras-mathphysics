@@ -54,7 +54,7 @@ class ViewState(initial: Camera) {
 fun rememberViewState(distance: Double = 6.0, yaw: Double = 0.7, pitch: Double = 0.45) = remember { ViewState(Camera(yaw = yaw, pitch = pitch, distance = distance)) }
 
 private sealed interface Item { val depth: Double }
-private class FaceItem(val pts: List<Offset>, override val depth: Double, val color: Color) : Item
+private class FaceItem(val pts: List<Offset>, override val depth: Double, val color: Color, val outline: Color? = null) : Item
 private class SegItem(val a: Offset, val b: Offset, override val depth: Double, val color: Color, val width: Float) : Item
 private class BallItem(val c: Offset, val r: Float, override val depth: Double, val color: Color) : Item
 
@@ -98,9 +98,8 @@ fun Viewport3D(scene: Scene, state: ViewState, modifier: Modifier = Modifier, he
                 for (f in Renderer.project(m.mesh, cam)) {
                     val sh = f.shade.toFloat()
                     val col = Color(m.color.red * sh, m.color.green * sh, m.color.blue * sh, m.alpha)
-                    items += FaceItem(f.points.map(::scr), f.depth, col)
+                    items += FaceItem(f.points.map(::scr), f.depth, col, if (m.edges) m.color.darker(0.45f) else null)
                 }
-                if (m.edges) for ((i, j) in m.mesh.edges) segment(cam, m.mesh.vertices[i], m.mesh.vertices[j], ::scr, m.color.copy(alpha = 0.9f).darker(), 2f)?.let(items::add)
             }
             fun addLine(pts: List<V3>, col: Color, w: Float) { for (k in 0 until pts.size - 1) segment(cam, pts[k], pts[k + 1], ::scr, col, w)?.let(items::add) }
             if (scene.axes > 0) {
@@ -132,7 +131,7 @@ fun Viewport3D(scene: Scene, state: ViewState, modifier: Modifier = Modifier, he
                 is FaceItem -> {
                     val path = Path().apply { moveTo(it.pts[0].x, it.pts[0].y); for (k in 1 until it.pts.size) lineTo(it.pts[k].x, it.pts[k].y); close() }
                     drawPath(path, it.color)
-                    drawPath(path, it.color, style = Stroke(0.8f)) // hides hairline seams
+                    drawPath(path, it.outline ?: it.color, style = Stroke(if (it.outline != null) 2.2f else 0.8f)) // seams / polyhedron edges
                 }
                 is SegItem -> drawLine(it.color, it.a, it.b, it.width, cap = StrokeCap.Round)
                 is BallItem -> drawBall(it.c, it.r, it.color)
