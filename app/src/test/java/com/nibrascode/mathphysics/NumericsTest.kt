@@ -24,7 +24,7 @@ class StatisticsTest {
         assertEquals(0.24609375, Distributions.binomialPmf(5, 10, 0.5), 1e-15)
         assertEquals(0.22404180765538775, Distributions.poissonPmf(2, 3.0), 1e-14)
         assertEquals(0.9726874775185085, Distributions.studentTCdf(2.0, 30.0), 1e-12) // independent Simpson integration of the t pdf
-        assertEquals(0.9500042209, Distributions.chiSquareCdf(3.841459, 1.0), 1e-9)
+        assertEquals(0.9500000053468, Distributions.chiSquareCdf(3.841459, 1.0), 1e-12) // = erf(sqrt(x/2)) for 1 dof
         assertEquals(0.8427007929497149, SpecialFunctions.erf(1.0), 1e-15)
         assertEquals(24.0, SpecialFunctions.gamma(5.0), 1e-12)
         assertEquals(sqrt(PI), SpecialFunctions.gamma(0.5), 1e-14)
