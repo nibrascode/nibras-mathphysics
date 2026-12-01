@@ -96,8 +96,10 @@ def main():
         back(2)
         nav(s["nav_graph"]); shot(lang, "04_graph")
         nav(s["nav_physics"]); tap_text(s["topic_PROJECTILE"], scroll=4); tap_text(s["f_proj_range"]); shot(lang, "05_formula_solver")
-        back(2)
-        tap_text(s["sim_title"]); tap_text(s["sim_projectile"]); time.sleep(2); shot(lang, "06_simulation")
+        # Fresh start so the Physics list is scrolled to the top (the per-app locale persists).
+        sh("shell", "am", "force-stop", PKG)
+        sh("shell", "am", "start", "-W", "-n", f"{PKG}/com.nibrascode.mathphysics.MainActivity"); time.sleep(4)
+        nav(s["nav_physics"]); tap_text(s["sim_title"]); tap_text(s["sim_projectile"]); time.sleep(3); shot(lang, "06_simulation")
     print(len(glob.glob(f"{OUT}/*/*.png")), "screenshots")
 
 main()
