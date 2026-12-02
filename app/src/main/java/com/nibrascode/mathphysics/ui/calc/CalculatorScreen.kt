@@ -133,7 +133,8 @@ fun CalculatorScreen() {
     }
     fun equals() {
         val r = out?.getOrNull() ?: return
-        scope.launch { env.container.db.history().insert(HistoryEntry(tool = "calc", input = field.text, result = r.exactText?.let { "$it = ${r.main}" } ?: r.main)) }
+        val entry = HistoryEntry(tool = "calc", input = field.text, result = r.exactText?.let { "$it = ${r.main}" } ?: r.main)
+        scope.launch { runCatching { env.container.db.history().insert(entry) } }
         if (r.value != null) ans = r.value
         val txt = if (mode == CalcMode.PROGRAMMER || mode == CalcMode.COMPLEX) r.main.replace(" ", "") else (r.value?.let { NumberFormatter.format(it, 15, pretty = false) } ?: r.main)
         field = TextFieldValue(txt, TextRange(txt.length))

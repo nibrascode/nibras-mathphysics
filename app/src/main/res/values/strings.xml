@@ -276,6 +276,15 @@
     <string name="q_ENERGY_DENSITY">Energy density</string>
     <string name="q_MONEY">Amount of money</string>
     <string name="q_RATE">Rate</string>
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="privacy_intro">Welcome to Nibras Formulas &amp; Calculator. Before you start, please read our Privacy Policy. It explains what data the app handles: your calculations, history and settings stay on your device, and the built-in Google ML Kit text scanner may send diagnostic information to Google.</string>
+    <string name="privacy_consent_note">By tapping Agree, you confirm that you have read and accept the Privacy Policy. If you do not agree, the app will close.</string>
+    <string name="privacy_read">Read the Privacy Policy</string>
+    <string name="privacy_agree">Agree</string>
+    <string name="privacy_disagree">Disagree</string>
+    <string name="privacy_no_browser">No browser found. The Privacy Policy is at %1$s</string>
+    <string name="about_contact">Contact: %1$s</string>
+    <string name="crash_recovered">Sorry, something went wrong on the last screen. The app was restarted safely.</string>
     <string name="step_GIVEN">Given</string>
     <string name="step_PARSE">Read the expression</string>
     <string name="step_SIMPLIFY">Simplify</string>
@@ -804,8 +813,8 @@
     <string name="angle_grad">Gradians</string>
     <string name="settings_precision">Significant digits</string>
     <string name="settings_about">About</string>
-    <string name="about_text">Offline math and physics solver with step-by-step explanations. All calculations run on your device; no data leaves it.</string>
-    <string name="about_developer">Developed by Nibras Code</string>
+    <string name="about_text">Offline math and physics solver with step-by-step explanations. All calculations run on your device.</string>
+    <string name="about_developer">Developer: NibrasCode (Mahir Aliyev)</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_licenses">Open-source licenses</string>
     <string name="about_licenses_text">This app uses AndroidX and Jetpack Compose (Apache License 2.0), Kotlin (Apache License 2.0) and Google ML Kit Text Recognition (ML Kit Terms of Service). The math and physics engines were written from scratch for this app.</string>

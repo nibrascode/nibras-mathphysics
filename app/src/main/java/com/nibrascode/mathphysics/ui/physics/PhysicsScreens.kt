@@ -11,6 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nibrascode.mathphysics.R
@@ -38,14 +39,14 @@ fun symbolText(s: String): String = runCatching { Printer.pretty(Expr.Var(s)) }.
 fun PhysicsHome() {
     val env = LocalEnv.current
     var query by rememberSaveable { mutableStateOf("") }
-    val ctx = LocalContext.current
+    val res = LocalResources.current
     ToolScaffold(stringResource(R.string.nav_physics), topLevel = true) {
         OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.label_search)) }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true)
         if (query.isNotBlank()) {
             val q = query.trim().lowercase()
             val hits = FormulaLibrary.all.filter { f ->
-                val name = L10n.formula(f.id)?.let { ctx.getString(it) } ?: f.id
-                name.lowercase().contains(q) || f.id.replace('_', ' ').contains(q) || f.equation.lowercase().contains(q) || ctx.getString(L10n.topic(f.topic)).lowercase().contains(q)
+                val name = L10n.formula(f.id)?.let { res.getString(it) } ?: f.id
+                name.lowercase().contains(q) || f.id.replace('_', ' ').contains(q) || f.equation.lowercase().contains(q) || res.getString(L10n.topic(f.topic)).lowercase().contains(q)
             }
             if (hits.isEmpty()) Text(stringResource(R.string.label_no_results))
             hits.take(60).forEach { FormulaRow(it) }
@@ -123,7 +124,6 @@ fun FormulaScreen(id: String) {
 @Composable
 private fun FormulaBody(f: Formula) {
     val env = LocalEnv.current
-    val ctx = LocalContext.current
     var target by rememberSaveable(f.id) { mutableStateOf(f.vars.first().symbol) }
     val inputs = remember(f.id) { f.vars.associate { it.symbol to VarInput(it) } }
     var targetUnit by remember(f.id, target) { mutableStateOf(initialUnit(f.variable(target).quantity)) }
@@ -186,10 +186,10 @@ private fun FormulaBody(f: Formula) {
             ShareBar("formula", formulaName(f), equationText(f) + " | " + known.joinToString(", ") { "${symbolText(it.symbol)} = ${inputs[it.symbol]!!.text} ${inputs[it.symbol]!!.unit.symbol}" }, res, r.steps)
         }
         ResultCard(stringResource(R.string.label_explanation)) {
-            Text(ctx.getString(R.string.expl_found, symbolText(target), equationText(f)))
+            Text(stringResource(R.string.expl_found, symbolText(target), equationText(f)))
             r.sensitivity.forEach { (sym, k) ->
-                if (abs(k - 1) < 1e-9) Text(ctx.getString(R.string.expl_no_effect, symbolText(sym)))
-                else Text(ctx.getString(R.string.expl_doubling, symbolText(sym), NumberFormatter.format(k, 4)))
+                if (abs(k - 1) < 1e-9) Text(stringResource(R.string.expl_no_effect, symbolText(sym)))
+                else Text(stringResource(R.string.expl_doubling, symbolText(sym), NumberFormatter.format(k, 4)))
             }
             if (r.answers.any { it.exactness == Exactness.APPROXIMATE }) Text(stringResource(R.string.expl_approx))
             if (r.answers.size > 1) Text(stringResource(R.string.expl_multi))

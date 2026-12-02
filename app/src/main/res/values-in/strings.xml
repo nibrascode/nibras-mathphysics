@@ -276,6 +276,15 @@
     <string name="q_ENERGY_DENSITY">Rapat energi</string>
     <string name="q_MONEY">Jumlah uang</string>
     <string name="q_RATE">Laju</string>
+    <string name="privacy_title">Kebijakan Privasi</string>
+    <string name="privacy_intro">Selamat datang di Nibras Formulas &amp; Calculator. Sebelum mulai, harap baca Kebijakan Privasi kami. Kebijakan ini menjelaskan data apa yang ditangani aplikasi: perhitungan, riwayat, dan pengaturan Anda tetap berada di perangkat, dan pemindai teks bawaan Google ML Kit dapat mengirim informasi diagnostik ke Google.</string>
+    <string name="privacy_consent_note">Dengan mengetuk “Setuju”, Anda menyatakan telah membaca dan menerima Kebijakan Privasi. Jika tidak setuju, aplikasi akan ditutup.</string>
+    <string name="privacy_read">Baca Kebijakan Privasi</string>
+    <string name="privacy_agree">Setuju</string>
+    <string name="privacy_disagree">Tidak setuju</string>
+    <string name="privacy_no_browser">Browser tidak ditemukan. Kebijakan Privasi ada di %1$s</string>
+    <string name="about_contact">Kontak: %1$s</string>
+    <string name="crash_recovered">Maaf, terjadi kesalahan di layar terakhir. Aplikasi telah dimulai ulang dengan aman.</string>
     <string name="step_GIVEN">Diketahui</string>
     <string name="step_PARSE">Membaca ekspresi</string>
     <string name="step_SIMPLIFY">Sederhanakan</string>
@@ -804,8 +813,8 @@
     <string name="angle_grad">Gradian</string>
     <string name="settings_precision">Angka penting</string>
     <string name="settings_about">Tentang</string>
-    <string name="about_text">Pemecah soal matematika dan fisika offline dengan penjelasan langkah demi langkah. Semua perhitungan di perangkat Anda; tidak ada data yang keluar.</string>
-    <string name="about_developer">Dikembangkan oleh Nibras Code</string>
+    <string name="about_text">Pemecah soal matematika dan fisika offline dengan penjelasan langkah demi langkah. Semua perhitungan dilakukan di perangkat Anda.</string>
+    <string name="about_developer">Pengembang: NibrasCode (Mahir Aliyev)</string>
     <string name="about_version">Versi %1$s</string>
     <string name="about_licenses">Lisensi sumber terbuka</string>
     <string name="about_licenses_text">Aplikasi ini memakai AndroidX dan Jetpack Compose (Apache 2.0), Kotlin (Apache 2.0), dan Google ML Kit Text Recognition (ketentuan ML Kit). Mesin matematika dan fisika ditulis dari nol.</string>

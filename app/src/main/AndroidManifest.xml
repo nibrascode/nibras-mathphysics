@@ -2,8 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- No INTERNET permission: every calculation runs on the device. The camera scanner uses the
-         system camera app (ACTION_IMAGE_CAPTURE), so no CAMERA permission is requested either. -->
+    <!-- The app declares no permissions itself: every calculation runs on the device and the camera scanner uses the
+         system camera app (ACTION_IMAGE_CAPTURE), so no CAMERA permission is requested. The merged manifest still
+         contains INTERNET and ACCESS_NETWORK_STATE because Google ML Kit (text recognition) adds them; the app
+         makes no network requests of its own. This is disclosed in the privacy policy (m.nibrascode.com). -->
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application

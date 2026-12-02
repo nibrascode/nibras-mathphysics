@@ -28,6 +28,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -73,6 +74,7 @@ fun normalizeOcr(s: String): String = s.lines().map { it.trim() }.filter { it.is
 @Composable
 fun ScanScreen() {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val env = LocalEnv.current
     val scope = rememberCoroutineScope()
     var bitmap by remember { mutableStateOf<Bitmap?>(null) }
@@ -82,14 +84,18 @@ fun ScanScreen() {
     var error by remember { mutableStateOf<String?>(null) }
     val photoFile = remember { File(ctx.cacheDir, "scans").apply { mkdirs() }.let { File(it, "scan.jpg") } }
     val photoUri = remember { FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", photoFile) }
-    val take = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) { bitmap = loadBitmap(ctx, photoUri); text = "" } }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) { bitmap = loadBitmap(ctx, uri); text = "" } }
+    fun load(uri: Uri) {
+        val b = try { loadBitmap(ctx, uri) } catch (_: Exception) { null } catch (_: OutOfMemoryError) { null }
+        if (b != null) { bitmap = b; text = ""; error = null } else error = res.getString(R.string.scan_none)
+    }
+    val take = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) load(photoUri) }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) load(uri) }
     ToolScaffold(stringResource(R.string.scan_title)) {
         Text(stringResource(R.string.scan_note), style = MaterialTheme.typography.bodySmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { try { take.launch(photoUri) } catch (_: android.content.ActivityNotFoundException) { error = ctx.getString(R.string.scan_no_camera) } }) {
+            Button(onClick = { try { take.launch(photoUri) } catch (_: android.content.ActivityNotFoundException) { error = res.getString(R.string.scan_no_camera) } }) {
                 Icon(Icons.Default.PhotoCamera, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.scan_take)) }
-            OutlinedButton(onClick = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
+            OutlinedButton(onClick = { try { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } catch (_: android.content.ActivityNotFoundException) { error = res.getString(R.string.scan_none) } }) {
                 Icon(Icons.Default.Image, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.scan_pick)) }
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -97,7 +103,7 @@ fun ScanScreen() {
             Text(stringResource(R.string.scan_crop_hint), style = MaterialTheme.typography.bodySmall)
             CropView(bmp, crop) { crop = it }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { bitmap = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, Matrix().apply { postRotate(90f) }, true) }) {
+                OutlinedButton(onClick = { try { bitmap = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, Matrix().apply { postRotate(90f) }, true) } catch (_: OutOfMemoryError) { error = res.getString(R.string.scan_none) } }) {
                     Icon(Icons.Default.RotateRight, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.scan_rotate)) }
                 Button(enabled = !busy, onClick = {
                     busy = true; error = null
@@ -110,8 +116,8 @@ fun ScanScreen() {
                             }
                             val raw = recognize(cropped)
                             text = normalizeOcr(raw)
-                            if (text.isBlank()) error = ctx.getString(R.string.scan_none)
-                        } catch (e: Exception) { error = ctx.getString(R.string.scan_none) }
+                            if (text.isBlank()) error = res.getString(R.string.scan_none)
+                        } catch (e: Exception) { error = res.getString(R.string.scan_none) } catch (e: OutOfMemoryError) { error = res.getString(R.string.scan_none) }
                         busy = false
                     }
                 }) { Icon(Icons.Default.DocumentScanner, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.scan_recognize)) }

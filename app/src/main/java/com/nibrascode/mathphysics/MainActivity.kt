@@ -1,13 +1,24 @@
 package com.nibrascode.mathphysics
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.nibrascode.mathphysics.data.AppSettings
+import com.nibrascode.mathphysics.privacy.CrashGuard
+import com.nibrascode.mathphysics.privacy.Privacy
+import com.nibrascode.mathphysics.privacy.PrivacyConsentDialog
 import com.nibrascode.mathphysics.ui.NibrasRoot
 import com.nibrascode.mathphysics.ui.theme.NibrasTheme
 
@@ -16,10 +27,25 @@ class MainActivity : AppCompatActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null && intent?.getBooleanExtra(CrashGuard.EXTRA_RECOVERED, false) == true) {
+            Toast.makeText(this, R.string.crash_recovered, Toast.LENGTH_LONG).show()
+        }
         val container = (application as NibrasApp).container
         setContent {
             val settings by container.settings.settings.collectAsState(initial = AppSettings())
-            NibrasTheme(settings.theme) { NibrasRoot(container, settings) }
+            var consented by rememberSaveable { mutableStateOf(Privacy.hasConsent(this)) }
+            NibrasTheme(settings.theme) {
+                if (consented) {
+                    NibrasRoot(container, settings)
+                } else {
+                    // Nothing of the app is shown or stored until the user has accepted the privacy policy.
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}
+                    PrivacyConsentDialog(
+                        onAgree = { Privacy.recordConsent(this); consented = true },
+                        onDisagree = { finishAffinity() }
+                    )
+                }
+            }
         }
     }
 }

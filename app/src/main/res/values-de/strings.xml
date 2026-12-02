@@ -276,6 +276,15 @@
     <string name="q_ENERGY_DENSITY">Energiedichte</string>
     <string name="q_MONEY">Geldbetrag</string>
     <string name="q_RATE">Rate</string>
+    <string name="privacy_title">Datenschutzerklärung</string>
+    <string name="privacy_intro">Willkommen bei Nibras Formulas &amp; Calculator. Bitte lies vor dem Start unsere Datenschutzerklärung. Sie erklärt, welche Daten die App verarbeitet: Deine Berechnungen, der Verlauf und die Einstellungen bleiben auf deinem Gerät, und der integrierte Texterkenner Google ML Kit kann Diagnosedaten an Google senden.</string>
+    <string name="privacy_consent_note">Mit „Zustimmen“ bestätigst du, dass du die Datenschutzerklärung gelesen hast und akzeptierst. Wenn du nicht zustimmst, wird die App geschlossen.</string>
+    <string name="privacy_read">Datenschutzerklärung lesen</string>
+    <string name="privacy_agree">Zustimmen</string>
+    <string name="privacy_disagree">Ablehnen</string>
+    <string name="privacy_no_browser">Kein Browser gefunden. Die Datenschutzerklärung findest du unter %1$s</string>
+    <string name="about_contact">Kontakt: %1$s</string>
+    <string name="crash_recovered">Entschuldigung, auf dem letzten Bildschirm ist ein Fehler aufgetreten. Die App wurde sicher neu gestartet.</string>
     <string name="step_GIVEN">Gegeben</string>
     <string name="step_PARSE">Ausdruck einlesen</string>
     <string name="step_SIMPLIFY">Vereinfachen</string>
@@ -804,8 +813,8 @@
     <string name="angle_grad">Gon</string>
     <string name="settings_precision">Signifikante Stellen</string>
     <string name="settings_about">Über</string>
-    <string name="about_text">Offline-Löser für Mathe und Physik mit Schritt-für-Schritt-Erklärungen. Alle Berechnungen laufen auf deinem Gerät; keine Daten verlassen es.</string>
-    <string name="about_developer">Entwickelt von Nibras Code</string>
+    <string name="about_text">Offline-Löser für Mathe und Physik mit Schritt-für-Schritt-Erklärungen. Alle Berechnungen laufen auf deinem Gerät.</string>
+    <string name="about_developer">Entwickler: NibrasCode (Mahir Aliyev)</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_licenses">Open-Source-Lizenzen</string>
     <string name="about_licenses_text">Die App nutzt AndroidX und Jetpack Compose (Apache 2.0), Kotlin (Apache 2.0) und Google ML Kit Text Recognition (ML-Kit-Bedingungen). Mathe- und Physik-Engines wurden selbst geschrieben.</string>
