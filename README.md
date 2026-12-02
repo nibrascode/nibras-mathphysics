@@ -3,7 +3,7 @@
 This is a native Android app (Kotlin, Jetpack Compose, Material 3) for offline mathematics and physics. It was developed by **Nibras Code**.
 - Package: `com.nibrascode.mathphysics`. The debug build uses the suffix `.debug`.
 - minSdk 26 (Android 8.0). target/compileSdk 37.
-- It does not use a WebView. It requests **no INTERNET permission and no CAMERA permission**: the scanner uses the system camera app or the photo picker.
+- It does not use a WebView. It declares no permissions of its own and no CAMERA permission: the scanner uses the system camera app or the photo picker. Google ML Kit adds INTERNET/ACCESS_NETWORK_STATE to the merged manifest (disclosed in the privacy policy); the app itself makes no network requests.
 
 ## Features
 | Area | What is implemented |
@@ -60,3 +60,9 @@ Without them, release outputs are **unsigned**. Before installing an unsigned AP
 - AndroidX, Jetpack Compose, Room, DataStore, Navigation and Kotlin: Apache License 2.0.
 - Google ML Kit Text Recognition: ML Kit Terms of Service.
 - The math, physics, simulation and 3D engines were written from scratch for this project. Open-source projects were used only as conceptual references; no code was copied.
+
+## Android 9 / HarmonyOS compatibility (1.0.1)
+minSdk is 26, so never use Java/Android APIs newer than that without a version check. 1.0.0 crashed on Android 9 (EMUI 9) and HarmonyOS 4 the first time the calculator engine ran, because `BigInteger.TWO` and `BigInteger.sqrt()` only exist from API 33. Use `engine/core/Compat.kt` (`BIG_TWO`, `isqrt()`); `./gradlew lintRelease` now fails the build on `NewApi` errors and runs in CI.
+
+## Privacy policy consent
+On first launch `privacy/PrivacyConsentDialog` asks the user to read and accept the privacy policy (https://m.nibrascode.com/formulas/, localized per app language). Disagree closes the app; Agree is remembered. The policy link is also in Settings and About.
