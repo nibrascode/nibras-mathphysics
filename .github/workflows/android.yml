@@ -47,6 +47,9 @@ jobs:
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug
 
+      - name: Lint (fails on APIs above minSdk without a version check)
+        run: ./gradlew :app:lintRelease
+
       - name: Decode upload keystore
         if: env.TRUSTED == 'true'
         env:

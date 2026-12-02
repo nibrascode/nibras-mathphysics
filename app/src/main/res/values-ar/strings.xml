@@ -276,6 +276,15 @@
     <string name="q_ENERGY_DENSITY">كثافة الطاقة</string>
     <string name="q_MONEY">المبلغ</string>
     <string name="q_RATE">المعدل</string>
+    <string name="privacy_title">سياسة الخصوصية</string>
+    <string name="privacy_intro">مرحبًا بك في Nibras Formulas &amp; Calculator. قبل البدء، يرجى قراءة سياسة الخصوصية. توضّح السياسة البيانات التي يتعامل معها التطبيق: تبقى حساباتك وسجلّك وإعداداتك على جهازك، وقد ترسل أداة مسح النصوص المدمجة Google ML Kit معلومات تشخيصية إلى Google.</string>
+    <string name="privacy_consent_note">بالضغط على «موافق» تؤكد أنك قرأت سياسة الخصوصية وتقبلها. إذا لم توافق فسيتم إغلاق التطبيق.</string>
+    <string name="privacy_read">اقرأ سياسة الخصوصية</string>
+    <string name="privacy_agree">موافق</string>
+    <string name="privacy_disagree">غير موافق</string>
+    <string name="privacy_no_browser">لم يتم العثور على متصفح. سياسة الخصوصية على %1$s</string>
+    <string name="about_contact">التواصل: %1$s</string>
+    <string name="crash_recovered">عذرًا، حدث خطأ في الشاشة الأخيرة. أُعيد تشغيل التطبيق بأمان.</string>
     <string name="step_GIVEN">المعطى</string>
     <string name="step_PARSE">قراءة التعبير</string>
     <string name="step_SIMPLIFY">التبسيط</string>
@@ -804,8 +813,8 @@
     <string name="angle_grad">غراد</string>
     <string name="settings_precision">الأرقام المعنوية</string>
     <string name="settings_about">حول التطبيق</string>
-    <string name="about_text">حلّال رياضيات وفيزياء يعمل دون اتصال مع شرح خطوة بخطوة. تجري كل العمليات على جهازك ولا تغادره أي بيانات.</string>
-    <string name="about_developer">من تطوير Nibras Code</string>
+    <string name="about_text">حلّال رياضيات وفيزياء يعمل دون اتصال مع شرح خطوة بخطوة. تجري كل العمليات الحسابية على جهازك.</string>
+    <string name="about_developer">المطوّر: NibrasCode (Mahir Aliyev)</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_licenses">تراخيص المصادر المفتوحة</string>
     <string name="about_licenses_text">يستخدم التطبيق AndroidX وJetpack Compose (ترخيص Apache 2.0) وKotlin (Apache 2.0) وGoogle ML Kit للتعرف على النص (شروط ML Kit). كُتبت محركات الرياضيات والفيزياء من الصفر لهذا التطبيق.</string>

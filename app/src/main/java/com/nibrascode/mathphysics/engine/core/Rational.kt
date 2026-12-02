@@ -11,8 +11,8 @@ class Rational private constructor(val num: BigInteger, val den: BigInteger) : C
     companion object {
         val ZERO = Rational(BigInteger.ZERO, BigInteger.ONE)
         val ONE = Rational(BigInteger.ONE, BigInteger.ONE)
-        val TWO = Rational(BigInteger.TWO, BigInteger.ONE)
-        val HALF = Rational(BigInteger.ONE, BigInteger.TWO)
+        val TWO = Rational(BIG_TWO, BigInteger.ONE)
+        val HALF = Rational(BigInteger.ONE, BIG_TWO)
         val MINUS_ONE = Rational(BigInteger.ONE.negate(), BigInteger.ONE)
         /** Guard against pathological growth of exact arithmetic. */
         const val MAX_BITS = 4096
@@ -137,7 +137,7 @@ class Rational private constructor(val num: BigInteger, val den: BigInteger) : C
     /** True when the decimal expansion terminates (denominator only has factors 2 and 5). */
     fun hasTerminatingDecimal(): Boolean {
         var d = den
-        val two = BigInteger.TWO; val five = BigInteger.valueOf(5)
+        val two = BIG_TWO; val five = BigInteger.valueOf(5)
         while (d.mod(two).signum() == 0) d = d.divide(two)
         while (d.mod(five).signum() == 0) d = d.divide(five)
         return d == BigInteger.ONE
@@ -157,7 +157,7 @@ fun iroot(n: BigInteger, k: Int): BigInteger? {
     if (n.signum() < 0) return null
     if (n.signum() == 0 || n == BigInteger.ONE) return n
     if (k == 1) return n
-    if (k == 2) { val r = n.sqrt(); return if (r * r == n) r else null }
+    if (k == 2) { val r = n.isqrt(); return if (r * r == n) r else null }
     // Newton on BigInteger
     var x = BigInteger.ONE.shiftLeft(n.bitLength() / k + 1)
     val kb = BigInteger.valueOf(k.toLong()); val km1 = BigInteger.valueOf(k - 1L)

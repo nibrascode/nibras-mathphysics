@@ -276,6 +276,15 @@
     <string name="q_ENERGY_DENSITY">Enerji sıxlığı</string>
     <string name="q_MONEY">Pul məbləği</string>
     <string name="q_RATE">Dərəcə</string>
+    <string name="privacy_title">Məxfilik siyasəti</string>
+    <string name="privacy_intro">Nibras Formulas &amp; Calculator-a xoş gəlmisiniz. Başlamazdan əvvəl Məxfilik siyasətimizi oxuyun. Orada tətbiqin hansı məlumatlarla işlədiyi izah olunur: hesablamalarınız, tarixçə və ayarlar cihazınızda qalır, daxili Google ML Kit mətn skaneri isə Google-a diaqnostik məlumat göndərə bilər.</string>
+    <string name="privacy_consent_note">“Razıyam” düyməsinə basmaqla Məxfilik siyasətini oxuduğunuzu və qəbul etdiyinizi təsdiqləyirsiniz. Razı deyilsinizsə, tətbiq bağlanacaq.</string>
+    <string name="privacy_read">Məxfilik siyasətini oxu</string>
+    <string name="privacy_agree">Razıyam</string>
+    <string name="privacy_disagree">Razı deyiləm</string>
+    <string name="privacy_no_browser">Brauzer tapılmadı. Məxfilik siyasəti: %1$s</string>
+    <string name="about_contact">Əlaqə: %1$s</string>
+    <string name="crash_recovered">Bağışlayın, son ekranda xəta baş verdi. Tətbiq təhlükəsiz şəkildə yenidən başladıldı.</string>
     <string name="step_GIVEN">Verilir</string>
     <string name="step_PARSE">İfadəni oxuyuruq</string>
     <string name="step_SIMPLIFY">Sadələşdiririk</string>
@@ -804,8 +813,8 @@
     <string name="angle_grad">Qrad</string>
     <string name="settings_precision">Əhəmiyyətli rəqəmlər</string>
     <string name="settings_about">Haqqında</string>
-    <string name="about_text">Addım-addım izahlı oflayn riyaziyyat və fizika həlledicisi. Bütün hesablamalar cihazınızda aparılır; heç bir məlumat kənara getmir.</string>
-    <string name="about_developer">Nibras Code tərəfindən hazırlanıb</string>
+    <string name="about_text">Addım-addım izahlı oflayn riyaziyyat və fizika həlledicisi. Bütün hesablamalar cihazınızda aparılır.</string>
+    <string name="about_developer">Tərtibatçı: NibrasCode (Mahir Aliyev)</string>
     <string name="about_version">Versiya %1$s</string>
     <string name="about_licenses">Açıq mənbə lisenziyaları</string>
     <string name="about_licenses_text">Tətbiq AndroidX və Jetpack Compose (Apache 2.0), Kotlin (Apache 2.0) və Google ML Kit Text Recognition (ML Kit şərtləri) istifadə edir. Riyaziyyat və fizika mühərrikləri bu tətbiq üçün sıfırdan yazılıb.</string>

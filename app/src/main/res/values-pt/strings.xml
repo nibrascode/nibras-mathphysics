@@ -276,6 +276,15 @@
     <string name="q_ENERGY_DENSITY">Densidade de energia</string>
     <string name="q_MONEY">Quantia</string>
     <string name="q_RATE">Taxa</string>
+    <string name="privacy_title">Política de Privacidade</string>
+    <string name="privacy_intro">Boas-vindas ao Nibras Formulas &amp; Calculator. Antes de começar, leia a nossa Política de Privacidade. Ela explica quais dados o app trata: seus cálculos, o histórico e as configurações ficam no seu dispositivo, e o leitor de texto integrado Google ML Kit pode enviar informações de diagnóstico ao Google.</string>
+    <string name="privacy_consent_note">Ao tocar em “Aceito”, você confirma que leu e aceita a Política de Privacidade. Se não concordar, o app será fechado.</string>
+    <string name="privacy_read">Ler a Política de Privacidade</string>
+    <string name="privacy_agree">Aceito</string>
+    <string name="privacy_disagree">Não aceito</string>
+    <string name="privacy_no_browser">Nenhum navegador encontrado. A Política de Privacidade está em %1$s</string>
+    <string name="about_contact">Contato: %1$s</string>
+    <string name="crash_recovered">Desculpe, algo deu errado na última tela. O app foi reiniciado com segurança.</string>
     <string name="step_GIVEN">Dado</string>
     <string name="step_PARSE">Lemos a expressão</string>
     <string name="step_SIMPLIFY">Simplificamos</string>
@@ -804,8 +813,8 @@
     <string name="angle_grad">Grados centesimais</string>
     <string name="settings_precision">Algarismos significativos</string>
     <string name="settings_about">Sobre</string>
-    <string name="about_text">Solucionador offline de matemática e física com explicações passo a passo. Tudo é calculado no seu aparelho; nenhum dado sai dele.</string>
-    <string name="about_developer">Desenvolvido por Nibras Code</string>
+    <string name="about_text">Solucionador offline de matemática e física com explicações passo a passo. Tudo é calculado no seu aparelho.</string>
+    <string name="about_developer">Desenvolvedor: NibrasCode (Mahir Aliyev)</string>
     <string name="about_version">Versão %1$s</string>
     <string name="about_licenses">Licenças de código aberto</string>
     <string name="about_licenses_text">O app usa AndroidX e Jetpack Compose (Apache 2.0), Kotlin (Apache 2.0) e Google ML Kit Text Recognition (termos do ML Kit). Os motores de cálculo foram escritos do zero.</string>

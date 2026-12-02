@@ -20,6 +20,8 @@ import com.nibrascode.mathphysics.R
 import com.nibrascode.mathphysics.data.Premium
 import com.nibrascode.mathphysics.data.ThemeMode
 import com.nibrascode.mathphysics.engine.core.AngleMode
+import com.nibrascode.mathphysics.privacy.Privacy
+import com.nibrascode.mathphysics.privacy.PrivacyPolicyLink
 import com.nibrascode.mathphysics.ui.common.*
 import kotlinx.coroutines.launch
 import java.text.DateFormat
@@ -30,13 +32,14 @@ private data class MoreItem(val route: String, val label: Int, val icon: ImageVe
 @Composable
 fun MoreScreen() {
     val env = LocalEnv.current
-    val items = listOf(
+    val items = listOfNotNull(
         MoreItem("three", R.string.td_title, Icons.Default.ViewInAr),
         MoreItem("sims", R.string.sim_title, Icons.Default.Science),
         MoreItem("converter", R.string.conv_title, Icons.Default.SwapHoriz),
         MoreItem("scan", R.string.scan_title, Icons.Default.DocumentScanner),
         MoreItem("history", R.string.history_title, Icons.Default.History),
-        MoreItem("premium", R.string.premium_title, Icons.Default.WorkspacePremium),
+        // Nothing can be bought yet (no in-app payments are integrated), so the Premium page is hidden until it can.
+        if (BuildConfig.PREMIUM_ENFORCED) MoreItem("premium", R.string.premium_title, Icons.Default.WorkspacePremium) else null,
         MoreItem("settings", R.string.settings_title, Icons.Default.Settings),
         MoreItem("about", R.string.settings_about, Icons.Default.Info),
     )
@@ -107,6 +110,8 @@ fun SettingsScreen() {
         LabeledSlider(stringResource(R.string.settings_precision), env.settings.precision.toFloat(), 4f..16f, env.settings.precision.toString(), steps = 11) {
             scope.launch { repo.setPrecision(Math.round(it)) }
         }
+        SectionTitle(stringResource(R.string.privacy_title))
+        PrivacyPolicyLink()
     }
 }
 
@@ -135,7 +140,9 @@ fun AboutScreen() {
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME))
         Text(stringResource(R.string.about_developer))
+        Text(stringResource(R.string.about_contact, Privacy.CONTACT_EMAIL))
         Text(stringResource(R.string.about_text))
+        PrivacyPolicyLink()
         SectionTitle(stringResource(R.string.about_licenses))
         Text(stringResource(R.string.about_licenses_text), style = MaterialTheme.typography.bodySmall)
     }

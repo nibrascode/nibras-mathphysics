@@ -276,6 +276,15 @@
     <string name="q_ENERGY_DENSITY">Densité d’énergie</string>
     <string name="q_MONEY">Montant</string>
     <string name="q_RATE">Taux</string>
+    <string name="privacy_title">Politique de confidentialité</string>
+    <string name="privacy_intro">Bienvenue dans Nibras Formulas &amp; Calculator. Avant de commencer, veuillez lire notre politique de confidentialité. Elle explique quelles données l\'application traite : vos calculs, l\'historique et les réglages restent sur votre appareil, et le scanner de texte intégré Google ML Kit peut envoyer des informations de diagnostic à Google.</string>
+    <string name="privacy_consent_note">En appuyant sur « J\'accepte », vous confirmez avoir lu et accepté la politique de confidentialité. Si vous refusez, l\'application se fermera.</string>
+    <string name="privacy_read">Lire la politique de confidentialité</string>
+    <string name="privacy_agree">J\'accepte</string>
+    <string name="privacy_disagree">Je refuse</string>
+    <string name="privacy_no_browser">Aucun navigateur trouvé. La politique de confidentialité est disponible sur %1$s</string>
+    <string name="about_contact">Contact : %1$s</string>
+    <string name="crash_recovered">Désolé, un problème est survenu sur le dernier écran. L\'application a été redémarrée en toute sécurité.</string>
     <string name="step_GIVEN">Donnée</string>
     <string name="step_PARSE">Lecture de l’expression</string>
     <string name="step_SIMPLIFY">Simplifier</string>
@@ -805,7 +814,7 @@
     <string name="settings_precision">Chiffres significatifs</string>
     <string name="settings_about">À propos</string>
     <string name="about_text">Solveur hors ligne de maths et de physique avec explications détaillées. Tous les calculs restent sur votre appareil.</string>
-    <string name="about_developer">Développé par Nibras Code</string>
+    <string name="about_developer">Développeur : NibrasCode (Mahir Aliyev)</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_licenses">Licences open source</string>
     <string name="about_licenses_text">L’application utilise AndroidX et Jetpack Compose (Apache 2.0), Kotlin (Apache 2.0) et Google ML Kit Text Recognition (conditions ML Kit). Les moteurs de calcul ont été écrits de zéro.</string>

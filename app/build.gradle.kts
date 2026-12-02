@@ -25,8 +25,9 @@ android {
         applicationId = "com.nibrascode.mathphysics"
         minSdk = 26
         targetSdk = 37
-        versionCode = (System.getenv("NMP_VERSION_CODE") ?: "1").toInt()
-        versionName = "1.0.0"
+        // CI passes its run number; local builds use the next code after 1.0.0. AppGallery needs a higher code than the last upload.
+        versionCode = (System.getenv("NMP_VERSION_CODE") ?: "2").toInt()
+        versionName = "1.0.1"
         vectorDrawables.useSupportLibrary = true
         // Premium gating lives in data/Data.kt (object Premium). Until Google Play Billing products are
         // configured, enforcement is OFF so every feature is usable (see README "Premium").
@@ -90,6 +91,14 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+    }
+
+    lint {
+        // minSdk is 26 but reviewers test on Android 9 (EMUI 9) and HarmonyOS 4: any API newer than minSdk
+        // without a version check crashes there (1.0.0 crashed on BigInteger.TWO, API 33). Fail the build on it.
+        fatal += "NewApi"
+        abortOnError = true
+        checkReleaseBuilds = true
     }
 }
 

@@ -6,7 +6,7 @@ object NumberTheory {
     private val SMALL_LIMIT = 100_000
 
     fun isPrime(n: BigInteger): Boolean {
-        if (n < BigInteger.TWO) return false
+        if (n < BIG_TWO) return false
         if (n.bitLength() <= 62) return isPrimeLong(n.toLong())
         return n.isProbablePrime(64)
     }
@@ -57,7 +57,7 @@ object NumberTheory {
     }
 
     private fun pollardBrent(n: BigInteger): BigInteger? {
-        if (!n.testBit(0)) return BigInteger.TWO
+        if (!n.testBit(0)) return BIG_TWO
         val rnd = java.util.Random(12345)
         repeat(20) {
             var y = BigInteger(n.bitLength(), rnd).mod(n)
@@ -91,7 +91,7 @@ object NumberTheory {
     fun lcm(a: BigInteger, b: BigInteger): BigInteger = if (a.signum() == 0 || b.signum() == 0) BigInteger.ZERO else a.multiply(b).abs().divide(a.gcd(b))
 
     fun nextPrime(n: BigInteger): BigInteger {
-        var c = if (n < BigInteger.TWO) BigInteger.TWO else n.add(BigInteger.ONE)
+        var c = if (n < BIG_TWO) BIG_TWO else n.add(BigInteger.ONE)
         while (!isPrime(c)) c = c.add(BigInteger.ONE)
         return c
     }

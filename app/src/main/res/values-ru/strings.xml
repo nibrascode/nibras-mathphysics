@@ -276,6 +276,15 @@
     <string name="q_ENERGY_DENSITY">Плотность энергии</string>
     <string name="q_MONEY">Сумма денег</string>
     <string name="q_RATE">Ставка</string>
+    <string name="privacy_title">Политика конфиденциальности</string>
+    <string name="privacy_intro">Добро пожаловать в Nibras Formulas &amp; Calculator. Прежде чем начать, прочитайте нашу Политику конфиденциальности. В ней описано, с какими данными работает приложение: ваши вычисления, история и настройки остаются на устройстве, а встроенный сканер текста Google ML Kit может отправлять в Google диагностические данные.</string>
+    <string name="privacy_consent_note">Нажимая «Принимаю», вы подтверждаете, что прочитали и принимаете Политику конфиденциальности. Если вы не согласны, приложение закроется.</string>
+    <string name="privacy_read">Прочитать Политику конфиденциальности</string>
+    <string name="privacy_agree">Принимаю</string>
+    <string name="privacy_disagree">Не принимаю</string>
+    <string name="privacy_no_browser">Браузер не найден. Политика конфиденциальности: %1$s</string>
+    <string name="about_contact">Контакт: %1$s</string>
+    <string name="crash_recovered">Извините, на последнем экране произошла ошибка. Приложение безопасно перезапущено.</string>
     <string name="step_GIVEN">Дано</string>
     <string name="step_PARSE">Читаем выражение</string>
     <string name="step_SIMPLIFY">Упрощаем</string>
@@ -804,8 +813,8 @@
     <string name="angle_grad">Грады</string>
     <string name="settings_precision">Значащие цифры</string>
     <string name="settings_about">О приложении</string>
-    <string name="about_text">Офлайн-решатель задач по математике и физике с пошаговыми объяснениями. Все вычисления выполняются на устройстве; данные никуда не передаются.</string>
-    <string name="about_developer">Разработчик: Nibras Code</string>
+    <string name="about_text">Офлайн-решатель задач по математике и физике с пошаговыми объяснениями. Все вычисления выполняются на устройстве.</string>
+    <string name="about_developer">Разработчик: NibrasCode (Mahir Aliyev)</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_licenses">Лицензии открытого ПО</string>
     <string name="about_licenses_text">Приложение использует AndroidX и Jetpack Compose (Apache 2.0), Kotlin (Apache 2.0) и Google ML Kit Text Recognition (условия ML Kit). Математический и физический движки написаны с нуля.</string>

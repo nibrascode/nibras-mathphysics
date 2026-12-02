@@ -218,8 +218,12 @@ fun ShareBar(tool: String, title: String, input: String, result: String, steps: 
     LaunchedEffect(tool, input, result) {
         if (result.isNotBlank()) {
             val dao = env.container.db.history()
-            dao.insert(HistoryEntry(tool = tool, input = input, result = result))
-            if (!env.premium) dao.trim(Premium.FREE_HISTORY_LIMIT) else dao.trim(5000)
+            try {
+                dao.insert(HistoryEntry(tool = tool, input = input, result = result))
+                if (!env.premium) dao.trim(Premium.FREE_HISTORY_LIMIT) else dao.trim(5000)
+            } catch (_: Exception) {
+                // History is a convenience; a full or locked database must never break a result screen.
+            }
         }
     }
     val full = { "$title\n$input\n= $result" + if (steps.isNotEmpty()) "\n\n" + Txt.stepsText(ctx, steps) else "" }
@@ -228,7 +232,10 @@ fun ShareBar(tool: String, title: String, input: String, result: String, steps: 
         AssistChip(onClick = { shareText(ctx, full()) }, label = { Text(stringResource(R.string.action_share)) }, leadingIcon = { Icon(Icons.Default.Share, null, Modifier.size(18.dp)) })
         AssistChip(onClick = {
             if (!env.premium) { Toast.makeText(ctx, R.string.premium_locked, Toast.LENGTH_SHORT).show(); env.navigate("premium") }
-            else scope.launch { PdfExporter.exportAndShare(ctx, title, input, result, steps) }
+            else scope.launch {
+                try { PdfExporter.exportAndShare(ctx, title, input, result, steps) }
+                catch (_: Exception) { Toast.makeText(ctx, R.string.err_INVALID_INPUT, Toast.LENGTH_SHORT).show() }
+            }
         }, label = { Text("PDF") }, leadingIcon = { Icon(Icons.Default.PictureAsPdf, null, Modifier.size(18.dp)) })
     }
 }
@@ -240,7 +247,7 @@ fun copy(ctx: Context, text: String) {
 
 fun shareText(ctx: Context, text: String) {
     val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
-    ctx.startActivity(Intent.createChooser(i, null))
+    try { ctx.startActivity(Intent.createChooser(i, null)) } catch (_: android.content.ActivityNotFoundException) { copy(ctx, text) }
 }
 
 @Composable

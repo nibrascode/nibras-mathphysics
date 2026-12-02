@@ -276,6 +276,15 @@
     <string name="q_ENERGY_DENSITY">توانائی کی کثافت</string>
     <string name="q_MONEY">رقم</string>
     <string name="q_RATE">شرح</string>
+    <string name="privacy_title">رازداری کی پالیسی</string>
+    <string name="privacy_intro">Nibras Formulas &amp; Calculator میں خوش آمدید۔ شروع کرنے سے پہلے براہ کرم ہماری رازداری کی پالیسی پڑھیں۔ اس میں بتایا گیا ہے کہ ایپ کون سا ڈیٹا استعمال کرتی ہے: آپ کے حسابات، ہسٹری اور سیٹنگز آپ کے آلے پر رہتی ہیں، اور ایپ میں شامل Google ML Kit ٹیکسٹ اسکینر Google کو تشخیصی معلومات بھیج سکتا ہے۔</string>
+    <string name="privacy_consent_note">”متفق ہوں“ پر ٹیپ کر کے آپ تصدیق کرتے ہیں کہ آپ نے رازداری کی پالیسی پڑھ لی ہے اور اسے قبول کرتے ہیں۔ اگر آپ متفق نہیں ہیں تو ایپ بند ہو جائے گی۔</string>
+    <string name="privacy_read">رازداری کی پالیسی پڑھیں</string>
+    <string name="privacy_agree">متفق ہوں</string>
+    <string name="privacy_disagree">متفق نہیں</string>
+    <string name="privacy_no_browser">کوئی براؤزر نہیں ملا۔ رازداری کی پالیسی یہاں ہے: %1$s</string>
+    <string name="about_contact">رابطہ: %1$s</string>
+    <string name="crash_recovered">معذرت، پچھلی اسکرین پر کچھ غلط ہو گیا۔ ایپ کو محفوظ طریقے سے دوبارہ شروع کر دیا گیا۔</string>
     <string name="step_GIVEN">دیا گیا</string>
     <string name="step_PARSE">اظہار کو پڑھیں</string>
     <string name="step_SIMPLIFY">سادہ کریں</string>
@@ -804,8 +813,8 @@
     <string name="angle_grad">گریڈ</string>
     <string name="settings_precision">اہم ہندسے</string>
     <string name="settings_about">بارے میں</string>
-    <string name="about_text">مرحلہ وار وضاحت کے ساتھ آف لائن ریاضی اور طبیعیات حل کنندہ۔ تمام حسابات آپ کے آلے پر ہوتے ہیں؛ کوئی ڈیٹا باہر نہیں جاتا۔</string>
-    <string name="about_developer">تیار کردہ: Nibras Code</string>
+    <string name="about_text">مرحلہ وار وضاحت کے ساتھ آف لائن ریاضی اور طبیعیات حل کنندہ۔ تمام حسابات آپ کے آلے پر ہوتے ہیں۔</string>
+    <string name="about_developer">ڈویلپر: NibrasCode (Mahir Aliyev)</string>
     <string name="about_version">ورژن %1$s</string>
     <string name="about_licenses">اوپن سورس لائسنس</string>
     <string name="about_licenses_text">یہ ایپ AndroidX اور Jetpack Compose (Apache 2.0)، Kotlin (Apache 2.0) اور Google ML Kit Text Recognition (ML Kit شرائط) استعمال کرتی ہے۔ ریاضی اور طبیعیات کے انجن شروع سے لکھے گئے ہیں۔</string>
