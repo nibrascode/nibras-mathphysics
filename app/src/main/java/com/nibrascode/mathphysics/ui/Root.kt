@@ -22,6 +22,7 @@ import com.nibrascode.mathphysics.data.AppSettings
 import com.nibrascode.mathphysics.ui.calc.CalculatorScreen
 import com.nibrascode.mathphysics.ui.common.AppEnv
 import com.nibrascode.mathphysics.ui.common.LocalEnv
+import com.nibrascode.mathphysics.ui.common.FavoriteScreen
 import com.nibrascode.mathphysics.ui.tools.ConverterScreen
 import com.nibrascode.mathphysics.ui.graph.GraphScreen
 import com.nibrascode.mathphysics.ui.math.MathHome
@@ -86,8 +87,9 @@ fun NibrasRoot(container: AppContainer, settings: AppSettings) {
                     composable("science/{id}") { ScienceScreen(it.arguments?.getString("id")!!) }
                     composable("sims") { SimsHome() }
                     composable("sim/{id}") { SimScreen(it.arguments?.getString("id")!!) }
-                    composable("converter") { ConverterScreen() }
-                    composable("scan") { ScanScreen() }
+                    composable("converter") { FavoriteScreen("screen:converter") { ConverterScreen() } }
+                    composable("scan") { FavoriteScreen("screen:scan") { ScanScreen() } }
+                    composable("favorites") { FavoritesScreen() }
                     composable("history") { HistoryScreen() }
                     composable("settings") { SettingsScreen() }
                     composable("premium") { PremiumScreen() }

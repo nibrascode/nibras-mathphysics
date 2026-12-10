@@ -66,13 +66,15 @@ fun SimsHome() {
 @Composable
 fun SimScreen(id: String) {
     val s = SIMS.firstOrNull { it.id == id } ?: SIMS[0]
-    ToolScaffold(stringResource(s.title)) {
+    FavoriteScreen("sim:${s.id}") { ToolScaffold(stringResource(s.title)) {
         when (s.id) {
             "projectile" -> ProjectileSim(); "free_fall" -> FreeFallSim(); "newton" -> InclineSim(); "pendulum" -> PendulumSim()
             "spring" -> SpringSim(); "circuits" -> CircuitSim(); "waves" -> WaveSim(); "planetary" -> PlanetSim(); else -> LensSim()
         }
-    }
+    } }
 }
+
+fun simTitle(id: String): Int? = SIMS.firstOrNull { it.id == id }?.title
 
 // ------------------------------------------------------------------ drawing helpers
 /** Maps world coordinates (metres, y up) to the canvas with equal scale on both axes. */

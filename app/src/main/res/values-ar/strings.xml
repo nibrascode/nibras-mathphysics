@@ -965,4 +965,20 @@
     <string name="scan_preview">معاينة سريعة</string>
     <string name="scan_camera_denied">تم رفض الوصول إلى الكاميرا. ما زال بإمكانك اختيار صورة من المعرض.</string>
     <string name="scan_check_line">تعذّرت قراءة هذا السطر كتعبير رياضي — صحّحه في النص أعلاه.</string>
+    <string name="fav_title">المفضلة</string>
+    <string name="fav_add">إضافة إلى المفضلة</string>
+    <string name="fav_remove">إزالة من المفضلة</string>
+    <string name="fav_quick">وصول سريع</string>
+    <string name="fav_all">الكل</string>
+    <string name="fav_empty">لا توجد مفضلات بعد. اضغط النجمة أعلى شاشة القانون أو الأداة أو المحاكاة أو العرض ثلاثي الأبعاد لإضافتها هنا.</string>
+    <string name="fav_hint">تظهر الشاشات المميزة بنجمة أيضًا كاختصارات وصول سريع في تبويبي الرياضيات والفيزياء.</string>
+    <string name="hist_cat_all">الكل</string>
+    <string name="hist_cat_calc">الآلة الحاسبة</string>
+    <string name="hist_cat_algebra">الجبر</string>
+    <string name="hist_cat_calculus">التفاضل والتكامل</string>
+    <string name="hist_cat_physics">الفيزياء</string>
+    <string name="hist_cat_other">أخرى</string>
+    <string name="hist_search">البحث في السجل</string>
+    <string name="hist_open">فتح مجددًا</string>
+    <string name="hist_no_match">لا توجد إدخالات تطابق عامل التصفية.</string>
 </resources>

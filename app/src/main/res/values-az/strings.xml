@@ -965,4 +965,20 @@
     <string name="scan_preview">Sürətli baxış</string>
     <string name="scan_camera_denied">Kameraya giriş rədd edildi. Qalereyadan şəkil seçə bilərsiniz.</string>
     <string name="scan_check_line">Bu sətir riyazi ifadə kimi oxunmadı — yuxarıdakı mətndə düzəldin.</string>
+    <string name="fav_title">Seçilmişlər</string>
+    <string name="fav_add">Seçilmişlərə əlavə et</string>
+    <string name="fav_remove">Seçilmişlərdən çıxar</string>
+    <string name="fav_quick">Sürətli giriş</string>
+    <string name="fav_all">Hamısı</string>
+    <string name="fav_empty">Hələ seçilmiş yoxdur. Buraya əlavə etmək üçün düstur, alət, simulyasiya və ya 3D ekranının yuxarısındakı ulduza toxunun.</string>
+    <string name="fav_hint">Ulduzla işarələnmiş ekranlar Riyaziyyat və Fizika bölmələrində sürətli giriş düymələri kimi də görünür.</string>
+    <string name="hist_cat_all">Hamısı</string>
+    <string name="hist_cat_calc">Kalkulyator</string>
+    <string name="hist_cat_algebra">Cəbr</string>
+    <string name="hist_cat_calculus">Analiz</string>
+    <string name="hist_cat_physics">Fizika</string>
+    <string name="hist_cat_other">Digər</string>
+    <string name="hist_search">Tarixçədə axtar</string>
+    <string name="hist_open">Yenidən aç</string>
+    <string name="hist_no_match">Filtrə uyğun qeyd yoxdur.</string>
 </resources>

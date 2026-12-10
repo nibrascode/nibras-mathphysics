@@ -56,7 +56,7 @@ fun ThreeHome() {
 @Composable
 fun ThreeScreen(id: String) {
     val tool = THREE_TOOLS.firstOrNull { it.id == id } ?: THREE_TOOLS[0]
-    ToolScaffold(stringResource(tool.title)) {
+    FavoriteScreen("three:${tool.id}") { ToolScaffold(stringResource(tool.title)) {
         val body: @Composable () -> Unit = {
             when (tool.id) {
                 "solids" -> SolidsPanel(); "vectors" -> VectorsPanel(); "forces" -> ForcesPanel(); "spring" -> Spring3DPanel()
@@ -65,8 +65,10 @@ fun ThreeScreen(id: String) {
             }
         }
         if (tool.premium) PremiumGate(body) else body()
-    }
+    } }
 }
+
+fun threeTitle(id: String): Int? = THREE_TOOLS.firstOrNull { it.id == id }?.title
 
 val Gold = Color(0xFFE8B23A)
 val Steel = Color(0xFF5C8DD6)

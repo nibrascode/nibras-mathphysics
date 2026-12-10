@@ -965,4 +965,20 @@
     <string name="scan_preview">Quick preview</string>
     <string name="scan_camera_denied">Camera access was denied. You can still choose an image from your gallery.</string>
     <string name="scan_check_line">This line could not be read as math — please correct it in the text above.</string>
+    <string name="fav_title">Favorites</string>
+    <string name="fav_add">Add to favorites</string>
+    <string name="fav_remove">Remove from favorites</string>
+    <string name="fav_quick">Quick access</string>
+    <string name="fav_all">All</string>
+    <string name="fav_empty">No favorites yet. Tap the star at the top of a formula, tool, simulation or 3D screen to add it here.</string>
+    <string name="fav_hint">Starred screens also appear as quick-access chips on the Math and Physics tabs.</string>
+    <string name="hist_cat_all">All</string>
+    <string name="hist_cat_calc">Calculator</string>
+    <string name="hist_cat_algebra">Algebra</string>
+    <string name="hist_cat_calculus">Calculus</string>
+    <string name="hist_cat_physics">Physics</string>
+    <string name="hist_cat_other">Other</string>
+    <string name="hist_search">Search history</string>
+    <string name="hist_open">Open again</string>
+    <string name="hist_no_match">No entries match the filter.</string>
 </resources>

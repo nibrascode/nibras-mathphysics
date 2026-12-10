@@ -965,4 +965,20 @@
     <string name="scan_preview">Aperçu rapide</string>
     <string name="scan_camera_denied">L’accès à l’appareil photo a été refusé. Vous pouvez toujours choisir une image dans la galerie.</string>
     <string name="scan_check_line">Cette ligne n’a pas pu être lue comme des maths — corrigez-la dans le texte ci-dessus.</string>
+    <string name="fav_title">Favoris</string>
+    <string name="fav_add">Ajouter aux favoris</string>
+    <string name="fav_remove">Retirer des favoris</string>
+    <string name="fav_quick">Accès rapide</string>
+    <string name="fav_all">Tout</string>
+    <string name="fav_empty">Pas encore de favoris. Touchez l’étoile en haut d’une formule, d’un outil, d’une simulation ou d’un écran 3D pour l’ajouter ici.</string>
+    <string name="fav_hint">Les écrans étoilés apparaissent aussi en accès rapide dans les onglets Maths et Physique.</string>
+    <string name="hist_cat_all">Tout</string>
+    <string name="hist_cat_calc">Calculatrice</string>
+    <string name="hist_cat_algebra">Algèbre</string>
+    <string name="hist_cat_calculus">Analyse</string>
+    <string name="hist_cat_physics">Physique</string>
+    <string name="hist_cat_other">Autres</string>
+    <string name="hist_search">Rechercher dans l’historique</string>
+    <string name="hist_open">Rouvrir</string>
+    <string name="hist_no_match">Aucune entrée ne correspond au filtre.</string>
 </resources>

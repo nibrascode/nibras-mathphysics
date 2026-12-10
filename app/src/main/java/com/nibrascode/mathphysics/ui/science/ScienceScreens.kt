@@ -64,13 +64,15 @@ fun ScienceHome() {
 @Composable
 fun ScienceScreen(id: String) {
     val tool = MODULES.flatMap { it.tools }.firstOrNull { it.id == id } ?: MODULES[0].tools[0]
-    ToolScaffold(stringResource(tool.title)) {
+    FavoriteScreen("science:${tool.id}") { ToolScaffold(stringResource(tool.title)) {
         when (tool.id) {
             "molecules" -> MoleculesPanel(); "efield" -> ChargesPanel(); "bfield" -> MagneticPanel(); "dc" -> DcPanel()
             "interference" -> InterferencePanel(); else -> OpticsPanel()
         }
-    }
+    } }
 }
+
+fun scienceTitle(id: String): Int? = MODULES.flatMap { it.tools }.firstOrNull { it.id == id }?.title
 
 // ------------------------------------------------------------------ chemistry
 fun moleculeName(id: String): Int = when (id) {

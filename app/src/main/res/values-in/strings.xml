@@ -965,4 +965,20 @@
     <string name="scan_preview">Pratinjau cepat</string>
     <string name="scan_camera_denied">Akses kamera ditolak. Anda tetap bisa memilih gambar dari galeri.</string>
     <string name="scan_check_line">Baris ini tidak dapat dibaca sebagai matematika — perbaiki di teks di atas.</string>
+    <string name="fav_title">Favorit</string>
+    <string name="fav_add">Tambahkan ke favorit</string>
+    <string name="fav_remove">Hapus dari favorit</string>
+    <string name="fav_quick">Akses cepat</string>
+    <string name="fav_all">Semua</string>
+    <string name="fav_empty">Belum ada favorit. Ketuk bintang di bagian atas layar rumus, alat, simulasi, atau 3D untuk menambahkannya di sini.</string>
+    <string name="fav_hint">Layar berbintang juga muncul sebagai akses cepat di tab Matematika dan Fisika.</string>
+    <string name="hist_cat_all">Semua</string>
+    <string name="hist_cat_calc">Kalkulator</string>
+    <string name="hist_cat_algebra">Aljabar</string>
+    <string name="hist_cat_calculus">Kalkulus</string>
+    <string name="hist_cat_physics">Fisika</string>
+    <string name="hist_cat_other">Lainnya</string>
+    <string name="hist_search">Cari riwayat</string>
+    <string name="hist_open">Buka lagi</string>
+    <string name="hist_no_match">Tidak ada entri yang cocok dengan filter.</string>
 </resources>

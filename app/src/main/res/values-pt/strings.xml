@@ -965,4 +965,20 @@
     <string name="scan_preview">Prévia rápida</string>
     <string name="scan_camera_denied">O acesso à câmera foi negado. Você ainda pode escolher uma imagem da galeria.</string>
     <string name="scan_check_line">Não foi possível ler esta linha como matemática — corrija-a no texto acima.</string>
+    <string name="fav_title">Favoritos</string>
+    <string name="fav_add">Adicionar aos favoritos</string>
+    <string name="fav_remove">Remover dos favoritos</string>
+    <string name="fav_quick">Acesso rápido</string>
+    <string name="fav_all">Tudo</string>
+    <string name="fav_empty">Ainda não há favoritos. Toque na estrela no topo de uma fórmula, ferramenta, simulação ou tela 3D para adicioná-la aqui.</string>
+    <string name="fav_hint">As telas com estrela também aparecem como atalhos nas abas Matemática e Física.</string>
+    <string name="hist_cat_all">Tudo</string>
+    <string name="hist_cat_calc">Calculadora</string>
+    <string name="hist_cat_algebra">Álgebra</string>
+    <string name="hist_cat_calculus">Cálculo</string>
+    <string name="hist_cat_physics">Física</string>
+    <string name="hist_cat_other">Outros</string>
+    <string name="hist_search">Pesquisar no histórico</string>
+    <string name="hist_open">Abrir novamente</string>
+    <string name="hist_no_match">Nenhuma entrada corresponde ao filtro.</string>
 </resources>

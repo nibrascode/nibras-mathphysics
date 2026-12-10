@@ -20,6 +20,7 @@ import com.nibrascode.mathphysics.engine.physics.*
 import com.nibrascode.mathphysics.engine.units.Quantity
 import com.nibrascode.mathphysics.engine.units.UnitDef
 import com.nibrascode.mathphysics.ui.common.*
+import com.nibrascode.mathphysics.ui.more.FavoritesStrip
 import com.nibrascode.mathphysics.ui.i18n.L10n
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -51,6 +52,7 @@ fun PhysicsHome() {
             if (hits.isEmpty()) Text(stringResource(R.string.label_no_results))
             hits.take(60).forEach { FormulaRow(it) }
         } else {
+            FavoritesStrip()
             ElevatedCard(Modifier.fillMaxWidth().clickable { env.navigate("sims") }) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Science, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(16.dp))
@@ -115,10 +117,10 @@ private class VarInput(val v: FVar) {
 fun FormulaScreen(id: String) {
     val env = LocalEnv.current
     val f = FormulaLibrary.byId[id] ?: return ToolScaffold("?") { ErrorCard(MathException(ErrorCode.INVALID_INPUT, id)) }
-    ToolScaffold(formulaName(f)) {
+    FavoriteScreen("formula:${f.id}") { ToolScaffold(formulaName(f)) {
         if (f.premium && !env.premium) { MathText(equationText(f), big = true); PremiumGate {}; return@ToolScaffold }
         FormulaBody(f)
-    }
+    } }
 }
 
 @Composable
@@ -183,7 +185,7 @@ private fun FormulaBody(f: Formula) {
             r.answers.firstOrNull()?.rearranged?.let { e -> ValueRow(stringResource(R.string.label_rearranged), "${symbolText(target)} = ${Printer.pretty(e)}") }
             if (r.rejected.isNotEmpty()) ValueRow(stringResource(R.string.label_rejected), r.rejected.joinToString(", ") { env.fmt(it.first) })
             val res = r.answers.joinToString("; ") { "${symbolText(target)} = ${env.fmt(targetUnit.fromSI(it.valueSI))} ${targetUnit.symbol}" }
-            ShareBar("formula", formulaName(f), equationText(f) + " | " + known.joinToString(", ") { "${symbolText(it.symbol)} = ${inputs[it.symbol]!!.text} ${inputs[it.symbol]!!.unit.symbol}" }, res, r.steps)
+            ShareBar("formula:${f.id}", formulaName(f), equationText(f) + " | " + known.joinToString(", ") { "${symbolText(it.symbol)} = ${inputs[it.symbol]!!.text} ${inputs[it.symbol]!!.unit.symbol}" }, res, r.steps)
         }
         ResultCard(stringResource(R.string.label_explanation)) {
             Text(stringResource(R.string.expl_found, symbolText(target), equationText(f)))

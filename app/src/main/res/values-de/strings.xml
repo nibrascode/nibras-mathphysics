@@ -965,4 +965,20 @@
     <string name="scan_preview">Schnellvorschau</string>
     <string name="scan_camera_denied">Kamerazugriff wurde verweigert. Du kannst trotzdem ein Bild aus der Galerie wählen.</string>
     <string name="scan_check_line">Diese Zeile ließ sich nicht als Mathematik lesen — bitte oben im Text korrigieren.</string>
+    <string name="fav_title">Favoriten</string>
+    <string name="fav_add">Zu Favoriten hinzufügen</string>
+    <string name="fav_remove">Aus Favoriten entfernen</string>
+    <string name="fav_quick">Schnellzugriff</string>
+    <string name="fav_all">Alle</string>
+    <string name="fav_empty">Noch keine Favoriten. Tippe oben in einer Formel, einem Werkzeug, einer Simulation oder einer 3D-Ansicht auf den Stern, um sie hier hinzuzufügen.</string>
+    <string name="fav_hint">Markierte Bildschirme erscheinen auch als Schnellzugriff in den Tabs Mathematik und Physik.</string>
+    <string name="hist_cat_all">Alle</string>
+    <string name="hist_cat_calc">Rechner</string>
+    <string name="hist_cat_algebra">Algebra</string>
+    <string name="hist_cat_calculus">Analysis</string>
+    <string name="hist_cat_physics">Physik</string>
+    <string name="hist_cat_other">Sonstiges</string>
+    <string name="hist_search">Verlauf durchsuchen</string>
+    <string name="hist_open">Erneut öffnen</string>
+    <string name="hist_no_match">Keine Einträge passen zum Filter.</string>
 </resources>

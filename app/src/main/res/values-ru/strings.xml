@@ -965,4 +965,20 @@
     <string name="scan_preview">Быстрый просмотр</string>
     <string name="scan_camera_denied">Доступ к камере запрещён. Можно выбрать изображение из галереи.</string>
     <string name="scan_check_line">Эту строку не удалось прочитать как формулу — исправьте её в тексте выше.</string>
+    <string name="fav_title">Избранное</string>
+    <string name="fav_add">Добавить в избранное</string>
+    <string name="fav_remove">Убрать из избранного</string>
+    <string name="fav_quick">Быстрый доступ</string>
+    <string name="fav_all">Все</string>
+    <string name="fav_empty">Избранного пока нет. Нажмите звезду вверху экрана формулы, инструмента, симуляции или 3D, чтобы добавить его сюда.</string>
+    <string name="fav_hint">Отмеченные звездой экраны также показываются как кнопки быстрого доступа на вкладках «Математика» и «Физика».</string>
+    <string name="hist_cat_all">Все</string>
+    <string name="hist_cat_calc">Калькулятор</string>
+    <string name="hist_cat_algebra">Алгебра</string>
+    <string name="hist_cat_calculus">Анализ</string>
+    <string name="hist_cat_physics">Физика</string>
+    <string name="hist_cat_other">Другое</string>
+    <string name="hist_search">Поиск в истории</string>
+    <string name="hist_open">Открыть снова</string>
+    <string name="hist_no_match">Нет записей по этому фильтру.</string>
 </resources>

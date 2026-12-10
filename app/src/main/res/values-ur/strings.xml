@@ -965,4 +965,20 @@
     <string name="scan_preview">فوری جھلک</string>
     <string name="scan_camera_denied">کیمرے تک رسائی مسترد ہو گئی۔ آپ پھر بھی گیلری سے تصویر منتخب کر سکتے ہیں۔</string>
     <string name="scan_check_line">یہ سطر ریاضی کے طور پر نہیں پڑھی جا سکی — اوپر کے متن میں درست کریں۔</string>
+    <string name="fav_title">پسندیدہ</string>
+    <string name="fav_add">پسندیدہ میں شامل کریں</string>
+    <string name="fav_remove">پسندیدہ سے ہٹائیں</string>
+    <string name="fav_quick">فوری رسائی</string>
+    <string name="fav_all">سب</string>
+    <string name="fav_empty">ابھی کوئی پسندیدہ نہیں۔ یہاں شامل کرنے کے لیے کسی فارمولے، ٹول، سمولیشن یا 3D اسکرین کے اوپر ستارے پر ٹیپ کریں۔</string>
+    <string name="fav_hint">ستارے والی اسکرینیں ریاضی اور فزکس ٹیب پر فوری رسائی کے بٹن کے طور پر بھی نظر آتی ہیں۔</string>
+    <string name="hist_cat_all">سب</string>
+    <string name="hist_cat_calc">کیلکولیٹر</string>
+    <string name="hist_cat_algebra">الجبرا</string>
+    <string name="hist_cat_calculus">کیلکولس</string>
+    <string name="hist_cat_physics">فزکس</string>
+    <string name="hist_cat_other">دیگر</string>
+    <string name="hist_search">ہسٹری میں تلاش کریں</string>
+    <string name="hist_open">دوبارہ کھولیں</string>
+    <string name="hist_no_match">فلٹر سے کوئی اندراج مماثل نہیں۔</string>
 </resources>

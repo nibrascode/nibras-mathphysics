@@ -965,4 +965,20 @@
     <string name="scan_preview">Hızlı önizleme</string>
     <string name="scan_camera_denied">Kamera erişimi reddedildi. Yine de galeriden bir görsel seçebilirsiniz.</string>
     <string name="scan_check_line">Bu satır matematik olarak okunamadı — lütfen yukarıdaki metinde düzeltin.</string>
+    <string name="fav_title">Favoriler</string>
+    <string name="fav_add">Favorilere ekle</string>
+    <string name="fav_remove">Favorilerden çıkar</string>
+    <string name="fav_quick">Hızlı erişim</string>
+    <string name="fav_all">Tümü</string>
+    <string name="fav_empty">Henüz favori yok. Buraya eklemek için formül, araç, simülasyon veya 3B ekranının üstündeki yıldıza dokunun.</string>
+    <string name="fav_hint">Yıldızlı ekranlar Matematik ve Fizik sekmelerinde hızlı erişim kısayolları olarak da görünür.</string>
+    <string name="hist_cat_all">Tümü</string>
+    <string name="hist_cat_calc">Hesap makinesi</string>
+    <string name="hist_cat_algebra">Cebir</string>
+    <string name="hist_cat_calculus">Kalkülüs</string>
+    <string name="hist_cat_physics">Fizik</string>
+    <string name="hist_cat_other">Diğer</string>
+    <string name="hist_search">Geçmişte ara</string>
+    <string name="hist_open">Yeniden aç</string>
+    <string name="hist_no_match">Filtreye uyan kayıt yok.</string>
 </resources>
