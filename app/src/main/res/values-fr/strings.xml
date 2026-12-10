@@ -831,6 +831,11 @@
     <string name="fig_live">Figure (mise à jour en direct)</string>
     <string name="fig_adjust">Ajustez avec les curseurs</string>
     <string name="home_tools">Outils</string>
+    <string name="td_fullscreen">Plein écran</string>
+    <string name="td_fullscreen_exit">Quitter le plein écran</string>
+    <string name="td_auto_rotate">Rotation automatique</string>
+    <string name="td_zoom_in">Zoom avant</string>
+    <string name="td_zoom_out">Zoom arrière</string>
     <string name="co_area">Aire du triangle P₁P₂P₃</string>
     <string name="co_circle">Cercle passant par les trois points</string>
     <string name="co_point_line">Distance de P₃ à la droite P₁P₂</string>

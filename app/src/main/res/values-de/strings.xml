@@ -831,6 +831,11 @@
     <string name="fig_live">Abbildung (live aktualisiert)</string>
     <string name="fig_adjust">Mit Schiebereglern anpassen</string>
     <string name="home_tools">Werkzeuge</string>
+    <string name="td_fullscreen">Vollbild</string>
+    <string name="td_fullscreen_exit">Vollbild beenden</string>
+    <string name="td_auto_rotate">Automatisch drehen</string>
+    <string name="td_zoom_in">Vergrößern</string>
+    <string name="td_zoom_out">Verkleinern</string>
     <string name="co_area">Fläche des Dreiecks P₁P₂P₃</string>
     <string name="co_circle">Kreis durch die drei Punkte</string>
     <string name="co_point_line">Abstand von P₃ zur Geraden P₁P₂</string>
