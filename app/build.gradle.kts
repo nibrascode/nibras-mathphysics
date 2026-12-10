@@ -26,8 +26,8 @@ android {
         minSdk = 26
         targetSdk = 37
         // CI passes its run number; local builds use the next code after 1.0.0. AppGallery needs a higher code than the last upload.
-        versionCode = (System.getenv("NMP_VERSION_CODE") ?: "2").toInt()
-        versionName = "1.0.1"
+        versionCode = (System.getenv("NMP_VERSION_CODE") ?: "6").toInt()
+        versionName = "1.3.0"
         vectorDrawables.useSupportLibrary = true
         // Premium gating lives in data/Data.kt (object Premium). Until Google Play Billing products are
         // configured, enforcement is OFF so every feature is usable (see README "Premium").
@@ -110,6 +110,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.appcompat)
+    implementation(libs.arcore)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -125,6 +126,7 @@ dependencies {
     implementation(libs.compose.ui.graphics)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.material3)
+    implementation(libs.compose.material3.windowsizeclass)
     implementation(libs.compose.material.icons)
     debugImplementation(libs.compose.ui.tooling)
 

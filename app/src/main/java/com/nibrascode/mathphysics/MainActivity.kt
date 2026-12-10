@@ -3,7 +3,9 @@ package com.nibrascode.mathphysics
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.DisposableEffect
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +22,7 @@ import com.nibrascode.mathphysics.privacy.CrashGuard
 import com.nibrascode.mathphysics.privacy.Privacy
 import com.nibrascode.mathphysics.privacy.PrivacyConsentDialog
 import com.nibrascode.mathphysics.ui.NibrasRoot
+import com.nibrascode.mathphysics.ui.theme.LocalDarkTheme
 import com.nibrascode.mathphysics.ui.theme.NibrasTheme
 
 class MainActivity : AppCompatActivity() {
@@ -34,7 +37,15 @@ class MainActivity : AppCompatActivity() {
         setContent {
             val settings by container.settings.settings.collectAsState(initial = AppSettings())
             var consented by rememberSaveable { mutableStateOf(Privacy.hasConsent(this)) }
-            NibrasTheme(settings.theme) {
+            NibrasTheme(settings.theme, settings.pureBlack) {
+                // status/navigation bar icons follow the app's theme, not only the system's (manual dark/light choice)
+                val dark = LocalDarkTheme.current
+                DisposableEffect(dark) {
+                    val style = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                        else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b))
+                    enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                    onDispose {}
+                }
                 if (consented) {
                     NibrasRoot(container, settings)
                 } else {
