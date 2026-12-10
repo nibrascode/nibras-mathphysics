@@ -149,6 +149,7 @@ private fun ElementDetails(e: ChemElement) {
     BohrAtomView(e)
     ResultCard(stringResource(R.string.label_results), Exactness.APPROXIMATE) {
         ValueRow(stringResource(R.string.pt_atomic_number), e.z.toString())
+        ValueRow(stringResource(R.string.pt_category), stringResource(L10n.elementCategory(e.category.name)!!), mono = false)
         ValueRow(stringResource(R.string.pt_atomic_weight), "${NumberFormatter.format(e.atomicWeight, 10)} u")
         ValueRow(stringResource(R.string.pt_period) + ", " + stringResource(R.string.pt_group) + ", " + stringResource(R.string.pt_block),
             "${e.period}, ${e.group ?: "–"}, ${e.block.name.lowercase()}")
@@ -248,9 +249,10 @@ private fun ConstantCard(k: PhysicalConstant, onClick: () -> Unit) {
                     k.exact -> Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.secondaryContainer) {
                         Text(stringResource(R.string.const_exact), Modifier.padding(horizontal = 8.dp, vertical = 2.dp), style = MaterialTheme.typography.labelSmall)
                     }
-                    else -> Ltr {
-                        Text("u = " + NumberFormatter.format(k.info.uncertainty!!, 2) + " · uᵣ = " + NumberFormatter.format(k.relativeUncertainty, 2, forceSci = true),
-                            style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+                    else -> Column {
+                        Text(stringResource(R.string.const_uncertainty) + ": " + NumberFormatter.format(k.info.uncertainty!!, 2) + if (k.info.unit.isNotEmpty()) " " + k.info.unit else "",
+                            style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.const_rel_unc) + ": " + NumberFormatter.format(k.relativeUncertainty, 2, forceSci = true), style = MaterialTheme.typography.bodySmall)
                     }
                 }
                 if (k.info.derived) Text(stringResource(R.string.const_derived), style = MaterialTheme.typography.bodySmall)
