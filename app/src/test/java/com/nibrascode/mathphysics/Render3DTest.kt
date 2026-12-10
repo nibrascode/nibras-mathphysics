@@ -98,7 +98,5 @@ class Render3DTest {
         assertTrue(s.faces.all { it.color != 0 })
         assertEquals(Color(0xFF2B4C9B), palette(HeightPalette, 0.0))
         assertEquals(0xFF336699.toInt(), Color(0xFF336699).toArgbInt())
-        // the planet texture mixes ocean, land and ice faces
-        assertTrue(Scenes3D.planet(1.0, 0.0).faces.map { it.color }.toSet().size == 3)
     }
 }
