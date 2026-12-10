@@ -31,6 +31,8 @@ import com.nibrascode.mathphysics.ui.physics.FormulaScreen
 import com.nibrascode.mathphysics.ui.physics.PhysicsHome
 import com.nibrascode.mathphysics.ui.physics.TopicScreen
 import com.nibrascode.mathphysics.ui.tools.ScanScreen
+import com.nibrascode.mathphysics.ui.science.ScienceHome
+import com.nibrascode.mathphysics.ui.science.ScienceScreen
 import com.nibrascode.mathphysics.ui.sim.SimScreen
 import com.nibrascode.mathphysics.ui.sim.SimsHome
 import com.nibrascode.mathphysics.ui.three.ThreeHome
@@ -80,6 +82,8 @@ fun NibrasRoot(container: AppContainer, settings: AppSettings) {
                     composable("more") { MoreScreen() }
                     composable("three") { ThreeHome() }
                     composable("three/{id}") { ThreeScreen(it.arguments?.getString("id")!!) }
+                    composable("science") { ScienceHome() }
+                    composable("science/{id}") { ScienceScreen(it.arguments?.getString("id")!!) }
                     composable("sims") { SimsHome() }
                     composable("sim/{id}") { SimScreen(it.arguments?.getString("id")!!) }
                     composable("converter") { ConverterScreen() }

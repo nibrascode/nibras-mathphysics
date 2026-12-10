@@ -1,0 +1,6 @@
+# 3D viewport controls (fullscreen, auto-rotation, zoom)
+td_fullscreen|Full screen|Tam ekran|ملء الشاشة|Tam ekran|Во весь экран|Plein écran|Vollbild|Pantalla completa|Tela cheia|Layar penuh|فل اسکرین
+td_fullscreen_exit|Exit full screen|Tam ekrandan çıx|الخروج من ملء الشاشة|Tam ekrandan çık|Выйти из полноэкранного режима|Quitter le plein écran|Vollbild beenden|Salir de pantalla completa|Sair da tela cheia|Keluar dari layar penuh|فل اسکرین سے باہر نکلیں
+td_auto_rotate|Auto-rotate|Avtomatik fırlanma|تدوير تلقائي|Otomatik döndür|Автоповорот|Rotation automatique|Automatisch drehen|Rotación automática|Rotação automática|Putar otomatis|خودکار گھماؤ
+td_zoom_in|Zoom in|Yaxınlaşdır|تكبير|Yakınlaştır|Приблизить|Zoom avant|Vergrößern|Acercar|Aproximar|Perbesar|زوم اِن
+td_zoom_out|Zoom out|Uzaqlaşdır|تصغير|Uzaklaştır|Отдалить|Zoom arrière|Verkleinern|Alejar|Afastar|Perkecil|زوم آؤٹ
