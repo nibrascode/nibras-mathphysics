@@ -864,4 +864,7 @@
     <string name="tri_heights">الارتفاعات hₐ، h_b، h_c</string>
     <string name="tri_solution_n" formatted="false">الحل %1$d</string>
     <string name="vec_parallelogram">مساحة متوازي الأضلاع ‖a × b‖</string>
+    <string name="fig_view_2d">ثنائي الأبعاد</string>
+    <string name="fig_view_3d">ثلاثي الأبعاد</string>
+    <string name="graph_3d_note">العرض ثلاثي الأبعاد: تظهر كل دالة في مسارها الخاص، ويُظهر الجدار المظلل المساحة بين المنحنى ومحور x. استخدم أزرار التكبير لتغيير المدى.</string>
 </resources>

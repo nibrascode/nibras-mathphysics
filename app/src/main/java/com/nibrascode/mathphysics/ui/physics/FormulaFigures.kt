@@ -25,12 +25,42 @@ object FormulaFigures {
         "ohm", "elec_power", "elec_power_r", "elec_power_v", "series2", "series3", "parallel2", "parallel3", "snell", "critical_angle",
         "wave_speed", "wave_period", "string_harmonic", "centripetal_acc", "centripetal_force", "angular_speed", "period_circular",
         "gravity_law", "orbital_speed", "escape_speed", "kepler3", "sphere_volume", "sphere_area", "cylinder_volume", "cylinder_area",
-        "cone_volume", "cube_volume", "box_volume", "box_diagonal", "free_fall_h", "free_fall_v", "newton2", "weight", "incline_accel", "friction_flat",
+        "cone_volume", "cube_volume", "box_volume", "box_diagonal", "pyramid_volume", "free_fall_h", "free_fall_v", "newton2", "weight", "incline_accel", "friction_flat",
+    )
+    /** Figures that also have a 3D scene; they show a 2D/3D switch and open in 3D. */
+    private val ids3d = setOf(
+        "proj_range", "proj_hmax", "proj_time", "proj_height", "pendulum", "spring_period", "hooke",
+        "centripetal_acc", "centripetal_force", "angular_speed", "period_circular",
+        "gravity_law", "orbital_speed", "escape_speed", "kepler3", "free_fall_h", "free_fall_v",
     )
     fun supports(id: String) = id in ids
+    fun has3D(id: String) = id in ids3d
 
     @Composable
     fun Figure(id: String, v: Map<String, Double>) {
+        if (id in ids3d) {
+            val mode = rememberView3D()
+            ViewModeToggle(mode)
+            if (mode.value) Figure3D(id, v) else Figure2D(id, v)
+        } else Figure2D(id, v)
+    }
+
+    @Composable
+    private fun Figure3D(id: String, v: Map<String, Double>) {
+        fun g(k: String, d: Double) = v[k]?.takeIf { it.isFinite() } ?: d
+        when (id) {
+            "proj_range", "proj_hmax", "proj_time", "proj_height" -> Projectile3D(g("v0", 10.0), g("theta", PI / 6), g("g", 9.80665), g("y0", 0.0))
+            "pendulum" -> Pendulum3D(g("L", 1.0), g("g", 9.80665))
+            "spring_period" -> Spring3D(g("m", 1.0), g("k", 20.0), null)
+            "hooke" -> Spring3D(1.0, g("k", 20.0), g("x", 0.2))
+            "centripetal_acc", "centripetal_force", "angular_speed", "period_circular" -> Circle3D(g("r", 1.0), g("v", g("omega", 1.0) * g("r", 1.0)))
+            "gravity_law", "orbital_speed", "escape_speed", "kepler3" -> Orbit3DFig(g("r", g("a", 1.0)), id == "escape_speed")
+            "free_fall_h", "free_fall_v" -> FreeFall3D(g("h", 5.0), g("g", 9.80665))
+        }
+    }
+
+    @Composable
+    private fun Figure2D(id: String, v: Map<String, Double>) {
         fun g(k: String, d: Double) = v[k]?.takeIf { it.isFinite() } ?: d
         when (id) {
             "proj_range", "proj_hmax", "proj_time", "proj_height" -> Projectile(g("v0", 10.0), g("theta", PI / 6), g("g", 9.80665), g("y0", 0.0))
@@ -52,6 +82,7 @@ object FormulaFigures {
             "cone_volume" -> SolidFig { s -> Meshes.frustum(g("r", 1.0) * s, 0.0, g("h", 2.0) * s, 36) to max(g("r", 1.0), g("h", 2.0) / 2) }
             "cube_volume" -> SolidFig(true) { s -> Meshes.box(g("a", 1.0) * s, g("a", 1.0) * s, g("a", 1.0) * s) to g("a", 1.0) / 2 }
             "box_volume", "box_diagonal" -> SolidFig(true) { s -> Meshes.box(g("a", 1.0) * s, g("b", 1.0) * s, g("c", 1.0) * s) to maxOf(g("a", 1.0), g("b", 1.0), g("c", 1.0)) / 2 }
+            "pyramid_volume" -> SolidFig(true) { s -> val a = sqrt(g("A_b", 1.0).coerceAtLeast(0.0)); Meshes.pyramid(a * s, a * s, g("h", 1.0) * s) to max(a, g("h", 1.0)) / 2 }
             "free_fall_h", "free_fall_v" -> FreeFallFig(g("h", 5.0), g("g", 9.80665))
             "newton2", "weight", "friction_flat" -> BlockFig(g("m", 1.0), g("F", g("W", g("F_f", 10.0))), 0.0)
             "incline_accel" -> BlockFig(2.0, g("a", 1.0) * 2, g("theta", PI / 6))
@@ -288,5 +319,71 @@ object FormulaFigures {
             val len = (60 * (force / refF)).toFloat().coerceIn(-150f, 150f)
             arrow(o, o + Offset(cos(theta).toFloat() * len, -sin(theta).toFloat() * len), Color(0xFFFFB300), 5f)
         }
+    }
+
+    // ------------------------------------------------------------------ 3D scenes
+    @Composable
+    private fun Projectile3D(v0: Double, th: Double, g: Double, y0: Double) {
+        val vy = v0 * sin(th); val vx = v0 * cos(th)
+        val T = (vy + sqrt(max(0.0, vy * vy + 2 * g * y0))) / g
+        val range = vx * T; val hmax = y0 + if (vy > 0) vy * vy / (2 * g) else 0.0
+        val ref = stableRef(max(range, hmax))
+        val t = animatedTime(true)
+        val tt = if (T.isFinite() && T > 0) (t % (T + 0.6)).coerceAtMost(T) else 0.0
+        val path = if (T.isFinite() && T > 0) (0..80).map { val s = T * it / 80; vx * s to y0 + vy * s - g * s * s / 2 } else emptyList()
+        val view = rememberViewState(5.2, yaw = 0.3, pitch = 0.35)
+        Viewport3D(Scenes3D.projectile(path, null, vx * tt to y0 + vy * tt - g * tt * tt / 2, vx to vy - g * tt, v0, y0, th, range, if (vy > 0) vx * vy / g else 0.0, hmax, ref * 1.2), view, height = 260.dp)
+    }
+
+    @Composable
+    private fun Pendulum3D(len: Double, g: Double) {
+        val ref = stableRef(len)
+        val t = animatedTime(true)
+        val T = 2 * PI * sqrt(len / g)
+        val th = 0.45 * cos(2 * PI * t / T.coerceAtLeast(0.05))
+        val view = rememberViewState(5.5, yaw = 0.5, pitch = 0.25)
+        Viewport3D(Scenes3D.pendulum((1.6 * len / ref).coerceIn(0.3, 3.5), th, 0.45), view, height = 260.dp)
+    }
+
+    @Composable
+    private fun Spring3D(m: Double, k: Double, stretch: Double?) {
+        val t = animatedTime(true)
+        val T = 2 * PI * sqrt(m / k)
+        val refM = stableRef(m)
+        val x = stretch ?: (0.25 * cos(2 * PI * t / T.coerceAtLeast(0.05)))
+        val refX = stableRef(max(abs(x), 0.25))
+        val bw = 0.3 * (m / refM).pow(1.0 / 3).coerceIn(0.4, 1.8)
+        val view = rememberViewState(4.4, yaw = 0.35, pitch = 0.45)
+        Viewport3D(Scenes3D.spring(x / refX * 0.5, bw, (0.06 * (1 + sqrt(k) / 10)).coerceAtMost(0.22), stretch?.let { x }), view, height = 220.dp)
+    }
+
+    @Composable
+    private fun Circle3D(r: Double, v: Double) {
+        val ref = stableRef(r)
+        val t = animatedTime(true)
+        val om = (v / r).coerceIn(-12.0, 12.0)
+        val view = rememberViewState(6.0, yaw = 0.6, pitch = 0.6)
+        Viewport3D(Scenes3D.circular((1.5 * r / ref).coerceIn(0.3, 3.5), om * t, om), view, height = 260.dp)
+    }
+
+    @Composable
+    private fun Orbit3DFig(r: Double, escape: Boolean) {
+        val ref = stableRef(r)
+        val t = animatedTime(true)
+        val view = rememberViewState(6.0, yaw = 0.6, pitch = 0.45)
+        Viewport3D(Scenes3D.orbit((1.6 * r / ref).coerceIn(0.6, 3.8), t * 0.8, escape), view, height = 260.dp)
+    }
+
+    @Composable
+    private fun FreeFall3D(h: Double, g: Double) {
+        val ref = stableRef(h)
+        val t = animatedTime(true)
+        val T = sqrt(2 * max(h, 0.0) / g)
+        val tt = if (T > 0) (t % (T + 0.6)).coerceAtMost(T) else 0.0
+        val k = 2.6 / ref
+        val hs = (h * k).coerceIn(0.2, 6.0)
+        val y = max(0.0, h - g * tt * tt / 2) * k
+        val view = rememberViewState(6.0, yaw = 0.5, pitch = 0.3)
+        Viewport3D(Scenes3D.freeFall(hs, y.coerceAtMost(hs), if (T > 0) tt / T else 0.0), view, height = 260.dp)
     }
 }

@@ -99,7 +99,9 @@ fun SolidsPanel() {
     val mesh = remember(kind, p, measures.isSuccess) { if (measures.isSuccess) Solids.mesh(kind, p, 40) else null }
     SectionTitle(stringResource(R.string.fig_live))
     val polyhedron = kind in setOf(SolidKind.CUBE, SolidKind.CUBOID, SolidKind.PYRAMID, SolidKind.PRISM, SolidKind.TETRAHEDRON, SolidKind.OCTAHEDRON)
-    Viewport3D(Scene(meshes = listOfNotNull(mesh?.let { SceneMesh(it, if (polyhedron) Steel else Gold, edges = polyhedron) }), axes = 0.0), view)
+    val dimColor = MaterialTheme.colorScheme.primary
+    val dims = remember(kind, p, measures.isSuccess, dimColor) { if (measures.isSuccess) solidDimensions(kind, p, dimColor) else emptyList() }
+    Viewport3D(Scene(meshes = listOfNotNull(mesh?.let { SceneMesh(it, if (polyhedron) Steel else Gold, edges = polyhedron) }), arrows = dims, axes = 0.0), view)
     SectionTitle(stringResource(R.string.fig_adjust))
     kind.params.forEach { name ->
         val v = p[name]!!

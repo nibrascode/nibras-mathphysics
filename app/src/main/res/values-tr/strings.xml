@@ -864,4 +864,7 @@
     <string name="tri_heights">Yükseklikler hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Çözüm %1$d</string>
     <string name="vec_parallelogram">Paralelkenar alanı ‖a × b‖</string>
+    <string name="fig_view_2d">2B</string>
+    <string name="fig_view_3d">3B</string>
+    <string name="graph_3d_note">3B görünüm: her fonksiyon kendi şeridinde durur; gölgeli duvar eğri ile x ekseni arasındaki alanı gösterir. Aralığı değiştirmek için yakınlaştırma düğmelerini kullanın.</string>
 </resources>

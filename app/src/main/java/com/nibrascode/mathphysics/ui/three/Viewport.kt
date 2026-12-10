@@ -41,6 +41,8 @@ data class SceneBall(val center: V3, val radius: Double, val color: Color)
 data class Scene(
     val meshes: List<SceneMesh> = emptyList(), val lines: List<SceneLine> = emptyList(),
     val arrows: List<SceneArrow> = emptyList(), val balls: List<SceneBall> = emptyList(), val axes: Double = 0.0,
+    /** Ground/backdrop meshes painted before everything else (e.g. a floor under a trajectory). */
+    val floor: List<SceneMesh> = emptyList(),
 )
 
 @Stable
@@ -127,7 +129,13 @@ fun Viewport3D(scene: Scene, state: ViewState, modifier: Modifier = Modifier, he
                 items += BallItem(scr(c), (b.radius * fo / c.z * s).toFloat(), c.z, b.color)
             }
             items.sortByDescending { it.depth }
-            for (it in items) when (it) {
+            val floorItems = ArrayList<FaceItem>()
+            for (m in scene.floor) for (f in Renderer.project(m.mesh, cam)) {
+                val sh = f.shade.toFloat()
+                floorItems += FaceItem(f.points.map(::scr), f.depth, Color(m.color.red * sh, m.color.green * sh, m.color.blue * sh, m.alpha), if (m.edges) m.color.darker(0.7f) else null)
+            }
+            floorItems.sortByDescending { it.depth }
+            for (it in floorItems + items) when (it) {
                 is FaceItem -> {
                     val path = Path().apply { moveTo(it.pts[0].x, it.pts[0].y); for (k in 1 until it.pts.size) lineTo(it.pts[k].x, it.pts[k].y); close() }
                     drawPath(path, it.color)

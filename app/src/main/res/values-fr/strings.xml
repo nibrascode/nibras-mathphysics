@@ -864,4 +864,7 @@
     <string name="tri_heights">Hauteurs hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Solution %1$d</string>
     <string name="vec_parallelogram">Aire du parallélogramme ‖a × b‖</string>
+    <string name="fig_view_2d">2D</string>
+    <string name="fig_view_3d">3D</string>
+    <string name="graph_3d_note">Vue 3D : chaque fonction a sa propre voie ; le mur ombré montre l\'aire entre la courbe et l\'axe des x. Utilisez les boutons de zoom pour changer l\'intervalle.</string>
 </resources>

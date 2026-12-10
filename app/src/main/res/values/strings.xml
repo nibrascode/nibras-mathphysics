@@ -864,4 +864,7 @@
     <string name="tri_heights">Heights hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Solution %1$d</string>
     <string name="vec_parallelogram">Parallelogram area ‖a × b‖</string>
+    <string name="fig_view_2d">2D</string>
+    <string name="fig_view_3d">3D</string>
+    <string name="graph_3d_note">3D view: each function stands on its own lane; the shaded wall shows the area between the curve and the x-axis. Use the zoom buttons to change the range.</string>
 </resources>

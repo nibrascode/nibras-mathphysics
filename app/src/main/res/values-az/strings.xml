@@ -864,4 +864,7 @@
     <string name="tri_heights">Hündürlüklər hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Həll %1$d</string>
     <string name="vec_parallelogram">Paraleloqramın sahəsi ‖a × b‖</string>
+    <string name="fig_view_2d">2D</string>
+    <string name="fig_view_3d">3D</string>
+    <string name="graph_3d_note">3D görünüş: hər funksiya öz zolağında göstərilir; kölgəli divar əyri ilə x oxu arasındakı sahəni göstərir. Aralığı dəyişmək üçün böyütmə düymələrindən istifadə edin.</string>
 </resources>

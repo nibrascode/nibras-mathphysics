@@ -864,4 +864,7 @@
     <string name="tri_heights">Высоты hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Решение %1$d</string>
     <string name="vec_parallelogram">Площадь параллелограмма ‖a × b‖</string>
+    <string name="fig_view_2d">2D</string>
+    <string name="fig_view_3d">3D</string>
+    <string name="graph_3d_note">3D-вид: каждая функция на своей дорожке; закрашенная стенка показывает площадь между кривой и осью x. Диапазон меняйте кнопками масштаба.</string>
 </resources>

@@ -157,7 +157,20 @@ fun ProjectileSim() {
     val t = ((now - t0) % (T + 1.0)).coerceAtMost(T)
     val sample = real.samples.minByOrNull { abs(it.t - t) }
     SectionTitle(stringResource(R.string.fig_live))
-    SimCanvas {
+    val mode3d = rememberView3D()
+    ViewModeToggle(mode3d)
+    if (mode3d.value) {
+        val view = rememberViewState(5.2, yaw = 0.3, pitch = 0.35)
+        val ref = max(max(ideal.rangeExact, real.range), max(ideal.maxHeightExact, h0.d())) * 1.05 + 0.5
+        Viewport3D(
+            Scenes3D.projectile(
+                idealPath.map { it.x to it.y }, if (drag > 0) real.samples.map { it.pos.x to it.pos.y } else null,
+                sample?.let { it.pos.x to it.pos.y }, sample?.let { it.vel.x to it.vel.y }, v0.d(),
+                h0.d(), Math.toRadians(ang.d()), ideal.rangeExact,
+                ideal.vx0 * max(ideal.vy0, 0.0) / g.d(), ideal.maxHeightExact, ref,
+            ), view, height = 300.dp,
+        )
+    } else SimCanvas {
         val xMax = max(ideal.rangeExact, real.range) * 1.08 + 1; val yMax = max(ideal.maxHeightExact, h0.d()) * 1.2 + 1
         val w = World(-xMax * 0.05, xMax, -yMax * 0.08, yMax, size.width, size.height)
         val g0 = w.p(0.0, 0.0)

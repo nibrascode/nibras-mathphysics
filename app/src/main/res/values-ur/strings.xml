@@ -864,4 +864,7 @@
     <string name="tri_heights">بلندیاں hₐ، h_b، h_c</string>
     <string name="tri_solution_n" formatted="false">حل %1$d</string>
     <string name="vec_parallelogram">متوازی الاضلاع کا رقبہ ‖a × b‖</string>
+    <string name="fig_view_2d">2D</string>
+    <string name="fig_view_3d">3D</string>
+    <string name="graph_3d_note">3D منظر: ہر فنکشن اپنی الگ پٹی پر ہے؛ سایہ دار دیوار منحنی اور x محور کے درمیان رقبہ دکھاتی ہے۔ حد بدلنے کے لیے زوم بٹن استعمال کریں۔</string>
 </resources>
