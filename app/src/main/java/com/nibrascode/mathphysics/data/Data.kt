@@ -29,7 +29,12 @@ class SettingsRepository(private val context: Context) {
         val precision = intPreferencesKey("precision")
         val memory = doublePreferencesKey("memory")
         val premium = booleanPreferencesKey("premium")
+        val favorites = stringPreferencesKey("favorites")
     }
+
+    /** Starred screens in the order they were added (see [Favorites]). */
+    val favorites: Flow<List<String>> = context.store.data.map { Favorites.decode(it[K.favorites]) }
+    suspend fun toggleFavorite(id: String) = context.store.edit { it[K.favorites] = Favorites.encode(Favorites.toggle(Favorites.decode(it[K.favorites]), id)) }
 
     val settings: Flow<AppSettings> = context.store.data.map { p ->
         AppSettings(

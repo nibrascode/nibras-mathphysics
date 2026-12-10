@@ -22,6 +22,7 @@ import com.nibrascode.mathphysics.data.AppSettings
 import com.nibrascode.mathphysics.ui.calc.CalculatorScreen
 import com.nibrascode.mathphysics.ui.common.AppEnv
 import com.nibrascode.mathphysics.ui.common.LocalEnv
+import com.nibrascode.mathphysics.ui.common.FavoriteScreen
 import com.nibrascode.mathphysics.ui.tools.ConverterScreen
 import com.nibrascode.mathphysics.ui.graph.GraphScreen
 import com.nibrascode.mathphysics.ui.math.MathHome
@@ -31,6 +32,8 @@ import com.nibrascode.mathphysics.ui.physics.FormulaScreen
 import com.nibrascode.mathphysics.ui.physics.PhysicsHome
 import com.nibrascode.mathphysics.ui.physics.TopicScreen
 import com.nibrascode.mathphysics.ui.tools.ScanScreen
+import com.nibrascode.mathphysics.ui.science.ScienceHome
+import com.nibrascode.mathphysics.ui.science.ScienceScreen
 import com.nibrascode.mathphysics.ui.sim.SimScreen
 import com.nibrascode.mathphysics.ui.sim.SimsHome
 import com.nibrascode.mathphysics.ui.three.ThreeHome
@@ -80,10 +83,13 @@ fun NibrasRoot(container: AppContainer, settings: AppSettings) {
                     composable("more") { MoreScreen() }
                     composable("three") { ThreeHome() }
                     composable("three/{id}") { ThreeScreen(it.arguments?.getString("id")!!) }
+                    composable("science") { ScienceHome() }
+                    composable("science/{id}") { ScienceScreen(it.arguments?.getString("id")!!) }
                     composable("sims") { SimsHome() }
                     composable("sim/{id}") { SimScreen(it.arguments?.getString("id")!!) }
-                    composable("converter") { ConverterScreen() }
-                    composable("scan") { ScanScreen() }
+                    composable("converter") { FavoriteScreen("screen:converter") { ConverterScreen() } }
+                    composable("scan") { FavoriteScreen("screen:scan") { ScanScreen() } }
+                    composable("favorites") { FavoritesScreen() }
                     composable("history") { HistoryScreen() }
                     composable("settings") { SettingsScreen() }
                     composable("premium") { PremiumScreen() }

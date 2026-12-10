@@ -16,6 +16,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nibrascode.mathphysics.R
 import com.nibrascode.mathphysics.ui.common.LocalEnv
+import com.nibrascode.mathphysics.ui.common.FavoriteScreen
+import com.nibrascode.mathphysics.ui.more.FavoritesStrip
 
 data class MathTool(val id: String, val title: Int, val icon: ImageVector)
 
@@ -55,6 +57,7 @@ fun MathHome() {
                     }
                 }
             }
+            item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { FavoritesStrip() }
             items(MATH_TOOLS) { t ->
                 ElevatedCard(onClick = { env.navigate("math/${t.id}") }, modifier = Modifier.height(104.dp)) {
                     Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -69,10 +72,10 @@ fun MathHome() {
 }
 
 @Composable
-fun MathToolScreen(tool: String, initial: String?) {
+fun MathToolScreen(tool: String, initial: String?) = FavoriteScreen("math:$tool") {
     when (tool) {
         "equation" -> EquationScreen(initial)
-        "system" -> SystemScreen()
+        "system" -> SystemScreen(initial)
         "inequality" -> InequalityScreen()
         "simplify" -> SimplifyScreen(initial)
         "derivative" -> DerivativeScreen()

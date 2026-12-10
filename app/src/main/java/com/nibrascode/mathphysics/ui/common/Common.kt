@@ -44,6 +44,25 @@ class AppEnv(val container: AppContainer, val settings: AppSettings, val navigat
 }
 val LocalEnv = staticCompositionLocalOf<AppEnv> { error("no env") }
 
+/** The favourite id of the current screen; [ToolScaffold] then shows a star in its top bar. */
+val LocalFavoriteId = staticCompositionLocalOf<String?> { null }
+
+/** Runs [content] as a screen that can be starred under [id] (see [com.nibrascode.mathphysics.data.Favorites]). */
+@Composable
+fun FavoriteScreen(id: String, content: @Composable () -> Unit) = CompositionLocalProvider(LocalFavoriteId provides id, content = content)
+
+@Composable
+fun FavoriteStar(id: String) {
+    val env = LocalEnv.current
+    val scope = rememberCoroutineScope()
+    val favs by env.container.settings.favorites.collectAsState(initial = emptyList())
+    val on = id in favs
+    IconButton(onClick = { scope.launch { try { env.container.settings.toggleFavorite(id) } catch (_: Exception) {} } }) {
+        Icon(if (on) Icons.Default.Star else Icons.Default.StarBorder, stringResource(if (on) R.string.fav_remove else R.string.fav_add),
+            tint = if (on) MaterialTheme.colorScheme.tertiary else LocalContentColor.current)
+    }
+}
+
 // ------------------------------------------------------------------ localized text helpers (context based, usable for PDF too)
 object Txt {
     fun step(ctx: Context, s: Step): String {
@@ -70,7 +89,7 @@ fun ToolScaffold(title: String, scroll: Boolean = true, topLevel: Boolean = fals
     Scaffold(topBar = {
         TopAppBar(title = { Text(title, maxLines = 1) }, navigationIcon = {
             if (!topLevel) IconButton(onClick = env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back)) }
-        }, actions = actions)
+        }, actions = { LocalFavoriteId.current?.let { FavoriteStar(it) }; actions() })
     }) { pad ->
         val m = Modifier.padding(pad).fillMaxSize().let { if (scroll) it.verticalScroll(rememberScrollState()) else it }
         Column(m.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)

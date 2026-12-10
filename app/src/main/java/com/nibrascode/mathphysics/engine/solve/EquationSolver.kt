@@ -208,7 +208,7 @@ object EquationSolver {
         when (deg) {
             1 -> {
                 val r = -poly[0] / poly[1]
-                steps.add(Step(StepKind.LINEAR_SOLVE, "$x = ${p(Num(-poly[0]))}/${p(Num(poly[1]))} = ${p(Num(r))}"))
+                linearSteps(poly[1], poly[0], x, steps)
                 candidates.add(Solution(Complex(r.toDouble()), Num(r), Exactness.EXACT))
             }
             2 -> candidates.addAll(quadratic(poly[2], poly[1], poly[0], x, steps))
@@ -252,14 +252,67 @@ object EquationSolver {
         }
         if (sols.any { !it.isReal }) steps.add(Step(StepKind.NOTE_COMPLEX_ROOTS))
         sols.sortWith(compareBy({ if (it.isReal) 0 else 1 }, { it.value.re }, { it.value.im }))
+        verifySteps(lhs, rhs, x, sols, opts.angle, steps)
         return finish(x, sols, rejected, steps, null)
+    }
+
+    /** a·x + b = 0 explained: move the constant, then divide by the coefficient. */
+    private fun linearSteps(a: Rational, b: Rational, x: String, steps: MutableList<Step>) {
+        val r = -b / a
+        steps.add(Step(StepKind.LINEAR_MOVE_CONSTANT, "${coefX(a, x)} = ${p(Num(-b))}", listOf(p(Num(b)))))
+        steps.add(Step(StepKind.LINEAR_DIVIDE, if (a == Rational.ONE) "$x = ${p(Num(r))}" else "$x = ${paren(-b)} / ${paren(a)} = ${p(Num(r))}", listOf(p(Num(a)))))
+    }
+
+    private fun coefX(a: Rational, x: String) = when (a) { Rational.ONE -> x; Rational.MINUS_ONE -> "−$x"; else -> "${p(Num(a))}$x" }
+    private fun paren(r: Rational) = if (r.signum < 0 || !r.isInteger) "(${p(Num(r))})" else p(Num(r))
+    private fun parenE(e: Expr): String { val t = p(e); return if (t.startsWith("-") || t.startsWith("−") || t.contains(' ')) "($t)" else t }
+    /** x − r, printed without a double sign. */
+    private fun factor(x: String, r: Expr) = p(Simplifier.sum(listOf(Var(x), Simplifier.prod(listOf(MINUS_ONE, r)))))
+
+    private fun quadraticRootSteps(a: Rational, b: Rational, c: Rational, disc: Rational, roots: List<Expr>, x: String, steps: MutableList<Step>) {
+        val twoA = Rational.TWO * a
+        when {
+            disc.isZero -> steps.add(Step(StepKind.QUADRATIC_ROOTS, "$x = −b / (2a) = ${paren(-b)} / ${paren(twoA)} = ${p(roots[0])}"))
+            disc.signum > 0 -> steps.add(Step(StepKind.QUADRATIC_ROOTS,
+                "${x}₁ = (${p(Num(-b))} − √${paren(disc)}) / ${paren(twoA)} = ${p(roots[0])}\n" +
+                "${x}₂ = (${p(Num(-b))} + √${paren(disc)}) / ${paren(twoA)} = ${p(roots[1])}"))
+            else -> steps.add(Step(StepKind.QUADRATIC_ROOTS,
+                "√D = √${paren(disc)} = i·√${p(Num(disc.abs()))}\n${x}₁ = ${p(roots[0])}\n${x}₂ = ${p(roots[1])}"))
+        }
+        // Vieta: x₁ + x₂ = −b/a, x₁·x₂ = c/a
+        steps.add(Step(StepKind.VIETA_CHECK, "${x}₁ + ${x}₂ = −b/a = ${p(Num(-b / a))}\n${x}₁ · ${x}₂ = c/a = ${p(Num(c / a))}"))
+        if (disc.signum >= 0) {
+            val lead = when (a) { Rational.ONE -> ""; Rational.MINUS_ONE -> "−"; else -> p(Num(a)) }
+            val f1 = factor(x, roots[0])
+            val text = if (disc.isZero) "$lead($f1)² = 0" else "$lead($f1)(${factor(x, roots[1])}) = 0"
+            steps.add(Step(StepKind.QUADRATIC_FACTORED, text))
+        }
+    }
+
+    /** Substitutes each real solution back into the original equation and shows both sides. */
+    private fun verifySteps(lhs: Expr, rhs: Expr, x: String, sols: List<Solution>, angle: AngleMode, steps: MutableList<Step>) {
+        val real = sols.filter { it.isReal && !it.value.re.isNaN() }.take(4)
+        if (real.isEmpty()) return
+        val lines = real.mapNotNull { s ->
+            try {
+                val ctx = EvalContext(angle, mapOf(x to s.value.re))
+                val l0 = Evaluator.eval(lhs, ctx); val r0 = Evaluator.eval(rhs, ctx)
+                val tiny = 1e-9 * max(1.0, max(abs(l0), abs(r0)))
+                val l = if (abs(l0) < tiny) 0.0 else l0; val r = if (abs(r0) < tiny) 0.0 else r0
+                val v = s.exact?.let(::p) ?: NumberFormatter.format(s.value.re)
+                "$x = $v:  ${p(lhs)} = ${NumberFormatter.format(l, 10)},  ${p(rhs)} = ${NumberFormatter.format(r, 10)}  ✓"
+            } catch (_: MathException) { null }
+        }
+        if (lines.isNotEmpty()) steps.add(Step(StepKind.VERIFY_SUBSTITUTE, lines.joinToString("\n")))
     }
 
     private fun quadratic(a: Rational, b: Rational, c: Rational, x: String, steps: MutableList<Step>): List<Solution> {
         val (disc, roots) = Polynomials.quadraticExact(a, b, c)
+        steps.add(Step(StepKind.QUADRATIC_COEFFS, "a = ${p(Num(a))},  b = ${p(Num(b))},  c = ${p(Num(c))}"))
         steps.add(Step(StepKind.QUADRATIC_DISCRIMINANT, "D = b² − 4ac = (${p(Num(b))})² − 4·(${p(Num(a))})·(${p(Num(c))}) = ${p(Num(disc))}"))
         steps.add(Step(when { disc.signum > 0 -> StepKind.DISCRIMINANT_POSITIVE; disc.isZero -> StepKind.DISCRIMINANT_ZERO; else -> StepKind.DISCRIMINANT_NEGATIVE }))
         steps.add(Step(StepKind.QUADRATIC_FORMULA, "$x = (−b ± √D) / (2a)"))
+        quadraticRootSteps(a, b, c, disc, roots, x, steps)
         return roots.map { r ->
             val v = Evaluator.evalComplex(r)
             Solution(v, r, Exactness.EXACT, if (disc.isZero) 2 else 1)
