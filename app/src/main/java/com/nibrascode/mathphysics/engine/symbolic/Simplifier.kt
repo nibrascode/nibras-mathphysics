@@ -432,9 +432,25 @@ object Simplifier {
         var tested = 0
         repeat(12) {
             val map = vars.associateWith { 0.3 + rnd.nextDouble() * 2.1 }
-            val v = Evaluator.eval(s, EvalContext(vars = map, strict = false))
-            if (v.isFinite()) { tested++; if (Math.abs(v) > 1e-9) return false }
+            val ctx = EvalContext(vars = map, strict = false)
+            val v = Evaluator.eval(s, ctx)
+            if (v.isFinite()) { tested++; if (!vanishes(s, v, ctx)) return false }
         }
         return tested >= 3
+    }
+
+    /**
+     * Whether [e] (value [v] at the probe point) is zero up to rounding. The tolerance is relative to
+     * the size of the terms, so equations with tiny coefficients such as 4.1e-11 = 6.67e-11·x are
+     * not mistaken for identities.
+     */
+    private fun vanishes(e: Expr, v: Double, ctx: EvalContext): Boolean = when (e) {
+        is Sum -> {
+            val scale = e.terms.sumOf { t -> Math.abs(Evaluator.eval(t, ctx)) }
+            if (!scale.isFinite()) Math.abs(v) <= 1e-9 else Math.abs(v) <= 1e-9 * scale
+        }
+        is Prod -> e.factors.any { f -> val fv = Evaluator.eval(f, ctx); fv.isFinite() && vanishes(f, fv, ctx) }
+        is Pow -> { val bv = Evaluator.eval(e.base, ctx); bv.isFinite() && vanishes(e.base, bv, ctx) }
+        else -> Math.abs(v) <= 1e-12
     }
 }
