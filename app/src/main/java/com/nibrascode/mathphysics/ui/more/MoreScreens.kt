@@ -34,6 +34,7 @@ fun MoreScreen() {
     val env = LocalEnv.current
     val items = listOfNotNull(
         MoreItem("three", R.string.td_title, Icons.Default.ViewInAr),
+        MoreItem("science", R.string.sci_title, Icons.Default.Biotech),
         MoreItem("sims", R.string.sim_title, Icons.Default.Science),
         MoreItem("converter", R.string.conv_title, Icons.Default.SwapHoriz),
         MoreItem("scan", R.string.scan_title, Icons.Default.DocumentScanner),
