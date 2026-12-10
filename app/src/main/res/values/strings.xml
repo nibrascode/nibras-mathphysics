@@ -1418,4 +1418,10 @@
     <string name="pane_pick_item">Choose an item from the list</string>
     <string name="theme_pure_black">Pure black dark theme</string>
     <string name="theme_pure_black_desc">Black backgrounds in the dark theme; saves power on OLED screens.</string>
+    <string name="widget_fotd_title">Formula of the day</string>
+    <string name="widget_fotd_desc">A new physics formula every day; tap it to open the calculator.</string>
+    <string name="widget_calc_title">Quick calculator</string>
+    <string name="widget_calc_desc">A pocket calculator on your home screen.</string>
+    <string name="widget_calc_error">Error</string>
+    <string name="widget_need_consent">Open Nibras once to get started</string>
 </resources>

@@ -1418,4 +1418,10 @@
     <string name="pane_pick_item">Siyahıdan bir bənd seçin</string>
     <string name="theme_pure_black">Tam qara tünd mövzu</string>
     <string name="theme_pure_black_desc">Tünd mövzuda qara fon; OLED ekranlarda enerjiyə qənaət edir.</string>
+    <string name="widget_fotd_title">Günün düsturu</string>
+    <string name="widget_fotd_desc">Hər gün yeni fizika düsturu; kalkulyatoru açmaq üçün toxunun.</string>
+    <string name="widget_calc_title">Sürətli kalkulyator</string>
+    <string name="widget_calc_desc">Ana ekranda cib kalkulyatoru.</string>
+    <string name="widget_calc_error">Xəta</string>
+    <string name="widget_need_consent">Başlamaq üçün Nibras-ı bir dəfə açın</string>
 </resources>

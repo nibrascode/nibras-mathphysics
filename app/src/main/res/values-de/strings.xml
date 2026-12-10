@@ -1418,4 +1418,10 @@
     <string name="pane_pick_item">Wählen Sie einen Eintrag aus der Liste</string>
     <string name="theme_pure_black">Dunkles Design in reinem Schwarz</string>
     <string name="theme_pure_black_desc">Schwarze Hintergründe im dunklen Design; spart Strom auf OLED-Bildschirmen.</string>
+    <string name="widget_fotd_title">Formel des Tages</string>
+    <string name="widget_fotd_desc">Jeden Tag eine neue Physikformel; antippen öffnet den Rechner.</string>
+    <string name="widget_calc_title">Schnellrechner</string>
+    <string name="widget_calc_desc">Ein Taschenrechner auf dem Startbildschirm.</string>
+    <string name="widget_calc_error">Fehler</string>
+    <string name="widget_need_consent">Öffnen Sie Nibras einmal, um zu beginnen</string>
 </resources>

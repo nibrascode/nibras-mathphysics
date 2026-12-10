@@ -1418,4 +1418,10 @@
     <string name="pane_pick_item">فہرست سے کوئی آئٹم منتخب کریں</string>
     <string name="theme_pure_black">خالص سیاہ تاریک تھیم</string>
     <string name="theme_pure_black_desc">تاریک تھیم میں سیاہ پس منظر؛ OLED اسکرینوں پر توانائی بچاتا ہے۔</string>
+    <string name="widget_fotd_title">آج کا فارمولا</string>
+    <string name="widget_fotd_desc">ہر روز طبیعیات کا نیا فارمولا؛ کیلکولیٹر کھولنے کے لیے تھپتھپائیں۔</string>
+    <string name="widget_calc_title">فوری کیلکولیٹر</string>
+    <string name="widget_calc_desc">آپ کی ہوم اسکرین پر جیبی کیلکولیٹر۔</string>
+    <string name="widget_calc_error">خرابی</string>
+    <string name="widget_need_consent">شروع کرنے کے لیے ایک بار Nibras کھولیں</string>
 </resources>

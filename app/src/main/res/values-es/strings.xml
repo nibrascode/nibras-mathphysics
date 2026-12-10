@@ -1418,4 +1418,10 @@
     <string name="pane_pick_item">Elige un elemento de la lista</string>
     <string name="theme_pure_black">Tema oscuro negro puro</string>
     <string name="theme_pure_black_desc">Fondos negros en el tema oscuro; ahorra energía en pantallas OLED.</string>
+    <string name="widget_fotd_title">Fórmula del día</string>
+    <string name="widget_fotd_desc">Una fórmula de física nueva cada día; tócala para abrir la calculadora.</string>
+    <string name="widget_calc_title">Calculadora rápida</string>
+    <string name="widget_calc_desc">Una calculadora de bolsillo en tu pantalla de inicio.</string>
+    <string name="widget_calc_error">Error</string>
+    <string name="widget_need_consent">Abre Nibras una vez para empezar</string>
 </resources>

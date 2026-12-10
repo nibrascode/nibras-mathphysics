@@ -26,6 +26,25 @@ import com.nibrascode.mathphysics.ui.theme.LocalDarkTheme
 import com.nibrascode.mathphysics.ui.theme.NibrasTheme
 
 class MainActivity : AppCompatActivity() {
+    companion object {
+        /** Route to open, set by the home-screen widgets. Only routes passing [safeRoute] are used. */
+        const val EXTRA_ROUTE = "com.nibrascode.mathphysics.ROUTE"
+
+        fun safeRoute(route: String?): String? = when {
+            route == null -> null
+            route == "calc" -> route
+            route.startsWith("formula/") && com.nibrascode.mathphysics.engine.physics.FormulaLibrary.all.any { it.id == route.removePrefix("formula/") } -> route
+            else -> null
+        }
+    }
+
+    private val pendingRoute = androidx.compose.runtime.mutableStateOf<String?>(null)
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        safeRoute(intent.getStringExtra(EXTRA_ROUTE))?.let { pendingRoute.value = it }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -34,6 +53,7 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.crash_recovered, Toast.LENGTH_LONG).show()
         }
         val container = (application as NibrasApp).container
+        if (savedInstanceState == null) pendingRoute.value = safeRoute(intent?.getStringExtra(EXTRA_ROUTE))
         setContent {
             val settings by container.settings.settings.collectAsState(initial = AppSettings())
             var consented by rememberSaveable { mutableStateOf(Privacy.hasConsent(this)) }
@@ -47,7 +67,7 @@ class MainActivity : AppCompatActivity() {
                     onDispose {}
                 }
                 if (consented) {
-                    NibrasRoot(container, settings)
+                    NibrasRoot(container, settings, pendingRoute.value) { pendingRoute.value = null }
                 } else {
                     // Nothing of the app is shown or stored until the user has accepted the privacy policy.
                     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}

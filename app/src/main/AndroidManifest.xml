@@ -65,5 +65,13 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+        <receiver android:name=".widget.FormulaOfTheDayReceiver" android:exported="false" android:label="@string/widget_fotd_title">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_formula_of_the_day" />
+        </receiver>
+        <receiver android:name=".widget.QuickCalcReceiver" android:exported="false" android:label="@string/widget_calc_title">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quick_calc" />
+        </receiver>
     </application>
 </manifest>

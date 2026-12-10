@@ -1418,4 +1418,10 @@
     <string name="pane_pick_item">Выберите пункт в списке</string>
     <string name="theme_pure_black">Тёмная тема с чистым чёрным</string>
     <string name="theme_pure_black_desc">Чёрный фон в тёмной теме; экономит энергию на OLED-экранах.</string>
+    <string name="widget_fotd_title">Формула дня</string>
+    <string name="widget_fotd_desc">Каждый день новая формула физики; нажмите, чтобы открыть расчёт.</string>
+    <string name="widget_calc_title">Быстрый калькулятор</string>
+    <string name="widget_calc_desc">Карманный калькулятор на главном экране.</string>
+    <string name="widget_calc_error">Ошибка</string>
+    <string name="widget_need_consent">Откройте Nibras один раз, чтобы начать</string>
 </resources>

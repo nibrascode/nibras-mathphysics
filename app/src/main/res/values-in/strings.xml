@@ -1418,4 +1418,10 @@
     <string name="pane_pick_item">Pilih item dari daftar</string>
     <string name="theme_pure_black">Tema gelap hitam pekat</string>
     <string name="theme_pure_black_desc">Latar hitam pada tema gelap; menghemat daya di layar OLED.</string>
+    <string name="widget_fotd_title">Rumus hari ini</string>
+    <string name="widget_fotd_desc">Rumus fisika baru setiap hari; ketuk untuk membuka kalkulator.</string>
+    <string name="widget_calc_title">Kalkulator cepat</string>
+    <string name="widget_calc_desc">Kalkulator saku di layar utama Anda.</string>
+    <string name="widget_calc_error">Galat</string>
+    <string name="widget_need_consent">Buka Nibras sekali untuk memulai</string>
 </resources>

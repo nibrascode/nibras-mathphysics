@@ -1418,4 +1418,10 @@
     <string name="pane_pick_item">اختر عنصرًا من القائمة</string>
     <string name="theme_pure_black">سمة داكنة بالأسود الخالص</string>
     <string name="theme_pure_black_desc">خلفيات سوداء في السمة الداكنة؛ توفر الطاقة على شاشات OLED.</string>
+    <string name="widget_fotd_title">معادلة اليوم</string>
+    <string name="widget_fotd_desc">معادلة فيزيائية جديدة كل يوم؛ اضغط عليها لفتح الحاسبة.</string>
+    <string name="widget_calc_title">حاسبة سريعة</string>
+    <string name="widget_calc_desc">حاسبة جيب على شاشتك الرئيسية.</string>
+    <string name="widget_calc_error">خطأ</string>
+    <string name="widget_need_consent">افتح نبراس مرة واحدة للبدء</string>
 </resources>

@@ -57,7 +57,7 @@ private val DESTS = listOf(
 )
 
 @Composable
-fun NibrasRoot(container: AppContainer, settings: AppSettings) {
+fun NibrasRoot(container: AppContainer, settings: AppSettings, openRoute: String? = null, onRouteOpened: () -> Unit = {}) {
     val nav = rememberNavController()
     val env = remember(settings) { AppEnv(container, settings, navigate = { nav.navigate(it) }, back = { nav.popBackStack() }) }
     val entry by nav.currentBackStackEntryAsState()
@@ -88,6 +88,10 @@ fun NibrasRoot(container: AppContainer, settings: AppSettings) {
             route in Adaptive.HUBS -> TwoPane(size, list = content, detail = { EmptyDetail() })
             else -> content()
         }
+    }
+    // a route requested by a home-screen widget (validated in MainActivity)
+    LaunchedEffect(openRoute) {
+        if (openRoute != null) { if (openRoute == "calc") go("calc") else nav.navigate(openRoute); onRouteOpened() }
     }
     CompositionLocalProvider(LocalEnv provides env) {
         Row(Modifier.fillMaxSize()) {

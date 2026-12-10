@@ -1418,4 +1418,10 @@
     <string name="pane_pick_item">Listeden bir öğe seçin</string>
     <string name="theme_pure_black">Saf siyah koyu tema</string>
     <string name="theme_pure_black_desc">Koyu temada siyah arka plan; OLED ekranlarda güç tasarrufu sağlar.</string>
+    <string name="widget_fotd_title">Günün formülü</string>
+    <string name="widget_fotd_desc">Her gün yeni bir fizik formülü; hesaplayıcıyı açmak için dokunun.</string>
+    <string name="widget_calc_title">Hızlı hesap makinesi</string>
+    <string name="widget_calc_desc">Ana ekranınızda bir cep hesap makinesi.</string>
+    <string name="widget_calc_error">Hata</string>
+    <string name="widget_need_consent">Başlamak için Nibras\'ı bir kez açın</string>
 </resources>
