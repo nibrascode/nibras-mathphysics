@@ -371,6 +371,86 @@
     <string name="privacy_no_browser">کوئی براؤزر نہیں ملا۔ رازداری کی پالیسی یہاں ہے: %1$s</string>
     <string name="about_contact">رابطہ: %1$s</string>
     <string name="crash_recovered">معذرت، پچھلی اسکرین پر کچھ غلط ہو گیا۔ ایپ کو محفوظ طریقے سے دوبارہ شروع کر دیا گیا۔</string>
+    <string name="quiz_title">کوئز</string>
+    <string name="quiz_subtitle">XP، تسلسل اور بیجز کے ساتھ مشق کریں</string>
+    <string name="quiz_choose_topic">موضوع منتخب کریں</string>
+    <string name="quiz_topic_math">ریاضی</string>
+    <string name="quiz_topic_physics">طبیعیات</string>
+    <string name="quiz_topic_chemistry">کیمیا</string>
+    <string name="quiz_topic_geometry">جیومیٹری</string>
+    <string name="quiz_topic_mixed">ملا جلا</string>
+    <string name="quiz_n_questions" formatted="false">%1$d سوالات</string>
+    <string name="quiz_badges">بیجز</string>
+    <string name="quiz_local_note">پیش رفت صرف اسی ڈیوائس پر محفوظ ہوتی ہے۔</string>
+    <string name="quiz_level" formatted="false">لیول %1$d</string>
+    <string name="quiz_xp" formatted="false">%1$d XP</string>
+    <string name="quiz_to_next" formatted="false">لیول %2$d تک %1$d XP</string>
+    <string name="quiz_day_streak" formatted="false">%1$d دن کا تسلسل</string>
+    <string name="quiz_best_run" formatted="false">بہترین سلسلہ: %1$d</string>
+    <string name="quiz_stats" formatted="false">%1$d جوابات · درستی %2$d%%</string>
+    <string name="quiz_question_of" formatted="false">سوال %1$d از %2$d</string>
+    <string name="quiz_score" formatted="false">اسکور: %1$d</string>
+    <string name="quiz_correct" formatted="false">درست! +%1$d XP</string>
+    <string name="quiz_wrong">درست نہیں — جواب ہے %1$s</string>
+    <string name="quiz_next">اگلا</string>
+    <string name="quiz_finish">نتائج دیکھیں</string>
+    <string name="quiz_result_title">کوئز مکمل</string>
+    <string name="quiz_result" formatted="false">آپ نے %2$d میں سے %1$d درست کیے</string>
+    <string name="quiz_gained" formatted="false">اس کوئز میں +%1$d XP</string>
+    <string name="quiz_perfect_bonus" formatted="false">مکمل اسکور: +%1$d XP بونس</string>
+    <string name="quiz_new_badges">نئے بیجز</string>
+    <string name="quiz_again">دوبارہ کھیلیں</string>
+    <string name="quiz_back">کوئزز پر واپس</string>
+    <string name="qk_linear">x معلوم کریں۔</string>
+    <string name="qk_quadratic">بڑا جذر معلوم کریں۔</string>
+    <string name="qk_derivative">f′(%1$s) معلوم کریں۔</string>
+    <string name="qk_formula">“%1$s” سے %2$s معلوم کریں۔</string>
+    <string name="qk_molar_mass">%1$s کی مولر کمیت کیا ہے؟</string>
+    <string name="qk_bond_angle">%2$s میں %1$s بانڈ زاویہ کیا ہے؟</string>
+    <string name="qk_shape">اس مالیکیول (%1$s) کی شکل کیا ہے؟</string>
+    <string name="qk_volume">حجم معلوم کریں (%1$s)۔</string>
+    <string name="qk_pythagoras">قائمہ مثلث کے اضلاع a اور b ہیں۔ وتر c معلوم کریں۔</string>
+    <string name="quizq_unit_force">قوت کی SI اکائی کیا ہے؟</string>
+    <string name="quizq_unit_power">طاقت (پاور) کی SI اکائی کیا ہے؟</string>
+    <string name="quizq_unit_resistance">برقی مزاحمت کی اکائی کیا ہے؟</string>
+    <string name="quizq_light_speed">خلا میں روشنی کی رفتار تقریباً کتنی ہے؟</string>
+    <string name="quizq_earth_g">زمین کی سطح کے قریب آزاد گراؤ کا اسراع کتنا ہے؟</string>
+    <string name="quizq_wave_speed">موج کی رفتار، تعدد اور طولِ موج کا باہمی تعلق کیا ہے؟</string>
+    <string name="quizq_newton_law">F = m·a نیوٹن کا کون سا قانون ہے؟</string>
+    <string name="quizq_deriv_sin">sin x کا مشتق کیا ہے؟</string>
+    <string name="quizq_int_inv">∫ 1/x dx کیا ہے؟</string>
+    <string name="quizq_pi_digits">π تین اعشاریہ تک…</string>
+    <string name="quizq_log_rule">log(a·b) برابر ہے…</string>
+    <string name="quizq_triangle_sum">مثلث کے اندرونی زاویوں کا مجموعہ…</string>
+    <string name="quizq_circle_area">رداس r والے دائرے کا رقبہ…</string>
+    <string name="quizq_sphere_volume">رداس r والے کرے کا حجم…</string>
+    <string name="quizq_pythagoras">وتر c والے قائمہ مثلث میں کون سا تعلق درست ہے؟</string>
+    <string name="quizq_avogadro">ایووگاڈرو مستقل کیا ہے؟</string>
+    <string name="quizq_electronegative">سب سے زیادہ برق منفی عنصر کون سا ہے؟</string>
+    <string name="quizq_ph_water">25 °C پر خالص پانی کا pH کیا ہے؟</string>
+    <string name="quizq_noble_gas">ان میں سے کون سی نوبل گیس ہے؟</string>
+    <string name="badge_FIRST_CORRECT">پہلا قدم</string>
+    <string name="badgedesc_FIRST_CORRECT">ایک سوال کا درست جواب دیں</string>
+    <string name="badge_TEN_CORRECT">بہتری آ رہی ہے</string>
+    <string name="badgedesc_TEN_CORRECT">10 درست جوابات</string>
+    <string name="badge_FIFTY_CORRECT">ماہر</string>
+    <string name="badgedesc_FIFTY_CORRECT">50 درست جوابات</string>
+    <string name="badge_RUN_5">لگاتار</string>
+    <string name="badgedesc_RUN_5">لگاتار 5 درست</string>
+    <string name="badge_RUN_10">نہ رکنے والا</string>
+    <string name="badgedesc_RUN_10">لگاتار 10 درست</string>
+    <string name="badge_PERFECT">بے عیب کوئز</string>
+    <string name="badgedesc_PERFECT">ایک کوئز میں تمام جوابات درست</string>
+    <string name="badge_DAYS_3">تین دن</string>
+    <string name="badgedesc_DAYS_3">لگاتار 3 دن مشق کریں</string>
+    <string name="badge_DAYS_7">پورا ہفتہ</string>
+    <string name="badgedesc_DAYS_7">لگاتار 7 دن مشق کریں</string>
+    <string name="badge_XP_500">ابھرتا ستارہ</string>
+    <string name="badgedesc_XP_500">500 XP حاصل کریں</string>
+    <string name="badge_XP_2000">استاد</string>
+    <string name="badgedesc_XP_2000">2000 XP حاصل کریں</string>
+    <string name="badge_ALL_TOPICS">ہمہ جہت</string>
+    <string name="badgedesc_ALL_TOPICS">چاروں موضوعات میں درست جواب دیں</string>
     <string name="step_GIVEN">دیا گیا</string>
     <string name="step_PARSE">اظہار کو پڑھیں</string>
     <string name="step_SIMPLIFY">سادہ کریں</string>

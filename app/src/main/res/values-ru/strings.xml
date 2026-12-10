@@ -371,6 +371,86 @@
     <string name="privacy_no_browser">Браузер не найден. Политика конфиденциальности: %1$s</string>
     <string name="about_contact">Контакт: %1$s</string>
     <string name="crash_recovered">Извините, на последнем экране произошла ошибка. Приложение безопасно перезапущено.</string>
+    <string name="quiz_title">Викторины</string>
+    <string name="quiz_subtitle">Тренируйтесь с опытом, сериями и значками</string>
+    <string name="quiz_choose_topic">Выберите тему</string>
+    <string name="quiz_topic_math">Математика</string>
+    <string name="quiz_topic_physics">Физика</string>
+    <string name="quiz_topic_chemistry">Химия</string>
+    <string name="quiz_topic_geometry">Геометрия</string>
+    <string name="quiz_topic_mixed">Вперемешку</string>
+    <string name="quiz_n_questions" formatted="false">Вопросов: %1$d</string>
+    <string name="quiz_badges">Значки</string>
+    <string name="quiz_local_note">Прогресс хранится только на этом устройстве.</string>
+    <string name="quiz_level" formatted="false">Уровень %1$d</string>
+    <string name="quiz_xp" formatted="false">%1$d XP</string>
+    <string name="quiz_to_next" formatted="false">До уровня %2$d: %1$d XP</string>
+    <string name="quiz_day_streak" formatted="false">Дней подряд: %1$d</string>
+    <string name="quiz_best_run" formatted="false">Лучшая серия: %1$d</string>
+    <string name="quiz_stats" formatted="false">Ответов: %1$d · точность %2$d%%</string>
+    <string name="quiz_question_of" formatted="false">Вопрос %1$d из %2$d</string>
+    <string name="quiz_score" formatted="false">Счёт: %1$d</string>
+    <string name="quiz_correct" formatted="false">Верно! +%1$d XP</string>
+    <string name="quiz_wrong">Не совсем — ответ: %1$s</string>
+    <string name="quiz_next">Далее</string>
+    <string name="quiz_finish">Результаты</string>
+    <string name="quiz_result_title">Викторина пройдена</string>
+    <string name="quiz_result" formatted="false">Правильно: %1$d из %2$d</string>
+    <string name="quiz_gained" formatted="false">+%1$d XP за викторину</string>
+    <string name="quiz_perfect_bonus" formatted="false">Без ошибок: бонус +%1$d XP</string>
+    <string name="quiz_new_badges">Новые значки</string>
+    <string name="quiz_again">Сыграть ещё</string>
+    <string name="quiz_back">К викторинам</string>
+    <string name="qk_linear">Найдите x.</string>
+    <string name="qk_quadratic">Найдите больший корень.</string>
+    <string name="qk_derivative">Найдите f′(%1$s).</string>
+    <string name="qk_formula">Используя «%1$s», найдите %2$s.</string>
+    <string name="qk_molar_mass">Какова молярная масса: %1$s?</string>
+    <string name="qk_bond_angle">Каков валентный угол %1$s в молекуле: %2$s?</string>
+    <string name="qk_shape">Какую форму имеет эта молекула (%1$s)?</string>
+    <string name="qk_volume">Найдите объём (%1$s).</string>
+    <string name="qk_pythagoras">Катеты прямоугольного треугольника a и b. Найдите гипотенузу c.</string>
+    <string name="quizq_unit_force">Какова единица силы в СИ?</string>
+    <string name="quizq_unit_power">Какова единица мощности в СИ?</string>
+    <string name="quizq_unit_resistance">В чём измеряется электрическое сопротивление?</string>
+    <string name="quizq_light_speed">С какой скоростью примерно распространяется свет в вакууме?</string>
+    <string name="quizq_earth_g">Каково ускорение свободного падения у поверхности Земли?</string>
+    <string name="quizq_wave_speed">Как связаны скорость, частота и длина волны?</string>
+    <string name="quizq_newton_law">F = m·a — это закон Ньютона номер…</string>
+    <string name="quizq_deriv_sin">Чему равна производная sin x?</string>
+    <string name="quizq_int_inv">Чему равен ∫ 1/x dx?</string>
+    <string name="quizq_pi_digits">π, округлённое до трёх знаков, равно…</string>
+    <string name="quizq_log_rule">log(a·b) равен…</string>
+    <string name="quizq_triangle_sum">Сумма внутренних углов треугольника равна…</string>
+    <string name="quizq_circle_area">Площадь круга радиуса r равна…</string>
+    <string name="quizq_sphere_volume">Объём шара радиуса r равен…</string>
+    <string name="quizq_pythagoras">Какое соотношение верно в прямоугольном треугольнике с гипотенузой c?</string>
+    <string name="quizq_avogadro">Чему равна постоянная Авогадро?</string>
+    <string name="quizq_electronegative">Какой элемент самый электроотрицательный?</string>
+    <string name="quizq_ph_water">Каков pH чистой воды при 25 °C?</string>
+    <string name="quizq_noble_gas">Какой из них — благородный газ?</string>
+    <string name="badge_FIRST_CORRECT">Первый шаг</string>
+    <string name="badgedesc_FIRST_CORRECT">Ответьте правильно на вопрос</string>
+    <string name="badge_TEN_CORRECT">Получается</string>
+    <string name="badgedesc_TEN_CORRECT">10 правильных ответов</string>
+    <string name="badge_FIFTY_CORRECT">Эксперт</string>
+    <string name="badgedesc_FIFTY_CORRECT">50 правильных ответов</string>
+    <string name="badge_RUN_5">В ударе</string>
+    <string name="badgedesc_RUN_5">5 правильных подряд</string>
+    <string name="badge_RUN_10">Неудержимый</string>
+    <string name="badgedesc_RUN_10">10 правильных подряд</string>
+    <string name="badge_PERFECT">Без ошибок</string>
+    <string name="badgedesc_PERFECT">Все ответы в викторине верны</string>
+    <string name="badge_DAYS_3">Три дня</string>
+    <string name="badgedesc_DAYS_3">Занимайтесь 3 дня подряд</string>
+    <string name="badge_DAYS_7">Целая неделя</string>
+    <string name="badgedesc_DAYS_7">Занимайтесь 7 дней подряд</string>
+    <string name="badge_XP_500">Восходящая звезда</string>
+    <string name="badgedesc_XP_500">Наберите 500 XP</string>
+    <string name="badge_XP_2000">Мастер</string>
+    <string name="badgedesc_XP_2000">Наберите 2000 XP</string>
+    <string name="badge_ALL_TOPICS">Универсал</string>
+    <string name="badgedesc_ALL_TOPICS">Ответьте верно во всех четырёх темах</string>
     <string name="step_GIVEN">Дано</string>
     <string name="step_PARSE">Читаем выражение</string>
     <string name="step_SIMPLIFY">Упрощаем</string>

@@ -31,6 +31,8 @@ import com.nibrascode.mathphysics.ui.more.*
 import com.nibrascode.mathphysics.ui.physics.FormulaScreen
 import com.nibrascode.mathphysics.ui.physics.PhysicsHome
 import com.nibrascode.mathphysics.ui.physics.ReferenceTablesScreen
+import com.nibrascode.mathphysics.ui.quiz.QuizHome
+import com.nibrascode.mathphysics.ui.quiz.QuizRunScreen
 import com.nibrascode.mathphysics.ui.physics.TopicScreen
 import com.nibrascode.mathphysics.ui.tools.ScanScreen
 import com.nibrascode.mathphysics.ui.science.ScienceHome
@@ -89,6 +91,8 @@ fun NibrasRoot(container: AppContainer, settings: AppSettings) {
                     composable("science") { ScienceHome() }
                     composable("science/{id}") { ScienceScreen(it.arguments?.getString("id")!!) }
                     composable("sims") { SimsHome() }
+                    composable("quiz") { FavoriteScreen("screen:quiz") { QuizHome() } }
+                    composable("quiz/{topic}") { QuizRunScreen(it.arguments?.getString("topic") ?: "MIXED") }
                     composable("tables") { FavoriteScreen("screen:tables") { ReferenceTablesScreen() } }
                     composable("sim/{id}") { SimScreen(it.arguments?.getString("id")!!) }
                     composable("converter") { FavoriteScreen("screen:converter") { ConverterScreen() } }

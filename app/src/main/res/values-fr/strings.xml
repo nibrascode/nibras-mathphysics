@@ -371,6 +371,86 @@
     <string name="privacy_no_browser">Aucun navigateur trouvé. La politique de confidentialité est disponible sur %1$s</string>
     <string name="about_contact">Contact : %1$s</string>
     <string name="crash_recovered">Désolé, un problème est survenu sur le dernier écran. L\'application a été redémarrée en toute sécurité.</string>
+    <string name="quiz_title">Quiz</string>
+    <string name="quiz_subtitle">Entraînez-vous avec XP, séries et badges</string>
+    <string name="quiz_choose_topic">Choisissez un thème</string>
+    <string name="quiz_topic_math">Mathématiques</string>
+    <string name="quiz_topic_physics">Physique</string>
+    <string name="quiz_topic_chemistry">Chimie</string>
+    <string name="quiz_topic_geometry">Géométrie</string>
+    <string name="quiz_topic_mixed">Mélange</string>
+    <string name="quiz_n_questions" formatted="false">%1$d questions</string>
+    <string name="quiz_badges">Badges</string>
+    <string name="quiz_local_note">La progression est enregistrée uniquement sur cet appareil.</string>
+    <string name="quiz_level" formatted="false">Niveau %1$d</string>
+    <string name="quiz_xp" formatted="false">%1$d XP</string>
+    <string name="quiz_to_next" formatted="false">%1$d XP avant le niveau %2$d</string>
+    <string name="quiz_day_streak" formatted="false">Série de %1$d jours</string>
+    <string name="quiz_best_run" formatted="false">Meilleure série : %1$d</string>
+    <string name="quiz_stats" formatted="false">%1$d réponses · précision %2$d %%</string>
+    <string name="quiz_question_of" formatted="false">Question %1$d sur %2$d</string>
+    <string name="quiz_score" formatted="false">Score : %1$d</string>
+    <string name="quiz_correct" formatted="false">Exact ! +%1$d XP</string>
+    <string name="quiz_wrong">Pas tout à fait — la réponse est %1$s</string>
+    <string name="quiz_next">Suivant</string>
+    <string name="quiz_finish">Voir les résultats</string>
+    <string name="quiz_result_title">Quiz terminé</string>
+    <string name="quiz_result" formatted="false">Vous avez obtenu %1$d sur %2$d</string>
+    <string name="quiz_gained" formatted="false">+%1$d XP pour ce quiz</string>
+    <string name="quiz_perfect_bonus" formatted="false">Score parfait : bonus de +%1$d XP</string>
+    <string name="quiz_new_badges">Nouveaux badges</string>
+    <string name="quiz_again">Rejouer</string>
+    <string name="quiz_back">Retour aux quiz</string>
+    <string name="qk_linear">Résolvez pour x.</string>
+    <string name="qk_quadratic">Trouvez la plus grande racine.</string>
+    <string name="qk_derivative">Calculez f′(%1$s).</string>
+    <string name="qk_formula">Avec « %1$s », trouvez %2$s.</string>
+    <string name="qk_molar_mass">Quelle est la masse molaire de : %1$s ?</string>
+    <string name="qk_bond_angle">Quel est l’angle de liaison %1$s dans : %2$s ?</string>
+    <string name="qk_shape">Quelle est la forme de cette molécule (%1$s) ?</string>
+    <string name="qk_volume">Calculez le volume (%1$s).</string>
+    <string name="qk_pythagoras">Un triangle rectangle a pour côtés a et b. Trouvez l’hypoténuse c.</string>
+    <string name="quizq_unit_force">Quelle est l’unité SI de la force ?</string>
+    <string name="quizq_unit_power">Quelle est l’unité SI de la puissance ?</string>
+    <string name="quizq_unit_resistance">Quelle est l’unité de la résistance électrique ?</string>
+    <string name="quizq_light_speed">À quelle vitesse environ la lumière se propage-t-elle dans le vide ?</string>
+    <string name="quizq_earth_g">Quelle est l’accélération de la pesanteur près de la surface de la Terre ?</string>
+    <string name="quizq_wave_speed">Quel lien entre vitesse, fréquence et longueur d’onde ?</string>
+    <string name="quizq_newton_law">F = m·a est la loi de Newton numéro…</string>
+    <string name="quizq_deriv_sin">Quelle est la dérivée de sin x ?</string>
+    <string name="quizq_int_inv">Que vaut ∫ 1/x dx ?</string>
+    <string name="quizq_pi_digits">π arrondi à trois décimales vaut…</string>
+    <string name="quizq_log_rule">log(a·b) est égal à…</string>
+    <string name="quizq_triangle_sum">La somme des angles d’un triangle vaut…</string>
+    <string name="quizq_circle_area">L’aire d’un disque de rayon r est…</string>
+    <string name="quizq_sphere_volume">Le volume d’une boule de rayon r est…</string>
+    <string name="quizq_pythagoras">Quelle relation est vraie dans un triangle rectangle d’hypoténuse c ?</string>
+    <string name="quizq_avogadro">Que vaut la constante d’Avogadro ?</string>
+    <string name="quizq_electronegative">Quel élément est le plus électronégatif ?</string>
+    <string name="quizq_ph_water">Quel est le pH de l’eau pure à 25 °C ?</string>
+    <string name="quizq_noble_gas">Lequel est un gaz noble ?</string>
+    <string name="badge_FIRST_CORRECT">Premier pas</string>
+    <string name="badgedesc_FIRST_CORRECT">Répondez correctement à une question</string>
+    <string name="badge_TEN_CORRECT">Ça progresse</string>
+    <string name="badgedesc_TEN_CORRECT">10 bonnes réponses</string>
+    <string name="badge_FIFTY_CORRECT">Expert</string>
+    <string name="badgedesc_FIFTY_CORRECT">50 bonnes réponses</string>
+    <string name="badge_RUN_5">Lancé</string>
+    <string name="badgedesc_RUN_5">5 bonnes réponses d’affilée</string>
+    <string name="badge_RUN_10">Inarrêtable</string>
+    <string name="badgedesc_RUN_10">10 bonnes réponses d’affilée</string>
+    <string name="badge_PERFECT">Quiz parfait</string>
+    <string name="badgedesc_PERFECT">Toutes les réponses justes dans un quiz</string>
+    <string name="badge_DAYS_3">Trois jours</string>
+    <string name="badgedesc_DAYS_3">Entraînez-vous 3 jours de suite</string>
+    <string name="badge_DAYS_7">Une semaine entière</string>
+    <string name="badgedesc_DAYS_7">Entraînez-vous 7 jours de suite</string>
+    <string name="badge_XP_500">Étoile montante</string>
+    <string name="badgedesc_XP_500">Gagnez 500 XP</string>
+    <string name="badge_XP_2000">Maître</string>
+    <string name="badgedesc_XP_2000">Gagnez 2000 XP</string>
+    <string name="badge_ALL_TOPICS">Polyvalent</string>
+    <string name="badgedesc_ALL_TOPICS">Répondez juste dans les quatre thèmes</string>
     <string name="step_GIVEN">Donnée</string>
     <string name="step_PARSE">Lecture de l’expression</string>
     <string name="step_SIMPLIFY">Simplifier</string>

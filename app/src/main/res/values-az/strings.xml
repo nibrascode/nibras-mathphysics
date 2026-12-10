@@ -371,6 +371,86 @@
     <string name="privacy_no_browser">Brauzer tapılmadı. Məxfilik siyasəti: %1$s</string>
     <string name="about_contact">Əlaqə: %1$s</string>
     <string name="crash_recovered">Bağışlayın, son ekranda xəta baş verdi. Tətbiq təhlükəsiz şəkildə yenidən başladıldı.</string>
+    <string name="quiz_title">Testlər</string>
+    <string name="quiz_subtitle">XP, seriyalar və nişanlarla məşq</string>
+    <string name="quiz_choose_topic">Mövzu seçin</string>
+    <string name="quiz_topic_math">Riyaziyyat</string>
+    <string name="quiz_topic_physics">Fizika</string>
+    <string name="quiz_topic_chemistry">Kimya</string>
+    <string name="quiz_topic_geometry">Həndəsə</string>
+    <string name="quiz_topic_mixed">Qarışıq</string>
+    <string name="quiz_n_questions" formatted="false">%1$d sual</string>
+    <string name="quiz_badges">Nişanlar</string>
+    <string name="quiz_local_note">İrəliləyiş yalnız bu cihazda saxlanılır.</string>
+    <string name="quiz_level" formatted="false">Səviyyə %1$d</string>
+    <string name="quiz_xp" formatted="false">%1$d XP</string>
+    <string name="quiz_to_next" formatted="false">Səviyyə %2$d üçün %1$d XP</string>
+    <string name="quiz_day_streak" formatted="false">%1$d günlük seriya</string>
+    <string name="quiz_best_run" formatted="false">Ən yaxşı seriya: %1$d</string>
+    <string name="quiz_stats" formatted="false">Cavablanıb: %1$d · dəqiqlik %2$d%%</string>
+    <string name="quiz_question_of" formatted="false">Sual %1$d / %2$d</string>
+    <string name="quiz_score" formatted="false">Xal: %1$d</string>
+    <string name="quiz_correct" formatted="false">Düzdür! +%1$d XP</string>
+    <string name="quiz_wrong">Səhvdir — düzgün cavab: %1$s</string>
+    <string name="quiz_next">Növbəti</string>
+    <string name="quiz_finish">Nəticələrə bax</string>
+    <string name="quiz_result_title">Test bitdi</string>
+    <string name="quiz_result" formatted="false">%2$d sualdan %1$d düzgün</string>
+    <string name="quiz_gained" formatted="false">Bu testdə +%1$d XP</string>
+    <string name="quiz_perfect_bonus" formatted="false">Mükəmməl nəticə: +%1$d XP bonus</string>
+    <string name="quiz_new_badges">Yeni nişanlar</string>
+    <string name="quiz_again">Yenidən oyna</string>
+    <string name="quiz_back">Testlərə qayıt</string>
+    <string name="qk_linear">x-i tapın.</string>
+    <string name="qk_quadratic">Böyük kökü tapın.</string>
+    <string name="qk_derivative">f′(%1$s) tapın.</string>
+    <string name="qk_formula">“%1$s” ilə %2$s tapın.</string>
+    <string name="qk_molar_mass">%1$s-un molyar kütləsi nədir?</string>
+    <string name="qk_bond_angle">%2$s-da %1$s rabitə bucağı nədir?</string>
+    <string name="qk_shape">Bu molekulun (%1$s) forması necədir?</string>
+    <string name="qk_volume">Həcmi tapın (%1$s).</string>
+    <string name="qk_pythagoras">Düzbucaqlı üçbucağın katetləri a və b-dir. Hipotenuz c-ni tapın.</string>
+    <string name="quizq_unit_force">Qüvvənin SI vahidi hansıdır?</string>
+    <string name="quizq_unit_power">Gücün SI vahidi hansıdır?</string>
+    <string name="quizq_unit_resistance">Elektrik müqavimətinin vahidi hansıdır?</string>
+    <string name="quizq_light_speed">İşıq vakuumda təxminən hansı sürətlə yayılır?</string>
+    <string name="quizq_earth_g">Yer səthi yaxınlığında sərbəstdüşmə təcili nə qədərdir?</string>
+    <string name="quizq_wave_speed">Dalğanın sürəti, tezliyi və dalğa uzunluğu necə əlaqəlidir?</string>
+    <string name="quizq_newton_law">F = m·a Nyutonun neçənci qanunudur?</string>
+    <string name="quizq_deriv_sin">sin x-in törəməsi nədir?</string>
+    <string name="quizq_int_inv">∫ 1/x dx nəyə bərabərdir?</string>
+    <string name="quizq_pi_digits">π üç onluq rəqəmə qədər yuvarlaqlaşdırılanda…</string>
+    <string name="quizq_log_rule">log(a·b) bərabərdir…</string>
+    <string name="quizq_triangle_sum">Üçbucağın daxili bucaqlarının cəmi…</string>
+    <string name="quizq_circle_area">Radiusu r olan dairənin sahəsi…</string>
+    <string name="quizq_sphere_volume">Radiusu r olan kürənin həcmi…</string>
+    <string name="quizq_pythagoras">Hipotenuzu c olan düzbucaqlı üçbucaqda hansı əlaqə doğrudur?</string>
+    <string name="quizq_avogadro">Avoqadro sabiti nədir?</string>
+    <string name="quizq_electronegative">Ən elektromənfi element hansıdır?</string>
+    <string name="quizq_ph_water">25 °C-də təmiz suyun pH-ı nədir?</string>
+    <string name="quizq_noble_gas">Bunlardan hansı nəcib qazdır?</string>
+    <string name="badge_FIRST_CORRECT">İlk addım</string>
+    <string name="badgedesc_FIRST_CORRECT">Bir suala düzgün cavab verin</string>
+    <string name="badge_TEN_CORRECT">Yaxşılaşır</string>
+    <string name="badgedesc_TEN_CORRECT">10 düzgün cavab</string>
+    <string name="badge_FIFTY_CORRECT">Ekspert</string>
+    <string name="badgedesc_FIFTY_CORRECT">50 düzgün cavab</string>
+    <string name="badge_RUN_5">Seriya</string>
+    <string name="badgedesc_RUN_5">Ardıcıl 5 düzgün</string>
+    <string name="badge_RUN_10">Dayanılmaz</string>
+    <string name="badgedesc_RUN_10">Ardıcıl 10 düzgün</string>
+    <string name="badge_PERFECT">Mükəmməl test</string>
+    <string name="badgedesc_PERFECT">Testdə bütün cavablar düzgün</string>
+    <string name="badge_DAYS_3">Üç gün</string>
+    <string name="badgedesc_DAYS_3">Ardıcıl 3 gün məşq edin</string>
+    <string name="badge_DAYS_7">Tam həftə</string>
+    <string name="badgedesc_DAYS_7">Ardıcıl 7 gün məşq edin</string>
+    <string name="badge_XP_500">Yüksələn ulduz</string>
+    <string name="badgedesc_XP_500">500 XP qazanın</string>
+    <string name="badge_XP_2000">Usta</string>
+    <string name="badgedesc_XP_2000">2000 XP qazanın</string>
+    <string name="badge_ALL_TOPICS">Hərtərəfli</string>
+    <string name="badgedesc_ALL_TOPICS">Dörd mövzunun hamısında düzgün cavab verin</string>
     <string name="step_GIVEN">Verilir</string>
     <string name="step_PARSE">İfadəni oxuyuruq</string>
     <string name="step_SIMPLIFY">Sadələşdiririk</string>

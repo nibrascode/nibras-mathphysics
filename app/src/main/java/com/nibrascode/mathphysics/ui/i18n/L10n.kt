@@ -520,4 +520,26 @@ object L10n {
         "KINETIC" -> R.string.ref_note_KINETIC
         else -> null
     }
+    fun quizQuestion(id: String): Int? = when (id) {
+        "unit_force" -> R.string.quizq_unit_force
+        "unit_power" -> R.string.quizq_unit_power
+        "unit_resistance" -> R.string.quizq_unit_resistance
+        "light_speed" -> R.string.quizq_light_speed
+        "earth_g" -> R.string.quizq_earth_g
+        "wave_speed" -> R.string.quizq_wave_speed
+        "newton_law" -> R.string.quizq_newton_law
+        "deriv_sin" -> R.string.quizq_deriv_sin
+        "int_inv" -> R.string.quizq_int_inv
+        "pi_digits" -> R.string.quizq_pi_digits
+        "log_rule" -> R.string.quizq_log_rule
+        "triangle_sum" -> R.string.quizq_triangle_sum
+        "circle_area" -> R.string.quizq_circle_area
+        "sphere_volume" -> R.string.quizq_sphere_volume
+        "pythagoras" -> R.string.quizq_pythagoras
+        "avogadro" -> R.string.quizq_avogadro
+        "electronegative" -> R.string.quizq_electronegative
+        "ph_water" -> R.string.quizq_ph_water
+        "noble_gas" -> R.string.quizq_noble_gas
+        else -> null
+    }
 }

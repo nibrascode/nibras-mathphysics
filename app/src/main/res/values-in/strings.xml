@@ -371,6 +371,86 @@
     <string name="privacy_no_browser">Browser tidak ditemukan. Kebijakan Privasi ada di %1$s</string>
     <string name="about_contact">Kontak: %1$s</string>
     <string name="crash_recovered">Maaf, terjadi kesalahan di layar terakhir. Aplikasi telah dimulai ulang dengan aman.</string>
+    <string name="quiz_title">Kuis</string>
+    <string name="quiz_subtitle">Berlatih dengan XP, runtutan, dan lencana</string>
+    <string name="quiz_choose_topic">Pilih topik</string>
+    <string name="quiz_topic_math">Matematika</string>
+    <string name="quiz_topic_physics">Fisika</string>
+    <string name="quiz_topic_chemistry">Kimia</string>
+    <string name="quiz_topic_geometry">Geometri</string>
+    <string name="quiz_topic_mixed">Campuran</string>
+    <string name="quiz_n_questions" formatted="false">%1$d soal</string>
+    <string name="quiz_badges">Lencana</string>
+    <string name="quiz_local_note">Kemajuan hanya disimpan di perangkat ini.</string>
+    <string name="quiz_level" formatted="false">Level %1$d</string>
+    <string name="quiz_xp" formatted="false">%1$d XP</string>
+    <string name="quiz_to_next" formatted="false">%1$d XP lagi ke level %2$d</string>
+    <string name="quiz_day_streak" formatted="false">Runtutan %1$d hari</string>
+    <string name="quiz_best_run" formatted="false">Runtutan terbaik: %1$d</string>
+    <string name="quiz_stats" formatted="false">%1$d dijawab · akurasi %2$d%%</string>
+    <string name="quiz_question_of" formatted="false">Soal %1$d dari %2$d</string>
+    <string name="quiz_score" formatted="false">Skor: %1$d</string>
+    <string name="quiz_correct" formatted="false">Benar! +%1$d XP</string>
+    <string name="quiz_wrong">Belum tepat — jawabannya %1$s</string>
+    <string name="quiz_next">Berikutnya</string>
+    <string name="quiz_finish">Lihat hasil</string>
+    <string name="quiz_result_title">Kuis selesai</string>
+    <string name="quiz_result" formatted="false">Skor Anda %1$d dari %2$d</string>
+    <string name="quiz_gained" formatted="false">+%1$d XP di kuis ini</string>
+    <string name="quiz_perfect_bonus" formatted="false">Skor sempurna: bonus +%1$d XP</string>
+    <string name="quiz_new_badges">Lencana baru</string>
+    <string name="quiz_again">Main lagi</string>
+    <string name="quiz_back">Kembali ke kuis</string>
+    <string name="qk_linear">Tentukan x.</string>
+    <string name="qk_quadratic">Tentukan akar yang lebih besar.</string>
+    <string name="qk_derivative">Tentukan f′(%1$s).</string>
+    <string name="qk_formula">Gunakan “%1$s” untuk mencari %2$s.</string>
+    <string name="qk_molar_mass">Berapa massa molar %1$s?</string>
+    <string name="qk_bond_angle">Berapa sudut ikatan %1$s pada %2$s?</string>
+    <string name="qk_shape">Apa bentuk molekul ini (%1$s)?</string>
+    <string name="qk_volume">Hitung volumenya (%1$s).</string>
+    <string name="qk_pythagoras">Segitiga siku-siku memiliki sisi tegak a dan b. Tentukan sisi miring c.</string>
+    <string name="quizq_unit_force">Apa satuan SI gaya?</string>
+    <string name="quizq_unit_power">Apa satuan SI daya?</string>
+    <string name="quizq_unit_resistance">Apa satuan hambatan listrik?</string>
+    <string name="quizq_light_speed">Berapa kira-kira kecepatan cahaya dalam vakum?</string>
+    <string name="quizq_earth_g">Berapa percepatan jatuh bebas di dekat permukaan Bumi?</string>
+    <string name="quizq_wave_speed">Bagaimana hubungan cepat rambat, frekuensi, dan panjang gelombang?</string>
+    <string name="quizq_newton_law">F = m·a adalah hukum Newton ke…</string>
+    <string name="quizq_deriv_sin">Apa turunan dari sin x?</string>
+    <string name="quizq_int_inv">Berapa ∫ 1/x dx?</string>
+    <string name="quizq_pi_digits">π dibulatkan tiga desimal adalah…</string>
+    <string name="quizq_log_rule">log(a·b) sama dengan…</string>
+    <string name="quizq_triangle_sum">Jumlah sudut dalam segitiga adalah…</string>
+    <string name="quizq_circle_area">Luas lingkaran berjari-jari r adalah…</string>
+    <string name="quizq_sphere_volume">Volume bola berjari-jari r adalah…</string>
+    <string name="quizq_pythagoras">Hubungan mana yang berlaku pada segitiga siku-siku dengan sisi miring c?</string>
+    <string name="quizq_avogadro">Berapa konstanta Avogadro?</string>
+    <string name="quizq_electronegative">Unsur mana yang paling elektronegatif?</string>
+    <string name="quizq_ph_water">Berapa pH air murni pada 25 °C?</string>
+    <string name="quizq_noble_gas">Manakah yang termasuk gas mulia?</string>
+    <string name="badge_FIRST_CORRECT">Langkah pertama</string>
+    <string name="badgedesc_FIRST_CORRECT">Jawab satu soal dengan benar</string>
+    <string name="badge_TEN_CORRECT">Makin mahir</string>
+    <string name="badgedesc_TEN_CORRECT">10 jawaban benar</string>
+    <string name="badge_FIFTY_CORRECT">Ahli</string>
+    <string name="badgedesc_FIFTY_CORRECT">50 jawaban benar</string>
+    <string name="badge_RUN_5">Beruntun</string>
+    <string name="badgedesc_RUN_5">5 benar berturut-turut</string>
+    <string name="badge_RUN_10">Tak terhentikan</string>
+    <string name="badgedesc_RUN_10">10 benar berturut-turut</string>
+    <string name="badge_PERFECT">Kuis sempurna</string>
+    <string name="badgedesc_PERFECT">Semua jawaban benar dalam satu kuis</string>
+    <string name="badge_DAYS_3">Tiga hari</string>
+    <string name="badgedesc_DAYS_3">Berlatih 3 hari berturut-turut</string>
+    <string name="badge_DAYS_7">Satu minggu penuh</string>
+    <string name="badgedesc_DAYS_7">Berlatih 7 hari berturut-turut</string>
+    <string name="badge_XP_500">Bintang baru</string>
+    <string name="badgedesc_XP_500">Kumpulkan 500 XP</string>
+    <string name="badge_XP_2000">Master</string>
+    <string name="badgedesc_XP_2000">Kumpulkan 2000 XP</string>
+    <string name="badge_ALL_TOPICS">Serba bisa</string>
+    <string name="badgedesc_ALL_TOPICS">Jawab benar di keempat topik</string>
     <string name="step_GIVEN">Diketahui</string>
     <string name="step_PARSE">Membaca ekspresi</string>
     <string name="step_SIMPLIFY">Sederhanakan</string>

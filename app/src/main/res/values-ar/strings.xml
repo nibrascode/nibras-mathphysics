@@ -371,6 +371,86 @@
     <string name="privacy_no_browser">لم يتم العثور على متصفح. سياسة الخصوصية على %1$s</string>
     <string name="about_contact">التواصل: %1$s</string>
     <string name="crash_recovered">عذرًا، حدث خطأ في الشاشة الأخيرة. أُعيد تشغيل التطبيق بأمان.</string>
+    <string name="quiz_title">الاختبارات</string>
+    <string name="quiz_subtitle">تدرّب مع نقاط الخبرة والسلاسل والأوسمة</string>
+    <string name="quiz_choose_topic">اختر موضوعًا</string>
+    <string name="quiz_topic_math">الرياضيات</string>
+    <string name="quiz_topic_physics">الفيزياء</string>
+    <string name="quiz_topic_chemistry">الكيمياء</string>
+    <string name="quiz_topic_geometry">الهندسة</string>
+    <string name="quiz_topic_mixed">مختلط</string>
+    <string name="quiz_n_questions" formatted="false">%1$d أسئلة</string>
+    <string name="quiz_badges">الأوسمة</string>
+    <string name="quiz_local_note">يُحفظ التقدم على هذا الجهاز فقط.</string>
+    <string name="quiz_level" formatted="false">المستوى %1$d</string>
+    <string name="quiz_xp" formatted="false">%1$d XP</string>
+    <string name="quiz_to_next" formatted="false">%1$d XP للوصول إلى المستوى %2$d</string>
+    <string name="quiz_day_streak" formatted="false">سلسلة %1$d يوم</string>
+    <string name="quiz_best_run" formatted="false">أفضل سلسلة: %1$d</string>
+    <string name="quiz_stats" formatted="false">تمت الإجابة على %1$d · الدقة %2$d%%</string>
+    <string name="quiz_question_of" formatted="false">السؤال %1$d من %2$d</string>
+    <string name="quiz_score" formatted="false">النتيجة: %1$d</string>
+    <string name="quiz_correct" formatted="false">صحيح! +%1$d XP</string>
+    <string name="quiz_wrong">ليس تمامًا — الإجابة هي %1$s</string>
+    <string name="quiz_next">التالي</string>
+    <string name="quiz_finish">عرض النتائج</string>
+    <string name="quiz_result_title">اكتمل الاختبار</string>
+    <string name="quiz_result" formatted="false">حصلت على %1$d من %2$d</string>
+    <string name="quiz_gained" formatted="false">+%1$d XP في هذا الاختبار</string>
+    <string name="quiz_perfect_bonus" formatted="false">نتيجة كاملة: مكافأة +%1$d XP</string>
+    <string name="quiz_new_badges">أوسمة جديدة</string>
+    <string name="quiz_again">العب مجددًا</string>
+    <string name="quiz_back">العودة إلى الاختبارات</string>
+    <string name="qk_linear">أوجد x.</string>
+    <string name="qk_quadratic">أوجد الجذر الأكبر.</string>
+    <string name="qk_derivative">أوجد f′(%1$s).</string>
+    <string name="qk_formula">استخدم «%1$s» لإيجاد %2$s.</string>
+    <string name="qk_molar_mass">ما الكتلة المولية لـ %1$s؟</string>
+    <string name="qk_bond_angle">ما زاوية الرابطة %1$s في %2$s؟</string>
+    <string name="qk_shape">ما شكل هذا الجزيء (%1$s)؟</string>
+    <string name="qk_volume">أوجد الحجم (%1$s).</string>
+    <string name="qk_pythagoras">مثلث قائم ضلعاه القائمان a وb. أوجد الوتر c.</string>
+    <string name="quizq_unit_force">ما وحدة القوة في النظام الدولي؟</string>
+    <string name="quizq_unit_power">ما وحدة القدرة في النظام الدولي؟</string>
+    <string name="quizq_unit_resistance">ما وحدة المقاومة الكهربائية؟</string>
+    <string name="quizq_light_speed">ما سرعة الضوء في الفراغ تقريبًا؟</string>
+    <string name="quizq_earth_g">ما تسارع السقوط الحر قرب سطح الأرض؟</string>
+    <string name="quizq_wave_speed">ما العلاقة بين سرعة الموجة وترددها وطولها الموجي؟</string>
+    <string name="quizq_newton_law">القانون F = m·a هو قانون نيوتن رقم…</string>
+    <string name="quizq_deriv_sin">ما مشتقة sin x؟</string>
+    <string name="quizq_int_inv">ما قيمة ∫ 1/x dx؟</string>
+    <string name="quizq_pi_digits">قيمة π مقربة إلى ثلاث منازل عشرية هي…</string>
+    <string name="quizq_log_rule">log(a·b) تساوي…</string>
+    <string name="quizq_triangle_sum">مجموع زوايا المثلث الداخلية…</string>
+    <string name="quizq_circle_area">مساحة دائرة نصف قطرها r هي…</string>
+    <string name="quizq_sphere_volume">حجم كرة نصف قطرها r هو…</string>
+    <string name="quizq_pythagoras">أي علاقة صحيحة في مثلث قائم وتره c؟</string>
+    <string name="quizq_avogadro">ما قيمة ثابت أفوجادرو؟</string>
+    <string name="quizq_electronegative">ما العنصر الأعلى كهرسلبية؟</string>
+    <string name="quizq_ph_water">ما الرقم الهيدروجيني للماء النقي عند 25 °م؟</string>
+    <string name="quizq_noble_gas">أي مما يلي غاز نبيل؟</string>
+    <string name="badge_FIRST_CORRECT">الخطوة الأولى</string>
+    <string name="badgedesc_FIRST_CORRECT">أجب عن سؤال إجابة صحيحة</string>
+    <string name="badge_TEN_CORRECT">تتحسّن</string>
+    <string name="badgedesc_TEN_CORRECT">10 إجابات صحيحة</string>
+    <string name="badge_FIFTY_CORRECT">خبير</string>
+    <string name="badgedesc_FIFTY_CORRECT">50 إجابة صحيحة</string>
+    <string name="badge_RUN_5">انطلاقة</string>
+    <string name="badgedesc_RUN_5">5 إجابات صحيحة متتالية</string>
+    <string name="badge_RUN_10">لا يُوقَف</string>
+    <string name="badgedesc_RUN_10">10 إجابات صحيحة متتالية</string>
+    <string name="badge_PERFECT">اختبار مثالي</string>
+    <string name="badgedesc_PERFECT">كل الإجابات صحيحة في اختبار</string>
+    <string name="badge_DAYS_3">ثلاثة أيام</string>
+    <string name="badgedesc_DAYS_3">تدرّب 3 أيام متتالية</string>
+    <string name="badge_DAYS_7">أسبوع كامل</string>
+    <string name="badgedesc_DAYS_7">تدرّب 7 أيام متتالية</string>
+    <string name="badge_XP_500">نجم صاعد</string>
+    <string name="badgedesc_XP_500">اجمع 500 XP</string>
+    <string name="badge_XP_2000">متمكّن</string>
+    <string name="badgedesc_XP_2000">اجمع 2000 XP</string>
+    <string name="badge_ALL_TOPICS">شامل</string>
+    <string name="badgedesc_ALL_TOPICS">أجب إجابة صحيحة في المواضيع الأربعة</string>
     <string name="step_GIVEN">المعطى</string>
     <string name="step_PARSE">قراءة التعبير</string>
     <string name="step_SIMPLIFY">التبسيط</string>

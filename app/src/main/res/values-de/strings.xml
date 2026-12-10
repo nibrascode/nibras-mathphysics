@@ -371,6 +371,86 @@
     <string name="privacy_no_browser">Kein Browser gefunden. Die Datenschutzerklärung findest du unter %1$s</string>
     <string name="about_contact">Kontakt: %1$s</string>
     <string name="crash_recovered">Entschuldigung, auf dem letzten Bildschirm ist ein Fehler aufgetreten. Die App wurde sicher neu gestartet.</string>
+    <string name="quiz_title">Quiz</string>
+    <string name="quiz_subtitle">Üben mit XP, Serien und Abzeichen</string>
+    <string name="quiz_choose_topic">Thema wählen</string>
+    <string name="quiz_topic_math">Mathematik</string>
+    <string name="quiz_topic_physics">Physik</string>
+    <string name="quiz_topic_chemistry">Chemie</string>
+    <string name="quiz_topic_geometry">Geometrie</string>
+    <string name="quiz_topic_mixed">Gemischt</string>
+    <string name="quiz_n_questions" formatted="false">%1$d Fragen</string>
+    <string name="quiz_badges">Abzeichen</string>
+    <string name="quiz_local_note">Der Fortschritt wird nur auf diesem Gerät gespeichert.</string>
+    <string name="quiz_level" formatted="false">Stufe %1$d</string>
+    <string name="quiz_xp" formatted="false">%1$d XP</string>
+    <string name="quiz_to_next" formatted="false">Noch %1$d XP bis Stufe %2$d</string>
+    <string name="quiz_day_streak" formatted="false">%1$d Tage in Folge</string>
+    <string name="quiz_best_run" formatted="false">Beste Serie: %1$d</string>
+    <string name="quiz_stats" formatted="false">%1$d beantwortet · Genauigkeit %2$d %%</string>
+    <string name="quiz_question_of" formatted="false">Frage %1$d von %2$d</string>
+    <string name="quiz_score" formatted="false">Punkte: %1$d</string>
+    <string name="quiz_correct" formatted="false">Richtig! +%1$d XP</string>
+    <string name="quiz_wrong">Nicht ganz – die Antwort ist %1$s</string>
+    <string name="quiz_next">Weiter</string>
+    <string name="quiz_finish">Ergebnis ansehen</string>
+    <string name="quiz_result_title">Quiz beendet</string>
+    <string name="quiz_result" formatted="false">%1$d von %2$d richtig</string>
+    <string name="quiz_gained" formatted="false">+%1$d XP in diesem Quiz</string>
+    <string name="quiz_perfect_bonus" formatted="false">Volle Punktzahl: +%1$d XP Bonus</string>
+    <string name="quiz_new_badges">Neue Abzeichen</string>
+    <string name="quiz_again">Nochmal spielen</string>
+    <string name="quiz_back">Zurück zu den Quiz</string>
+    <string name="qk_linear">Löse nach x auf.</string>
+    <string name="qk_quadratic">Finde die größere Lösung.</string>
+    <string name="qk_derivative">Berechne f′(%1$s).</string>
+    <string name="qk_formula">Bestimme %2$s mit „%1$s“.</string>
+    <string name="qk_molar_mass">Wie groß ist die molare Masse von %1$s?</string>
+    <string name="qk_bond_angle">Wie groß ist der Bindungswinkel %1$s in %2$s?</string>
+    <string name="qk_shape">Welche Form hat dieses Molekül (%1$s)?</string>
+    <string name="qk_volume">Berechne das Volumen (%1$s).</string>
+    <string name="qk_pythagoras">Ein rechtwinkliges Dreieck hat die Katheten a und b. Finde die Hypotenuse c.</string>
+    <string name="quizq_unit_force">Was ist die SI-Einheit der Kraft?</string>
+    <string name="quizq_unit_power">Was ist die SI-Einheit der Leistung?</string>
+    <string name="quizq_unit_resistance">Was ist die Einheit des elektrischen Widerstands?</string>
+    <string name="quizq_light_speed">Wie schnell ist Licht im Vakuum ungefähr?</string>
+    <string name="quizq_earth_g">Wie groß ist die Fallbeschleunigung an der Erdoberfläche?</string>
+    <string name="quizq_wave_speed">Wie hängen Wellengeschwindigkeit, Frequenz und Wellenlänge zusammen?</string>
+    <string name="quizq_newton_law">F = m·a ist Newtons Gesetz Nummer…</string>
+    <string name="quizq_deriv_sin">Was ist die Ableitung von sin x?</string>
+    <string name="quizq_int_inv">Was ist ∫ 1/x dx?</string>
+    <string name="quizq_pi_digits">π auf drei Nachkommastellen gerundet ist…</string>
+    <string name="quizq_log_rule">log(a·b) ist gleich…</string>
+    <string name="quizq_triangle_sum">Die Innenwinkel eines Dreiecks ergeben zusammen…</string>
+    <string name="quizq_circle_area">Die Fläche eines Kreises mit Radius r ist…</string>
+    <string name="quizq_sphere_volume">Das Volumen einer Kugel mit Radius r ist…</string>
+    <string name="quizq_pythagoras">Welche Beziehung gilt im rechtwinkligen Dreieck mit Hypotenuse c?</string>
+    <string name="quizq_avogadro">Wie groß ist die Avogadro-Konstante?</string>
+    <string name="quizq_electronegative">Welches Element ist am elektronegativsten?</string>
+    <string name="quizq_ph_water">Welchen pH-Wert hat reines Wasser bei 25 °C?</string>
+    <string name="quizq_noble_gas">Welches davon ist ein Edelgas?</string>
+    <string name="badge_FIRST_CORRECT">Erster Schritt</string>
+    <string name="badgedesc_FIRST_CORRECT">Beantworte eine Frage richtig</string>
+    <string name="badge_TEN_CORRECT">Wird besser</string>
+    <string name="badgedesc_TEN_CORRECT">10 richtige Antworten</string>
+    <string name="badge_FIFTY_CORRECT">Experte</string>
+    <string name="badgedesc_FIFTY_CORRECT">50 richtige Antworten</string>
+    <string name="badge_RUN_5">Lauf</string>
+    <string name="badgedesc_RUN_5">5 richtig in Folge</string>
+    <string name="badge_RUN_10">Unaufhaltsam</string>
+    <string name="badgedesc_RUN_10">10 richtig in Folge</string>
+    <string name="badge_PERFECT">Perfektes Quiz</string>
+    <string name="badgedesc_PERFECT">Alle Antworten eines Quiz richtig</string>
+    <string name="badge_DAYS_3">Drei Tage</string>
+    <string name="badgedesc_DAYS_3">3 Tage in Folge üben</string>
+    <string name="badge_DAYS_7">Eine ganze Woche</string>
+    <string name="badgedesc_DAYS_7">7 Tage in Folge üben</string>
+    <string name="badge_XP_500">Aufsteiger</string>
+    <string name="badgedesc_XP_500">Sammle 500 XP</string>
+    <string name="badge_XP_2000">Meister</string>
+    <string name="badgedesc_XP_2000">Sammle 2000 XP</string>
+    <string name="badge_ALL_TOPICS">Allrounder</string>
+    <string name="badgedesc_ALL_TOPICS">Beantworte in allen vier Themen Fragen richtig</string>
     <string name="step_GIVEN">Gegeben</string>
     <string name="step_PARSE">Ausdruck einlesen</string>
     <string name="step_SIMPLIFY">Vereinfachen</string>

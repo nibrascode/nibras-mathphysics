@@ -371,6 +371,86 @@
     <string name="privacy_no_browser">No browser found. The Privacy Policy is at %1$s</string>
     <string name="about_contact">Contact: %1$s</string>
     <string name="crash_recovered">Sorry, something went wrong on the last screen. The app was restarted safely.</string>
+    <string name="quiz_title">Quizzes</string>
+    <string name="quiz_subtitle">Practice with XP, streaks and badges</string>
+    <string name="quiz_choose_topic">Choose a topic</string>
+    <string name="quiz_topic_math">Mathematics</string>
+    <string name="quiz_topic_physics">Physics</string>
+    <string name="quiz_topic_chemistry">Chemistry</string>
+    <string name="quiz_topic_geometry">Geometry</string>
+    <string name="quiz_topic_mixed">Mixed</string>
+    <string name="quiz_n_questions" formatted="false">%1$d questions</string>
+    <string name="quiz_badges">Badges</string>
+    <string name="quiz_local_note">Progress is stored only on this device.</string>
+    <string name="quiz_level" formatted="false">Level %1$d</string>
+    <string name="quiz_xp" formatted="false">%1$d XP</string>
+    <string name="quiz_to_next" formatted="false">%1$d XP to level %2$d</string>
+    <string name="quiz_day_streak" formatted="false">%1$d-day streak</string>
+    <string name="quiz_best_run" formatted="false">Best run: %1$d</string>
+    <string name="quiz_stats" formatted="false">Answered %1$d · accuracy %2$d%%</string>
+    <string name="quiz_question_of" formatted="false">Question %1$d of %2$d</string>
+    <string name="quiz_score" formatted="false">Score: %1$d</string>
+    <string name="quiz_correct" formatted="false">Correct! +%1$d XP</string>
+    <string name="quiz_wrong">Not quite — the answer is %1$s</string>
+    <string name="quiz_next">Next</string>
+    <string name="quiz_finish">See results</string>
+    <string name="quiz_result_title">Quiz complete</string>
+    <string name="quiz_result" formatted="false">You scored %1$d of %2$d</string>
+    <string name="quiz_gained" formatted="false">+%1$d XP this quiz</string>
+    <string name="quiz_perfect_bonus" formatted="false">Perfect score: +%1$d XP bonus</string>
+    <string name="quiz_new_badges">New badges</string>
+    <string name="quiz_again">Play again</string>
+    <string name="quiz_back">Back to quizzes</string>
+    <string name="qk_linear">Solve for x.</string>
+    <string name="qk_quadratic">Find the larger root.</string>
+    <string name="qk_derivative">Find f′(%1$s).</string>
+    <string name="qk_formula">Use “%1$s” to find %2$s.</string>
+    <string name="qk_molar_mass">What is the molar mass of %1$s?</string>
+    <string name="qk_bond_angle">What is the %1$s bond angle in %2$s?</string>
+    <string name="qk_shape">What is the shape of this molecule (%1$s)?</string>
+    <string name="qk_volume">Find the volume (%1$s).</string>
+    <string name="qk_pythagoras">A right triangle has legs a and b. Find the hypotenuse c.</string>
+    <string name="quizq_unit_force">What is the SI unit of force?</string>
+    <string name="quizq_unit_power">What is the SI unit of power?</string>
+    <string name="quizq_unit_resistance">What is the unit of electrical resistance?</string>
+    <string name="quizq_light_speed">About how fast does light travel in a vacuum?</string>
+    <string name="quizq_earth_g">What is the free-fall acceleration near Earth’s surface?</string>
+    <string name="quizq_wave_speed">How are wave speed, frequency and wavelength related?</string>
+    <string name="quizq_newton_law">F = m·a is Newton’s law number…</string>
+    <string name="quizq_deriv_sin">What is the derivative of sin x?</string>
+    <string name="quizq_int_inv">What is ∫ 1/x dx?</string>
+    <string name="quizq_pi_digits">π rounded to three decimals is…</string>
+    <string name="quizq_log_rule">log(a·b) equals…</string>
+    <string name="quizq_triangle_sum">The interior angles of a triangle add up to…</string>
+    <string name="quizq_circle_area">The area of a circle of radius r is…</string>
+    <string name="quizq_sphere_volume">The volume of a sphere of radius r is…</string>
+    <string name="quizq_pythagoras">Which relation holds in a right triangle with hypotenuse c?</string>
+    <string name="quizq_avogadro">What is the Avogadro constant?</string>
+    <string name="quizq_electronegative">Which element is the most electronegative?</string>
+    <string name="quizq_ph_water">What is the pH of pure water at 25 °C?</string>
+    <string name="quizq_noble_gas">Which of these is a noble gas?</string>
+    <string name="badge_FIRST_CORRECT">First step</string>
+    <string name="badgedesc_FIRST_CORRECT">Answer a question correctly</string>
+    <string name="badge_TEN_CORRECT">Getting good</string>
+    <string name="badgedesc_TEN_CORRECT">10 correct answers</string>
+    <string name="badge_FIFTY_CORRECT">Expert</string>
+    <string name="badgedesc_FIFTY_CORRECT">50 correct answers</string>
+    <string name="badge_RUN_5">On a roll</string>
+    <string name="badgedesc_RUN_5">5 correct in a row</string>
+    <string name="badge_RUN_10">Unstoppable</string>
+    <string name="badgedesc_RUN_10">10 correct in a row</string>
+    <string name="badge_PERFECT">Perfect quiz</string>
+    <string name="badgedesc_PERFECT">All answers right in a quiz</string>
+    <string name="badge_DAYS_3">Three days</string>
+    <string name="badgedesc_DAYS_3">Practise 3 days in a row</string>
+    <string name="badge_DAYS_7">A full week</string>
+    <string name="badgedesc_DAYS_7">Practise 7 days in a row</string>
+    <string name="badge_XP_500">Rising star</string>
+    <string name="badgedesc_XP_500">Earn 500 XP</string>
+    <string name="badge_XP_2000">Master</string>
+    <string name="badgedesc_XP_2000">Earn 2000 XP</string>
+    <string name="badge_ALL_TOPICS">All-rounder</string>
+    <string name="badgedesc_ALL_TOPICS">Answer correctly in all four topics</string>
     <string name="step_GIVEN">Given</string>
     <string name="step_PARSE">Read the expression</string>
     <string name="step_SIMPLIFY">Simplify</string>

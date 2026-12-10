@@ -371,6 +371,86 @@
     <string name="privacy_no_browser">Nenhum navegador encontrado. A Política de Privacidade está em %1$s</string>
     <string name="about_contact">Contato: %1$s</string>
     <string name="crash_recovered">Desculpe, algo deu errado na última tela. O app foi reiniciado com segurança.</string>
+    <string name="quiz_title">Questionários</string>
+    <string name="quiz_subtitle">Pratique com XP, sequências e medalhas</string>
+    <string name="quiz_choose_topic">Escolha um tema</string>
+    <string name="quiz_topic_math">Matemática</string>
+    <string name="quiz_topic_physics">Física</string>
+    <string name="quiz_topic_chemistry">Química</string>
+    <string name="quiz_topic_geometry">Geometria</string>
+    <string name="quiz_topic_mixed">Misto</string>
+    <string name="quiz_n_questions" formatted="false">%1$d perguntas</string>
+    <string name="quiz_badges">Medalhas</string>
+    <string name="quiz_local_note">O progresso fica guardado apenas neste dispositivo.</string>
+    <string name="quiz_level" formatted="false">Nível %1$d</string>
+    <string name="quiz_xp" formatted="false">%1$d XP</string>
+    <string name="quiz_to_next" formatted="false">%1$d XP para o nível %2$d</string>
+    <string name="quiz_day_streak" formatted="false">Sequência de %1$d dias</string>
+    <string name="quiz_best_run" formatted="false">Melhor sequência: %1$d</string>
+    <string name="quiz_stats" formatted="false">%1$d respondidas · acerto %2$d%%</string>
+    <string name="quiz_question_of" formatted="false">Pergunta %1$d de %2$d</string>
+    <string name="quiz_score" formatted="false">Pontos: %1$d</string>
+    <string name="quiz_correct" formatted="false">Certo! +%1$d XP</string>
+    <string name="quiz_wrong">Não exatamente — a resposta é %1$s</string>
+    <string name="quiz_next">Seguinte</string>
+    <string name="quiz_finish">Ver resultados</string>
+    <string name="quiz_result_title">Questionário concluído</string>
+    <string name="quiz_result" formatted="false">Acertou %1$d de %2$d</string>
+    <string name="quiz_gained" formatted="false">+%1$d XP neste questionário</string>
+    <string name="quiz_perfect_bonus" formatted="false">Pontuação perfeita: bónus de +%1$d XP</string>
+    <string name="quiz_new_badges">Novas medalhas</string>
+    <string name="quiz_again">Jogar de novo</string>
+    <string name="quiz_back">Voltar aos questionários</string>
+    <string name="qk_linear">Resolva em ordem a x.</string>
+    <string name="qk_quadratic">Encontre a maior raiz.</string>
+    <string name="qk_derivative">Calcule f′(%1$s).</string>
+    <string name="qk_formula">Use “%1$s” para encontrar %2$s.</string>
+    <string name="qk_molar_mass">Qual é a massa molar de %1$s?</string>
+    <string name="qk_bond_angle">Qual é o ângulo de ligação %1$s em %2$s?</string>
+    <string name="qk_shape">Qual é a forma desta molécula (%1$s)?</string>
+    <string name="qk_volume">Calcule o volume (%1$s).</string>
+    <string name="qk_pythagoras">Um triângulo retângulo tem catetos a e b. Encontre a hipotenusa c.</string>
+    <string name="quizq_unit_force">Qual é a unidade SI de força?</string>
+    <string name="quizq_unit_power">Qual é a unidade SI de potência?</string>
+    <string name="quizq_unit_resistance">Qual é a unidade da resistência elétrica?</string>
+    <string name="quizq_light_speed">A que velocidade aproximada viaja a luz no vácuo?</string>
+    <string name="quizq_earth_g">Qual é a aceleração da gravidade perto da superfície da Terra?</string>
+    <string name="quizq_wave_speed">Como se relacionam velocidade, frequência e comprimento de onda?</string>
+    <string name="quizq_newton_law">F = m·a é a lei de Newton número…</string>
+    <string name="quizq_deriv_sin">Qual é a derivada de sin x?</string>
+    <string name="quizq_int_inv">Quanto é ∫ 1/x dx?</string>
+    <string name="quizq_pi_digits">π arredondado a três casas decimais é…</string>
+    <string name="quizq_log_rule">log(a·b) é igual a…</string>
+    <string name="quizq_triangle_sum">Os ângulos internos de um triângulo somam…</string>
+    <string name="quizq_circle_area">A área de um círculo de raio r é…</string>
+    <string name="quizq_sphere_volume">O volume de uma esfera de raio r é…</string>
+    <string name="quizq_pythagoras">Que relação é válida num triângulo retângulo de hipotenusa c?</string>
+    <string name="quizq_avogadro">Qual é o valor da constante de Avogadro?</string>
+    <string name="quizq_electronegative">Qual é o elemento mais eletronegativo?</string>
+    <string name="quizq_ph_water">Qual é o pH da água pura a 25 °C?</string>
+    <string name="quizq_noble_gas">Qual destes é um gás nobre?</string>
+    <string name="badge_FIRST_CORRECT">Primeiro passo</string>
+    <string name="badgedesc_FIRST_CORRECT">Responda certo a uma pergunta</string>
+    <string name="badge_TEN_CORRECT">A melhorar</string>
+    <string name="badgedesc_TEN_CORRECT">10 respostas certas</string>
+    <string name="badge_FIFTY_CORRECT">Especialista</string>
+    <string name="badgedesc_FIFTY_CORRECT">50 respostas certas</string>
+    <string name="badge_RUN_5">Embalado</string>
+    <string name="badgedesc_RUN_5">5 certas seguidas</string>
+    <string name="badge_RUN_10">Imparável</string>
+    <string name="badgedesc_RUN_10">10 certas seguidas</string>
+    <string name="badge_PERFECT">Questionário perfeito</string>
+    <string name="badgedesc_PERFECT">Todas as respostas certas num questionário</string>
+    <string name="badge_DAYS_3">Três dias</string>
+    <string name="badgedesc_DAYS_3">Pratique 3 dias seguidos</string>
+    <string name="badge_DAYS_7">Uma semana inteira</string>
+    <string name="badgedesc_DAYS_7">Pratique 7 dias seguidos</string>
+    <string name="badge_XP_500">Estrela em ascensão</string>
+    <string name="badgedesc_XP_500">Ganhe 500 XP</string>
+    <string name="badge_XP_2000">Mestre</string>
+    <string name="badgedesc_XP_2000">Ganhe 2000 XP</string>
+    <string name="badge_ALL_TOPICS">Versátil</string>
+    <string name="badgedesc_ALL_TOPICS">Acerte nos quatro temas</string>
     <string name="step_GIVEN">Dado</string>
     <string name="step_PARSE">Lemos a expressão</string>
     <string name="step_SIMPLIFY">Simplificamos</string>
