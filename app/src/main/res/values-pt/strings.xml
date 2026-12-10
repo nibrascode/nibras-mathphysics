@@ -1424,6 +1424,12 @@
     <string name="graph_lower">Limite inferior a</string>
     <string name="graph_upper">Limite superior b</string>
     <string name="graph_area_note">Área com sinal: as partes abaixo do eixo x contam como negativas.</string>
+    <string name="conv_search">Pesquise uma unidade ou digite “5 ft to m”</string>
+    <string name="conv_use">Abrir no conversor</string>
+    <string name="conv_no_match">Nenhuma unidade correspondente</string>
+    <string name="conv_factor">Fator de conversão</string>
+    <string name="conv_exact">Exato por definição.</string>
+    <string name="conv_rounded">Envolve π ou um valor medido; calculado internamente com 34 algarismos significativos.</string>
     <string name="widget_fotd_title">Fórmula do dia</string>
     <string name="widget_fotd_desc">Uma nova fórmula de física a cada dia; toque para abrir a calculadora.</string>
     <string name="widget_calc_title">Calculadora rápida</string>

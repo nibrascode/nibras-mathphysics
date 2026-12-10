@@ -1424,6 +1424,12 @@
     <string name="graph_lower">Alt sınır a</string>
     <string name="graph_upper">Üst sınır b</string>
     <string name="graph_area_note">İşaretli alan: x ekseninin altındaki kısımlar negatif sayılır.</string>
+    <string name="conv_search">Birim arayın veya “5 ft to m” yazın</string>
+    <string name="conv_use">Dönüştürücüde aç</string>
+    <string name="conv_no_match">Eşleşen birim yok</string>
+    <string name="conv_factor">Dönüşüm katsayısı</string>
+    <string name="conv_exact">Tanım gereği tamdır.</string>
+    <string name="conv_rounded">π veya ölçülmüş bir değer içerir; içeride 34 anlamlı basamakla hesaplanır.</string>
     <string name="widget_fotd_title">Günün formülü</string>
     <string name="widget_fotd_desc">Her gün yeni bir fizik formülü; hesaplayıcıyı açmak için dokunun.</string>
     <string name="widget_calc_title">Hızlı hesap makinesi</string>

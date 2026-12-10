@@ -1424,6 +1424,12 @@
     <string name="graph_lower">Lower bound a</string>
     <string name="graph_upper">Upper bound b</string>
     <string name="graph_area_note">Signed area: parts below the x-axis count as negative.</string>
+    <string name="conv_search">Search units or type “5 ft to m”</string>
+    <string name="conv_use">Open in converter</string>
+    <string name="conv_no_match">No matching units</string>
+    <string name="conv_factor">Conversion factor</string>
+    <string name="conv_exact">Exact by definition.</string>
+    <string name="conv_rounded">Involves π or a measured value; shown to 34 significant digits internally.</string>
     <string name="widget_fotd_title">Formula of the day</string>
     <string name="widget_fotd_desc">A new physics formula every day; tap it to open the calculator.</string>
     <string name="widget_calc_title">Quick calculator</string>

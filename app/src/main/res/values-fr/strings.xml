@@ -1424,6 +1424,12 @@
     <string name="graph_lower">Borne inférieure a</string>
     <string name="graph_upper">Borne supérieure b</string>
     <string name="graph_area_note">Aire algébrique : les parties sous l\'axe des x comptent négativement.</string>
+    <string name="conv_search">Cherchez une unité ou tapez « 5 ft to m »</string>
+    <string name="conv_use">Ouvrir dans le convertisseur</string>
+    <string name="conv_no_match">Aucune unité correspondante</string>
+    <string name="conv_factor">Facteur de conversion</string>
+    <string name="conv_exact">Exact par définition.</string>
+    <string name="conv_rounded">Fait intervenir π ou une valeur mesurée ; calculé en interne avec 34 chiffres significatifs.</string>
     <string name="widget_fotd_title">Formule du jour</string>
     <string name="widget_fotd_desc">Une nouvelle formule de physique chaque jour ; touchez-la pour ouvrir le calcul.</string>
     <string name="widget_calc_title">Calculatrice rapide</string>

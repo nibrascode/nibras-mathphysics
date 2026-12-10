@@ -1424,6 +1424,12 @@
     <string name="graph_lower">Aşağı sərhəd a</string>
     <string name="graph_upper">Yuxarı sərhəd b</string>
     <string name="graph_area_note">İşarəli sahə: x oxundan aşağı hissələr mənfi sayılır.</string>
+    <string name="conv_search">Vahid axtarın və ya “5 ft to m” yazın</string>
+    <string name="conv_use">Çeviricidə aç</string>
+    <string name="conv_no_match">Uyğun vahid yoxdur</string>
+    <string name="conv_factor">Çevirmə əmsalı</string>
+    <string name="conv_exact">Tərifə görə dəqiqdir.</string>
+    <string name="conv_rounded">π və ya ölçülmüş qiymət daxildir; daxildə 34 əhəmiyyətli rəqəmlə hesablanır.</string>
     <string name="widget_fotd_title">Günün düsturu</string>
     <string name="widget_fotd_desc">Hər gün yeni fizika düsturu; kalkulyatoru açmaq üçün toxunun.</string>
     <string name="widget_calc_title">Sürətli kalkulyator</string>

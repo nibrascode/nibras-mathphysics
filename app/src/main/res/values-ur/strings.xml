@@ -1424,6 +1424,12 @@
     <string name="graph_lower">نچلی حد a</string>
     <string name="graph_upper">اوپری حد b</string>
     <string name="graph_area_note">علامتی رقبہ: x محور سے نیچے والے حصے منفی شمار ہوتے ہیں۔</string>
+    <string name="conv_search">اکائی تلاش کریں یا “5 ft to m” لکھیں</string>
+    <string name="conv_use">کنورٹر میں کھولیں</string>
+    <string name="conv_no_match">کوئی مماثل اکائی نہیں</string>
+    <string name="conv_factor">تبدیلی کا ضربی عدد</string>
+    <string name="conv_exact">تعریف کے مطابق بالکل درست۔</string>
+    <string name="conv_rounded">اس میں π یا ناپی گئی قدر شامل ہے؛ اندرونی طور پر 34 معنی خیز ہندسوں سے حساب ہوتا ہے۔</string>
     <string name="widget_fotd_title">آج کا فارمولا</string>
     <string name="widget_fotd_desc">ہر روز طبیعیات کا نیا فارمولا؛ کیلکولیٹر کھولنے کے لیے تھپتھپائیں۔</string>
     <string name="widget_calc_title">فوری کیلکولیٹر</string>

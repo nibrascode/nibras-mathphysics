@@ -1424,6 +1424,12 @@
     <string name="graph_lower">Нижний предел a</string>
     <string name="graph_upper">Верхний предел b</string>
     <string name="graph_area_note">Ориентированная площадь: части ниже оси x считаются отрицательными.</string>
+    <string name="conv_search">Найдите единицу или введите «5 ft to m»</string>
+    <string name="conv_use">Открыть в конвертере</string>
+    <string name="conv_no_match">Подходящих единиц нет</string>
+    <string name="conv_factor">Коэффициент пересчёта</string>
+    <string name="conv_exact">Точно по определению.</string>
+    <string name="conv_rounded">Содержит π или измеренную величину; внутри считается с 34 значащими цифрами.</string>
     <string name="widget_fotd_title">Формула дня</string>
     <string name="widget_fotd_desc">Каждый день новая формула физики; нажмите, чтобы открыть расчёт.</string>
     <string name="widget_calc_title">Быстрый калькулятор</string>

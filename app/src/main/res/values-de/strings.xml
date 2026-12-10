@@ -1424,6 +1424,12 @@
     <string name="graph_lower">Untere Grenze a</string>
     <string name="graph_upper">Obere Grenze b</string>
     <string name="graph_area_note">Vorzeichenbehaftete Fläche: Teile unterhalb der x-Achse zählen negativ.</string>
+    <string name="conv_search">Einheit suchen oder „5 ft to m“ eingeben</string>
+    <string name="conv_use">Im Umrechner öffnen</string>
+    <string name="conv_no_match">Keine passenden Einheiten</string>
+    <string name="conv_factor">Umrechnungsfaktor</string>
+    <string name="conv_exact">Per Definition exakt.</string>
+    <string name="conv_rounded">Enthält π oder einen Messwert; intern mit 34 signifikanten Stellen gerechnet.</string>
     <string name="widget_fotd_title">Formel des Tages</string>
     <string name="widget_fotd_desc">Jeden Tag eine neue Physikformel; antippen öffnet den Rechner.</string>
     <string name="widget_calc_title">Schnellrechner</string>

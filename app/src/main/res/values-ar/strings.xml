@@ -1424,6 +1424,12 @@
     <string name="graph_lower">الحد الأدنى a</string>
     <string name="graph_upper">الحد الأعلى b</string>
     <string name="graph_area_note">مساحة بإشارة: الأجزاء أسفل محور x تُحسب سالبة.</string>
+    <string name="conv_search">ابحث عن وحدة أو اكتب “5 ft to m”</string>
+    <string name="conv_use">افتح في المحوّل</string>
+    <string name="conv_no_match">لا توجد وحدات مطابقة</string>
+    <string name="conv_factor">معامل التحويل</string>
+    <string name="conv_exact">دقيق بحسب التعريف.</string>
+    <string name="conv_rounded">يتضمن π أو قيمة مقيسة؛ يُحسب داخليًا بـ 34 رقمًا معنويًا.</string>
     <string name="widget_fotd_title">معادلة اليوم</string>
     <string name="widget_fotd_desc">معادلة فيزيائية جديدة كل يوم؛ اضغط عليها لفتح الحاسبة.</string>
     <string name="widget_calc_title">حاسبة سريعة</string>

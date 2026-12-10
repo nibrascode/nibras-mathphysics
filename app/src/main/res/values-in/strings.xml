@@ -1424,6 +1424,12 @@
     <string name="graph_lower">Batas bawah a</string>
     <string name="graph_upper">Batas atas b</string>
     <string name="graph_area_note">Luas bertanda: bagian di bawah sumbu x dihitung negatif.</string>
+    <string name="conv_search">Cari satuan atau ketik “5 ft to m”</string>
+    <string name="conv_use">Buka di konverter</string>
+    <string name="conv_no_match">Tidak ada satuan yang cocok</string>
+    <string name="conv_factor">Faktor konversi</string>
+    <string name="conv_exact">Tepat menurut definisi.</string>
+    <string name="conv_rounded">Melibatkan π atau nilai terukur; dihitung internal dengan 34 angka penting.</string>
     <string name="widget_fotd_title">Rumus hari ini</string>
     <string name="widget_fotd_desc">Rumus fisika baru setiap hari; ketuk untuk membuka kalkulator.</string>
     <string name="widget_calc_title">Kalkulator cepat</string>
