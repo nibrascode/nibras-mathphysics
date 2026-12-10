@@ -34,7 +34,7 @@ import com.nibrascode.mathphysics.ui.common.*
 import com.nibrascode.mathphysics.ui.three.*
 import kotlin.math.*
 
-private data class SimDef(val id: String, val title: Int, val icon: ImageVector)
+private data class SimDef(val id: String, val title: Int, val icon: ImageVector, val lab: Boolean = false)
 
 private val SIMS = listOf(
     SimDef("projectile", R.string.sim_projectile, Icons.Default.SportsBaseball),
@@ -46,13 +46,20 @@ private val SIMS = listOf(
     SimDef("waves", R.string.sim_waves, Icons.Default.Waves),
     SimDef("planetary", R.string.sim_planetary, Icons.Default.Public),
     SimDef("lens", R.string.sim_lens, Icons.Default.Lens),
+    SimDef("incline_lab", R.string.sim_incline_lab, Icons.Default.Terrain, lab = true),
+    SimDef("collisions", R.string.sim_collisions, Icons.Default.SportsHockey, lab = true),
+    SimDef("heat", R.string.sim_heat, Icons.Default.Thermostat, lab = true),
 )
 
 @Composable
 fun SimsHome() {
     val env = LocalEnv.current
     ToolScaffold(stringResource(R.string.sim_title)) {
-        SIMS.forEach { s ->
+        SIMS.forEachIndexed { i, s ->
+            if (s.lab && (i == 0 || !SIMS[i - 1].lab)) {
+                SectionTitle(stringResource(R.string.lab_section))
+                Text(stringResource(R.string.lab_section_desc), style = MaterialTheme.typography.bodySmall)
+            }
             ElevatedCard(Modifier.fillMaxWidth().clickable { env.navigate("sim/${s.id}") }) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(s.icon, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(16.dp))
@@ -69,7 +76,8 @@ fun SimScreen(id: String) {
     FavoriteScreen("sim:${s.id}") { ToolScaffold(stringResource(s.title)) {
         when (s.id) {
             "projectile" -> ProjectileSim(); "free_fall" -> FreeFallSim(); "newton" -> InclineSim(); "pendulum" -> PendulumSim()
-            "spring" -> SpringSim(); "circuits" -> CircuitSim(); "waves" -> WaveSim(); "planetary" -> PlanetSim(); else -> LensSim()
+            "spring" -> SpringSim(); "circuits" -> CircuitSim(); "waves" -> WaveSim(); "planetary" -> PlanetSim()
+            "incline_lab" -> InclineLab(); "collisions" -> CollisionLab(); "heat" -> HeatLab(); else -> LensSim()
         }
     } }
 }
