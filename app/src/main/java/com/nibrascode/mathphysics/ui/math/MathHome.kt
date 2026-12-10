@@ -72,7 +72,7 @@ fun MathHome() {
 fun MathToolScreen(tool: String, initial: String?) {
     when (tool) {
         "equation" -> EquationScreen(initial)
-        "system" -> SystemScreen()
+        "system" -> SystemScreen(initial)
         "inequality" -> InequalityScreen()
         "simplify" -> SimplifyScreen(initial)
         "derivative" -> DerivativeScreen()

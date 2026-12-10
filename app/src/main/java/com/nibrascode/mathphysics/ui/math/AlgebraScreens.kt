@@ -67,11 +67,12 @@ fun EquationScreen(initial: String?) {
 }
 
 @Composable
-fun SystemScreen() {
+fun SystemScreen(initial: String? = null) {
     val env = LocalEnv.current
     val scope = rememberCoroutineScope()
-    var text by rememberSaveable { mutableStateOf("2x + y = 5\nx - y = 1") }
+    var text by rememberSaveable { mutableStateOf(initial?.replace(';', '\n') ?: "2x + y = 5\nx - y = 1") }
     var res by remember { mutableStateOf<Result<SystemResult>?>(null) }
+    LaunchedEffect(initial) { if (!initial.isNullOrBlank()) scope.compute({ Systems.solveText(text.lines(), env.settings.angle) }) { res = it } }
     ToolScaffold(stringResource(R.string.math_system)) {
         ExprField(text, { text = it }, stringResource(R.string.hint_system), singleLine = false, minLines = 3)
         SolveButton(enabled = text.isNotBlank()) { scope.compute({ Systems.solveText(text.lines(), env.settings.angle) }) { res = it } }

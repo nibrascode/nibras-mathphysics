@@ -960,4 +960,9 @@
     <string name="sci_reduced">reduced</string>
     <string name="sci_same_size">same size</string>
     <string name="sci_optics_note">Principal rays: parallel to the axis → through F; through the centre (lens) or the vertex (mirror); through F → parallel. Dashed lines are extensions to a virtual image.</string>
+    <string name="scan_lines">Recognized lines — tap the one to use</string>
+    <string name="scan_send_system">Solve as system (%1$s equations)</string>
+    <string name="scan_preview">Quick preview</string>
+    <string name="scan_camera_denied">Camera access was denied. You can still choose an image from your gallery.</string>
+    <string name="scan_check_line">This line could not be read as math — please correct it in the text above.</string>
 </resources>

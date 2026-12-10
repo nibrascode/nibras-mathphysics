@@ -960,4 +960,9 @@
     <string name="sci_reduced">küçültülmüş</string>
     <string name="sci_same_size">aynı boyda</string>
     <string name="sci_optics_note">Temel ışınlar: eksene paralel → F’den geçer; merkezden (mercek) veya tepeden (ayna); F’den geçen → paralel. Kesikli çizgiler sanal görüntüye uzantılardır.</string>
+    <string name="scan_lines">Tanınan satırlar — kullanılacak satıra dokunun</string>
+    <string name="scan_send_system">Sistem olarak çöz (%1$s denklem)</string>
+    <string name="scan_preview">Hızlı önizleme</string>
+    <string name="scan_camera_denied">Kamera erişimi reddedildi. Yine de galeriden bir görsel seçebilirsiniz.</string>
+    <string name="scan_check_line">Bu satır matematik olarak okunamadı — lütfen yukarıdaki metinde düzeltin.</string>
 </resources>

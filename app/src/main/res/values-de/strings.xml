@@ -960,4 +960,9 @@
     <string name="sci_reduced">verkleinert</string>
     <string name="sci_same_size">gleich groß</string>
     <string name="sci_optics_note">Hauptstrahlen: achsenparallel → durch F; durch die Mitte (Linse) oder den Scheitel (Spiegel); durch F → achsenparallel. Gestrichelt: Verlängerungen zu einem virtuellen Bild.</string>
+    <string name="scan_lines">Erkannte Zeilen — tippe auf die gewünschte</string>
+    <string name="scan_send_system">Als System lösen (%1$s Gleichungen)</string>
+    <string name="scan_preview">Schnellvorschau</string>
+    <string name="scan_camera_denied">Kamerazugriff wurde verweigert. Du kannst trotzdem ein Bild aus der Galerie wählen.</string>
+    <string name="scan_check_line">Diese Zeile ließ sich nicht als Mathematik lesen — bitte oben im Text korrigieren.</string>
 </resources>

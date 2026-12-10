@@ -960,4 +960,9 @@
     <string name="sci_reduced">reduzida</string>
     <string name="sci_same_size">mesmo tamanho</string>
     <string name="sci_optics_note">Raios principais: paralelo ao eixo → por F; pelo centro (lente) ou vértice (espelho); por F → paralelo. As linhas tracejadas prolongam até uma imagem virtual.</string>
+    <string name="scan_lines">Linhas reconhecidas — toque na que deseja usar</string>
+    <string name="scan_send_system">Resolver como sistema (%1$s equações)</string>
+    <string name="scan_preview">Prévia rápida</string>
+    <string name="scan_camera_denied">O acesso à câmera foi negado. Você ainda pode escolher uma imagem da galeria.</string>
+    <string name="scan_check_line">Não foi possível ler esta linha como matemática — corrija-a no texto acima.</string>
 </resources>

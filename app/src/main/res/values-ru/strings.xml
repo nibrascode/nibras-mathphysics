@@ -960,4 +960,9 @@
     <string name="sci_reduced">уменьшенное</string>
     <string name="sci_same_size">того же размера</string>
     <string name="sci_optics_note">Главные лучи: параллельный оси → через F; через центр (линза) или вершину (зеркало); через F → параллельно оси. Пунктир — продолжения к мнимому изображению.</string>
+    <string name="scan_lines">Распознанные строки — нажмите нужную</string>
+    <string name="scan_send_system">Решить как систему (уравнений: %1$s)</string>
+    <string name="scan_preview">Быстрый просмотр</string>
+    <string name="scan_camera_denied">Доступ к камере запрещён. Можно выбрать изображение из галереи.</string>
+    <string name="scan_check_line">Эту строку не удалось прочитать как формулу — исправьте её в тексте выше.</string>
 </resources>

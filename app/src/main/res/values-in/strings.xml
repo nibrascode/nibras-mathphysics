@@ -960,4 +960,9 @@
     <string name="sci_reduced">diperkecil</string>
     <string name="sci_same_size">sama besar</string>
     <string name="sci_optics_note">Sinar istimewa: sejajar sumbu → melalui F; melalui pusat (lensa) atau puncak (cermin); melalui F → sejajar. Garis putus-putus adalah perpanjangan ke bayangan maya.</string>
+    <string name="scan_lines">Baris yang dikenali — ketuk baris yang ingin dipakai</string>
+    <string name="scan_send_system">Selesaikan sebagai sistem (%1$s persamaan)</string>
+    <string name="scan_preview">Pratinjau cepat</string>
+    <string name="scan_camera_denied">Akses kamera ditolak. Anda tetap bisa memilih gambar dari galeri.</string>
+    <string name="scan_check_line">Baris ini tidak dapat dibaca sebagai matematika — perbaiki di teks di atas.</string>
 </resources>

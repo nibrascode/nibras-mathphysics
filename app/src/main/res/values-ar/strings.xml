@@ -960,4 +960,9 @@
     <string name="sci_reduced">مصغّرة</string>
     <string name="sci_same_size">بالحجم نفسه</string>
     <string name="sci_optics_note">الأشعة الرئيسية: موازٍ للمحور ← يمر بالبؤرة F؛ عبر المركز (عدسة) أو الرأس (مرآة)؛ عبر F ← موازٍ. الخطوط المتقطعة امتدادات إلى صورة تقديرية.</string>
+    <string name="scan_lines">الأسطر المتعرَّف عليها — اضغط السطر المراد استخدامه</string>
+    <string name="scan_send_system">حل كنظام (%1$s معادلات)</string>
+    <string name="scan_preview">معاينة سريعة</string>
+    <string name="scan_camera_denied">تم رفض الوصول إلى الكاميرا. ما زال بإمكانك اختيار صورة من المعرض.</string>
+    <string name="scan_check_line">تعذّرت قراءة هذا السطر كتعبير رياضي — صحّحه في النص أعلاه.</string>
 </resources>

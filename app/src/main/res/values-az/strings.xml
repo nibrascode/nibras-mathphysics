@@ -960,4 +960,9 @@
     <string name="sci_reduced">kiçildilmiş</string>
     <string name="sci_same_size">eyni ölçülü</string>
     <string name="sci_optics_note">Əsas şüalar: oxa paralel → F-dən keçir; mərkəzdən (linza) və ya təpədən (güzgü); F-dən keçən → paralel. Qırıq xətlər xəyali təsvirə uzantılardır.</string>
+    <string name="scan_lines">Tanınmış sətirlər — istifadə ediləcək sətrə toxunun</string>
+    <string name="scan_send_system">Sistem kimi həll et (%1$s tənlik)</string>
+    <string name="scan_preview">Sürətli baxış</string>
+    <string name="scan_camera_denied">Kameraya giriş rədd edildi. Qalereyadan şəkil seçə bilərsiniz.</string>
+    <string name="scan_check_line">Bu sətir riyazi ifadə kimi oxunmadı — yuxarıdakı mətndə düzəldin.</string>
 </resources>

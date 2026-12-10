@@ -960,4 +960,9 @@
     <string name="sci_reduced">reducida</string>
     <string name="sci_same_size">mismo tamaño</string>
     <string name="sci_optics_note">Rayos principales: paralelo al eje → por F; por el centro (lente) o el vértice (espejo); por F → paralelo. Las líneas discontinuas prolongan hacia una imagen virtual.</string>
+    <string name="scan_lines">Líneas reconocidas: toca la que quieras usar</string>
+    <string name="scan_send_system">Resolver como sistema (%1$s ecuaciones)</string>
+    <string name="scan_preview">Vista previa rápida</string>
+    <string name="scan_camera_denied">Se denegó el acceso a la cámara. Aún puedes elegir una imagen de la galería.</string>
+    <string name="scan_check_line">No se pudo leer esta línea como matemáticas; corrígela en el texto de arriba.</string>
 </resources>

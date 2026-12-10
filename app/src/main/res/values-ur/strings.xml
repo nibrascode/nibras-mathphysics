@@ -960,4 +960,9 @@
     <string name="sci_reduced">چھوٹا</string>
     <string name="sci_same_size">برابر سائز</string>
     <string name="sci_optics_note">بنیادی شعاعیں: محور کے متوازی → F سے؛ مرکز (عدسہ) یا راس (آئینہ) سے؛ F سے → متوازی۔ نقطہ دار لکیریں مجازی عکس تک توسیع ہیں۔</string>
+    <string name="scan_lines">پہچانی گئی سطریں — جو استعمال کرنی ہو اس پر ٹیپ کریں</string>
+    <string name="scan_send_system">نظام کے طور پر حل کریں (%1$s مساواتیں)</string>
+    <string name="scan_preview">فوری جھلک</string>
+    <string name="scan_camera_denied">کیمرے تک رسائی مسترد ہو گئی۔ آپ پھر بھی گیلری سے تصویر منتخب کر سکتے ہیں۔</string>
+    <string name="scan_check_line">یہ سطر ریاضی کے طور پر نہیں پڑھی جا سکی — اوپر کے متن میں درست کریں۔</string>
 </resources>

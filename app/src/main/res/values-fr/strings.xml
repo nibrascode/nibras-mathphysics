@@ -960,4 +960,9 @@
     <string name="sci_reduced">réduite</string>
     <string name="sci_same_size">même taille</string>
     <string name="sci_optics_note">Rayons principaux : parallèle à l’axe → par F ; par le centre (lentille) ou le sommet (miroir) ; par F → parallèle. Les pointillés prolongent vers une image virtuelle.</string>
+    <string name="scan_lines">Lignes reconnues — touchez celle à utiliser</string>
+    <string name="scan_send_system">Résoudre comme système (%1$s équations)</string>
+    <string name="scan_preview">Aperçu rapide</string>
+    <string name="scan_camera_denied">L’accès à l’appareil photo a été refusé. Vous pouvez toujours choisir une image dans la galerie.</string>
+    <string name="scan_check_line">Cette ligne n’a pas pu être lue comme des maths — corrigez-la dans le texte ci-dessus.</string>
 </resources>
