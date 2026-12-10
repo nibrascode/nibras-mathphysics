@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.nibrascode.mathphysics.engine.quiz.ExamResult
+import com.nibrascode.mathphysics.engine.quiz.Exams
 import com.nibrascode.mathphysics.engine.quiz.Gamification
 import com.nibrascode.mathphysics.engine.quiz.QuizProgress
 import kotlinx.coroutines.flow.Flow
@@ -22,4 +24,10 @@ class QuizStore(private val context: Context) {
         return out
     }
     suspend fun reset() { context.quizStore.edit { it.remove(key) } }
+
+    private val examKey = stringPreferencesKey("exam_history")
+    /** Finished exams, newest first (at most [Exams.HISTORY_MAX]). */
+    val exams: Flow<List<ExamResult>> = context.quizStore.data.map { Exams.decode(it[examKey]) }
+    suspend fun addExam(r: ExamResult) { context.quizStore.edit { it[examKey] = Exams.encode(Exams.add(Exams.decode(it[examKey]), r)) } }
+    suspend fun clearExams() { context.quizStore.edit { it.remove(examKey) } }
 }

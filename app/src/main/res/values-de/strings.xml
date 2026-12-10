@@ -1418,6 +1418,27 @@
     <string name="pane_pick_item">Wählen Sie einen Eintrag aus der Liste</string>
     <string name="theme_pure_black">Dunkles Design in reinem Schwarz</string>
     <string name="theme_pure_black_desc">Schwarze Hintergründe im dunklen Design; spart Strom auf OLED-Bildschirmen.</string>
+    <string name="exam_title">Prüfungsmodus</string>
+    <string name="exam_subtitle">Zeitgesteuerte Tests aus dem Fragenpool, mit Ergebnissen nach Thema und Verlauf.</string>
+    <string name="exam_difficulty">Schwierigkeit</string>
+    <string name="exam_easy">Leicht</string>
+    <string name="exam_medium">Mittel</string>
+    <string name="exam_hard">Schwer</string>
+    <string name="exam_questions">Fragen</string>
+    <string name="exam_minutes">Zeitlimit (Minuten)</string>
+    <string name="exam_start">Prüfung starten</string>
+    <string name="exam_history">Verlauf</string>
+    <string name="exam_no_history">Noch keine Prüfungen.</string>
+    <string name="exam_clear_history">Verlauf löschen</string>
+    <string name="exam_prev">Zurück</string>
+    <string name="exam_submit">Abgeben</string>
+    <string name="exam_submit_confirm" formatted="false">Prüfung jetzt abgeben? Unbeantwortet: %1$d.</string>
+    <string name="exam_results">Ergebnisse</string>
+    <string name="exam_time_used">Benötigte Zeit</string>
+    <string name="exam_unanswered">Unbeantwortet</string>
+    <string name="exam_timed_out">Die Zeit ist abgelaufen; die Prüfung wurde automatisch abgegeben.</string>
+    <string name="exam_by_topic">Nach Thema</string>
+    <string name="exam_review">Fehler ansehen</string>
     <string name="graph_derivative">Ableitung</string>
     <string name="graph_derivative_note">Gestrichelte Kurven zeigen f′(x) in der Farbe der jeweiligen Funktion.</string>
     <string name="graph_integral">Bestimmtes Integral</string>

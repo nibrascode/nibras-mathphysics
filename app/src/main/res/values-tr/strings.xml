@@ -1418,6 +1418,27 @@
     <string name="pane_pick_item">Listeden bir öğe seçin</string>
     <string name="theme_pure_black">Saf siyah koyu tema</string>
     <string name="theme_pure_black_desc">Koyu temada siyah arka plan; OLED ekranlarda güç tasarrufu sağlar.</string>
+    <string name="exam_title">Sınav modu</string>
+    <string name="exam_subtitle">Soru bankından süreli testler; konu bazında sonuçlar ve geçmiş.</string>
+    <string name="exam_difficulty">Zorluk</string>
+    <string name="exam_easy">Kolay</string>
+    <string name="exam_medium">Orta</string>
+    <string name="exam_hard">Zor</string>
+    <string name="exam_questions">Sorular</string>
+    <string name="exam_minutes">Süre sınırı (dakika)</string>
+    <string name="exam_start">Sınavı başlat</string>
+    <string name="exam_history">Geçmiş</string>
+    <string name="exam_no_history">Henüz sınav yok.</string>
+    <string name="exam_clear_history">Geçmişi temizle</string>
+    <string name="exam_prev">Önceki</string>
+    <string name="exam_submit">Teslim et</string>
+    <string name="exam_submit_confirm" formatted="false">Sınav şimdi teslim edilsin mi? Boş sorular: %1$d.</string>
+    <string name="exam_results">Sonuçlar</string>
+    <string name="exam_time_used">Kullanılan süre</string>
+    <string name="exam_unanswered">Boş</string>
+    <string name="exam_timed_out">Süre doldu; sınav otomatik olarak teslim edildi.</string>
+    <string name="exam_by_topic">Konuya göre</string>
+    <string name="exam_review">Hatalarınızı gözden geçirin</string>
     <string name="graph_derivative">Türev</string>
     <string name="graph_derivative_note">Kesikli eğriler her fonksiyonun renginde f′(x) gösterir.</string>
     <string name="graph_integral">Belirli integral</string>

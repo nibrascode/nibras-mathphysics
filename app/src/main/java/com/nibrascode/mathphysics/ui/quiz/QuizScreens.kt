@@ -53,6 +53,12 @@ fun QuizHome() {
     ToolScaffold(stringResource(R.string.quiz_title)) {
         Text(stringResource(R.string.quiz_subtitle), style = MaterialTheme.typography.bodyMedium)
         LevelCard(p)
+        ElevatedCard(onClick = { env.navigate("exam") }, modifier = Modifier.fillMaxWidth(), colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.Timer, null); Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f)) { Text(stringResource(R.string.exam_title), style = MaterialTheme.typography.titleMedium); Text(stringResource(R.string.exam_subtitle), style = MaterialTheme.typography.bodySmall) }
+            }
+        }
         SectionTitle(stringResource(R.string.quiz_choose_topic))
         QuizTopic.entries.forEach { t ->
             ElevatedCard(onClick = { env.navigate("quiz/${t.name}") }, modifier = Modifier.fillMaxWidth()) {
@@ -141,7 +147,7 @@ fun questionText(q: QuizQuestion): String {
 }
 
 @Composable
-private fun optionText(q: QuizQuestion, o: String): String =
+internal fun optionText(q: QuizQuestion, o: String): String =
     if (q.shapeOptions) MoleculeShape.entries.firstOrNull { it.name == o }?.let { stringResource(shapeName(it)) } ?: o else o
 
 @Composable

@@ -1418,6 +1418,27 @@
     <string name="pane_pick_item">فہرست سے کوئی آئٹم منتخب کریں</string>
     <string name="theme_pure_black">خالص سیاہ تاریک تھیم</string>
     <string name="theme_pure_black_desc">تاریک تھیم میں سیاہ پس منظر؛ OLED اسکرینوں پر توانائی بچاتا ہے۔</string>
+    <string name="exam_title">امتحانی موڈ</string>
+    <string name="exam_subtitle">سوالات کے ذخیرے سے وقت والے ٹیسٹ، موضوع وار نتائج اور تاریخچے کے ساتھ۔</string>
+    <string name="exam_difficulty">مشکل کی سطح</string>
+    <string name="exam_easy">آسان</string>
+    <string name="exam_medium">درمیانہ</string>
+    <string name="exam_hard">مشکل</string>
+    <string name="exam_questions">سوالات</string>
+    <string name="exam_minutes">وقت کی حد (منٹ)</string>
+    <string name="exam_start">امتحان شروع کریں</string>
+    <string name="exam_history">تاریخچہ</string>
+    <string name="exam_no_history">ابھی کوئی امتحان نہیں۔</string>
+    <string name="exam_clear_history">تاریخچہ صاف کریں</string>
+    <string name="exam_prev">پچھلا</string>
+    <string name="exam_submit">جمع کرائیں</string>
+    <string name="exam_submit_confirm" formatted="false">کیا امتحان ابھی جمع کرائیں؟ بغیر جواب سوالات: %1$d۔</string>
+    <string name="exam_results">نتائج</string>
+    <string name="exam_time_used">استعمال شدہ وقت</string>
+    <string name="exam_unanswered">بغیر جواب</string>
+    <string name="exam_timed_out">وقت ختم ہو گیا؛ امتحان خودبخود جمع ہو گیا۔</string>
+    <string name="exam_by_topic">موضوع وار</string>
+    <string name="exam_review">اپنی غلطیاں دیکھیں</string>
     <string name="graph_derivative">مشتق</string>
     <string name="graph_derivative_note">ٹوٹی لکیریں ہر فنکشن کے رنگ میں f′(x) دکھاتی ہیں۔</string>
     <string name="graph_integral">معین تکامل</string>

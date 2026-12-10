@@ -1418,6 +1418,27 @@
     <string name="pane_pick_item">Выберите пункт в списке</string>
     <string name="theme_pure_black">Тёмная тема с чистым чёрным</string>
     <string name="theme_pure_black_desc">Чёрный фон в тёмной теме; экономит энергию на OLED-экранах.</string>
+    <string name="exam_title">Режим экзамена</string>
+    <string name="exam_subtitle">Тесты на время из банка вопросов, с результатами по темам и историей.</string>
+    <string name="exam_difficulty">Сложность</string>
+    <string name="exam_easy">Лёгкий</string>
+    <string name="exam_medium">Средний</string>
+    <string name="exam_hard">Сложный</string>
+    <string name="exam_questions">Вопросы</string>
+    <string name="exam_minutes">Лимит времени (минуты)</string>
+    <string name="exam_start">Начать экзамен</string>
+    <string name="exam_history">История</string>
+    <string name="exam_no_history">Экзаменов пока нет.</string>
+    <string name="exam_clear_history">Очистить историю</string>
+    <string name="exam_prev">Назад</string>
+    <string name="exam_submit">Сдать</string>
+    <string name="exam_submit_confirm" formatted="false">Сдать экзамен сейчас? Без ответа: %1$d.</string>
+    <string name="exam_results">Результаты</string>
+    <string name="exam_time_used">Затрачено времени</string>
+    <string name="exam_unanswered">Без ответа</string>
+    <string name="exam_timed_out">Время вышло; экзамен сдан автоматически.</string>
+    <string name="exam_by_topic">По темам</string>
+    <string name="exam_review">Разбор ошибок</string>
     <string name="graph_derivative">Производная</string>
     <string name="graph_derivative_note">Пунктирные кривые показывают f′(x) цветом каждой функции.</string>
     <string name="graph_integral">Определённый интеграл</string>

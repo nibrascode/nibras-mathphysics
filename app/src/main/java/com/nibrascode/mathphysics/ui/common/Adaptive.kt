@@ -40,7 +40,7 @@ object Adaptive {
     /** Hub screens that list items; on two panes they stay on the left while an item opens on the right. */
     val HUBS = setOf("physics", "math", "more", "science", "sims", "three")
 
-    private val MORE_ITEMS = setOf("quiz", "tables", "converter", "scan", "favorites", "history", "settings", "about", "premium")
+    private val MORE_ITEMS = setOf("quiz", "exam", "tables", "converter", "scan", "favorites", "history", "settings", "about", "premium")
 
     /** The hub whose list leads to [route] (a concrete route or a route pattern), or null when it has none. */
     fun hubOf(route: String?): String? = when {

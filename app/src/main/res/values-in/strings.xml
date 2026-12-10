@@ -1418,6 +1418,27 @@
     <string name="pane_pick_item">Pilih item dari daftar</string>
     <string name="theme_pure_black">Tema gelap hitam pekat</string>
     <string name="theme_pure_black_desc">Latar hitam pada tema gelap; menghemat daya di layar OLED.</string>
+    <string name="exam_title">Mode ujian</string>
+    <string name="exam_subtitle">Tes berwaktu dari bank soal, dengan hasil per topik dan riwayat.</string>
+    <string name="exam_difficulty">Tingkat kesulitan</string>
+    <string name="exam_easy">Mudah</string>
+    <string name="exam_medium">Sedang</string>
+    <string name="exam_hard">Sulit</string>
+    <string name="exam_questions">Soal</string>
+    <string name="exam_minutes">Batas waktu (menit)</string>
+    <string name="exam_start">Mulai ujian</string>
+    <string name="exam_history">Riwayat</string>
+    <string name="exam_no_history">Belum ada ujian.</string>
+    <string name="exam_clear_history">Hapus riwayat</string>
+    <string name="exam_prev">Sebelumnya</string>
+    <string name="exam_submit">Kumpulkan</string>
+    <string name="exam_submit_confirm" formatted="false">Kumpulkan ujian sekarang? Soal belum dijawab: %1$d.</string>
+    <string name="exam_results">Hasil</string>
+    <string name="exam_time_used">Waktu terpakai</string>
+    <string name="exam_unanswered">Tidak dijawab</string>
+    <string name="exam_timed_out">Waktu habis; ujian dikumpulkan otomatis.</string>
+    <string name="exam_by_topic">Per topik</string>
+    <string name="exam_review">Tinjau kesalahan Anda</string>
     <string name="graph_derivative">Turunan</string>
     <string name="graph_derivative_note">Kurva putus-putus menunjukkan f′(x) dengan warna setiap fungsi.</string>
     <string name="graph_integral">Integral tentu</string>

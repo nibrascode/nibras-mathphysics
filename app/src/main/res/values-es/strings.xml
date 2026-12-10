@@ -1418,6 +1418,27 @@
     <string name="pane_pick_item">Elige un elemento de la lista</string>
     <string name="theme_pure_black">Tema oscuro negro puro</string>
     <string name="theme_pure_black_desc">Fondos negros en el tema oscuro; ahorra energía en pantallas OLED.</string>
+    <string name="exam_title">Modo examen</string>
+    <string name="exam_subtitle">Pruebas cronometradas del banco de preguntas, con resultados por tema e historial.</string>
+    <string name="exam_difficulty">Dificultad</string>
+    <string name="exam_easy">Fácil</string>
+    <string name="exam_medium">Media</string>
+    <string name="exam_hard">Difícil</string>
+    <string name="exam_questions">Preguntas</string>
+    <string name="exam_minutes">Tiempo límite (minutos)</string>
+    <string name="exam_start">Empezar examen</string>
+    <string name="exam_history">Historial</string>
+    <string name="exam_no_history">Aún no hay exámenes.</string>
+    <string name="exam_clear_history">Borrar historial</string>
+    <string name="exam_prev">Anterior</string>
+    <string name="exam_submit">Entregar</string>
+    <string name="exam_submit_confirm" formatted="false">¿Entregar el examen ahora? Preguntas sin responder: %1$d.</string>
+    <string name="exam_results">Resultados</string>
+    <string name="exam_time_used">Tiempo usado</string>
+    <string name="exam_unanswered">Sin responder</string>
+    <string name="exam_timed_out">Se acabó el tiempo; el examen se entregó automáticamente.</string>
+    <string name="exam_by_topic">Por tema</string>
+    <string name="exam_review">Revisa tus errores</string>
     <string name="graph_derivative">Derivada</string>
     <string name="graph_derivative_note">Las curvas discontinuas muestran f′(x) con el color de cada función.</string>
     <string name="graph_integral">Integral definida</string>

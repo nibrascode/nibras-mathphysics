@@ -1418,6 +1418,27 @@
     <string name="pane_pick_item">Choose an item from the list</string>
     <string name="theme_pure_black">Pure black dark theme</string>
     <string name="theme_pure_black_desc">Black backgrounds in the dark theme; saves power on OLED screens.</string>
+    <string name="exam_title">Exam mode</string>
+    <string name="exam_subtitle">Timed tests from the quiz bank, with results by topic and a history.</string>
+    <string name="exam_difficulty">Difficulty</string>
+    <string name="exam_easy">Easy</string>
+    <string name="exam_medium">Medium</string>
+    <string name="exam_hard">Hard</string>
+    <string name="exam_questions">Questions</string>
+    <string name="exam_minutes">Time limit (minutes)</string>
+    <string name="exam_start">Start exam</string>
+    <string name="exam_history">History</string>
+    <string name="exam_no_history">No exams yet.</string>
+    <string name="exam_clear_history">Clear history</string>
+    <string name="exam_prev">Previous</string>
+    <string name="exam_submit">Submit</string>
+    <string name="exam_submit_confirm" formatted="false">Submit the exam now? Unanswered questions: %1$d.</string>
+    <string name="exam_results">Results</string>
+    <string name="exam_time_used">Time used</string>
+    <string name="exam_unanswered">Unanswered</string>
+    <string name="exam_timed_out">Time ran out; the exam was submitted automatically.</string>
+    <string name="exam_by_topic">By topic</string>
+    <string name="exam_review">Review your mistakes</string>
     <string name="graph_derivative">Derivative</string>
     <string name="graph_derivative_note">Dashed curves show f′(x) in the colour of each function.</string>
     <string name="graph_integral">Definite integral</string>

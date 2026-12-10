@@ -1418,6 +1418,27 @@
     <string name="pane_pick_item">اختر عنصرًا من القائمة</string>
     <string name="theme_pure_black">سمة داكنة بالأسود الخالص</string>
     <string name="theme_pure_black_desc">خلفيات سوداء في السمة الداكنة؛ توفر الطاقة على شاشات OLED.</string>
+    <string name="exam_title">وضع الامتحان</string>
+    <string name="exam_subtitle">اختبارات موقوتة من بنك الأسئلة، مع نتائج حسب الموضوع وسجل.</string>
+    <string name="exam_difficulty">الصعوبة</string>
+    <string name="exam_easy">سهل</string>
+    <string name="exam_medium">متوسط</string>
+    <string name="exam_hard">صعب</string>
+    <string name="exam_questions">الأسئلة</string>
+    <string name="exam_minutes">المهلة (بالدقائق)</string>
+    <string name="exam_start">ابدأ الامتحان</string>
+    <string name="exam_history">السجل</string>
+    <string name="exam_no_history">لا توجد امتحانات بعد.</string>
+    <string name="exam_clear_history">مسح السجل</string>
+    <string name="exam_prev">السابق</string>
+    <string name="exam_submit">تسليم</string>
+    <string name="exam_submit_confirm" formatted="false">هل تريد تسليم الامتحان الآن؟ أسئلة دون إجابة: %1$d.</string>
+    <string name="exam_results">النتائج</string>
+    <string name="exam_time_used">الوقت المستغرق</string>
+    <string name="exam_unanswered">دون إجابة</string>
+    <string name="exam_timed_out">انتهى الوقت؛ سُلّم الامتحان تلقائيًا.</string>
+    <string name="exam_by_topic">حسب الموضوع</string>
+    <string name="exam_review">راجع أخطاءك</string>
     <string name="graph_derivative">المشتقة</string>
     <string name="graph_derivative_note">المنحنيات المتقطعة تُظهر f′(x) بلون كل دالة.</string>
     <string name="graph_integral">التكامل المحدد</string>

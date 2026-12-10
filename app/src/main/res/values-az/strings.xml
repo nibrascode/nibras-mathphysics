@@ -1418,6 +1418,27 @@
     <string name="pane_pick_item">Siyahıdan bir bənd seçin</string>
     <string name="theme_pure_black">Tam qara tünd mövzu</string>
     <string name="theme_pure_black_desc">Tünd mövzuda qara fon; OLED ekranlarda enerjiyə qənaət edir.</string>
+    <string name="exam_title">İmtahan rejimi</string>
+    <string name="exam_subtitle">Test bankından vaxtlı testlər, mövzular üzrə nəticələr və tarixçə.</string>
+    <string name="exam_difficulty">Çətinlik</string>
+    <string name="exam_easy">Asan</string>
+    <string name="exam_medium">Orta</string>
+    <string name="exam_hard">Çətin</string>
+    <string name="exam_questions">Suallar</string>
+    <string name="exam_minutes">Vaxt həddi (dəqiqə)</string>
+    <string name="exam_start">İmtahana başla</string>
+    <string name="exam_history">Tarixçə</string>
+    <string name="exam_no_history">Hələ imtahan yoxdur.</string>
+    <string name="exam_clear_history">Tarixçəni təmizlə</string>
+    <string name="exam_prev">Əvvəlki</string>
+    <string name="exam_submit">Təhvil ver</string>
+    <string name="exam_submit_confirm" formatted="false">İmtahan indi təhvil verilsin? Cavabsız suallar: %1$d.</string>
+    <string name="exam_results">Nəticələr</string>
+    <string name="exam_time_used">Sərf olunan vaxt</string>
+    <string name="exam_unanswered">Cavabsız</string>
+    <string name="exam_timed_out">Vaxt bitdi; imtahan avtomatik təhvil verildi.</string>
+    <string name="exam_by_topic">Mövzular üzrə</string>
+    <string name="exam_review">Səhvlərinizə baxın</string>
     <string name="graph_derivative">Törəmə</string>
     <string name="graph_derivative_note">Qırıq xətlər hər funksiyanın rəngində f′(x)-i göstərir.</string>
     <string name="graph_integral">Müəyyən inteqral</string>
