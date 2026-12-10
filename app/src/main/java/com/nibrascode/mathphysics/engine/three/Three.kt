@@ -28,9 +28,11 @@ data class Camera(val yaw: Double = 0.7, val pitch: Double = 0.45, val distance:
     fun toView(p: V3): V3 {
         val x1 = p.x * cy + p.y * sy
         val y1 = -p.x * sy + p.y * cy
-        // y1 points away from viewer before tilt; z is up
-        val yv = p.z * cp - y1 * sp
-        val zv = -(y1 * cp + p.z * sp)
+        // y1 points away from viewer before tilt; z is up. A positive pitch lifts the camera above the xy plane, so
+        // points with larger z come nearer and far points (larger y1) rise on screen (1.0.x had the sign flipped and
+        // showed every scene from below).
+        val yv = p.z * cp + y1 * sp
+        val zv = -(y1 * cp - p.z * sp)
         return V3(x1, yv, zv - distance)
     }
     /** Projects to normalized screen coordinates (−1..1 range for the visible square), plus depth. */

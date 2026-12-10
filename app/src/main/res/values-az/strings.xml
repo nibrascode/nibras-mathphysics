@@ -831,6 +831,11 @@
     <string name="fig_live">Şəkil (canlı yenilənir)</string>
     <string name="fig_adjust">Sürgülərlə tənzimləyin</string>
     <string name="home_tools">Alətlər</string>
+    <string name="td_fullscreen">Tam ekran</string>
+    <string name="td_fullscreen_exit">Tam ekrandan çıx</string>
+    <string name="td_auto_rotate">Avtomatik fırlanma</string>
+    <string name="td_zoom_in">Yaxınlaşdır</string>
+    <string name="td_zoom_out">Uzaqlaşdır</string>
     <string name="co_area">P₁P₂P₃ üçbucağının sahəsi</string>
     <string name="co_circle">Üç nöqtədən keçən çevrə</string>
     <string name="co_point_line">P₃-dən P₁P₂ düz xəttinə məsafə</string>
@@ -864,4 +869,7 @@
     <string name="tri_heights">Hündürlüklər hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Həll %1$d</string>
     <string name="vec_parallelogram">Paraleloqramın sahəsi ‖a × b‖</string>
+    <string name="fig_view_2d">2D</string>
+    <string name="fig_view_3d">3D</string>
+    <string name="graph_3d_note">3D görünüş: hər funksiya öz zolağında göstərilir; kölgəli divar əyri ilə x oxu arasındakı sahəni göstərir. Aralığı dəyişmək üçün böyütmə düymələrindən istifadə edin.</string>
 </resources>

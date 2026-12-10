@@ -831,6 +831,11 @@
     <string name="fig_live">الشكل (يتحدّث مباشرة)</string>
     <string name="fig_adjust">اضبط بالمنزلقات</string>
     <string name="home_tools">الأدوات</string>
+    <string name="td_fullscreen">ملء الشاشة</string>
+    <string name="td_fullscreen_exit">الخروج من ملء الشاشة</string>
+    <string name="td_auto_rotate">تدوير تلقائي</string>
+    <string name="td_zoom_in">تكبير</string>
+    <string name="td_zoom_out">تصغير</string>
     <string name="co_area">مساحة المثلث P₁P₂P₃</string>
     <string name="co_circle">الدائرة المارة بالنقاط الثلاث</string>
     <string name="co_point_line">بعد P₃ عن المستقيم P₁P₂</string>
@@ -864,4 +869,7 @@
     <string name="tri_heights">الارتفاعات hₐ، h_b، h_c</string>
     <string name="tri_solution_n" formatted="false">الحل %1$d</string>
     <string name="vec_parallelogram">مساحة متوازي الأضلاع ‖a × b‖</string>
+    <string name="fig_view_2d">ثنائي الأبعاد</string>
+    <string name="fig_view_3d">ثلاثي الأبعاد</string>
+    <string name="graph_3d_note">العرض ثلاثي الأبعاد: تظهر كل دالة في مسارها الخاص، ويُظهر الجدار المظلل المساحة بين المنحنى ومحور x. استخدم أزرار التكبير لتغيير المدى.</string>
 </resources>

@@ -831,6 +831,11 @@
     <string name="fig_live">Şekil (canlı güncellenir)</string>
     <string name="fig_adjust">Kaydırıcılarla ayarlayın</string>
     <string name="home_tools">Araçlar</string>
+    <string name="td_fullscreen">Tam ekran</string>
+    <string name="td_fullscreen_exit">Tam ekrandan çık</string>
+    <string name="td_auto_rotate">Otomatik döndür</string>
+    <string name="td_zoom_in">Yakınlaştır</string>
+    <string name="td_zoom_out">Uzaklaştır</string>
     <string name="co_area">P₁P₂P₃ üçgeninin alanı</string>
     <string name="co_circle">Üç noktadan geçen çember</string>
     <string name="co_point_line">P₃ noktasının P₁P₂ doğrusuna uzaklığı</string>
@@ -864,4 +869,7 @@
     <string name="tri_heights">Yükseklikler hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Çözüm %1$d</string>
     <string name="vec_parallelogram">Paralelkenar alanı ‖a × b‖</string>
+    <string name="fig_view_2d">2B</string>
+    <string name="fig_view_3d">3B</string>
+    <string name="graph_3d_note">3B görünüm: her fonksiyon kendi şeridinde durur; gölgeli duvar eğri ile x ekseni arasındaki alanı gösterir. Aralığı değiştirmek için yakınlaştırma düğmelerini kullanın.</string>
 </resources>

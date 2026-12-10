@@ -831,6 +831,11 @@
     <string name="fig_live">Figure (updates live)</string>
     <string name="fig_adjust">Adjust with sliders</string>
     <string name="home_tools">Tools</string>
+    <string name="td_fullscreen">Full screen</string>
+    <string name="td_fullscreen_exit">Exit full screen</string>
+    <string name="td_auto_rotate">Auto-rotate</string>
+    <string name="td_zoom_in">Zoom in</string>
+    <string name="td_zoom_out">Zoom out</string>
     <string name="co_area">Triangle area P₁P₂P₃</string>
     <string name="co_circle">Circle through the three points</string>
     <string name="co_point_line">Distance from P₃ to line P₁P₂</string>
@@ -864,4 +869,7 @@
     <string name="tri_heights">Heights hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Solution %1$d</string>
     <string name="vec_parallelogram">Parallelogram area ‖a × b‖</string>
+    <string name="fig_view_2d">2D</string>
+    <string name="fig_view_3d">3D</string>
+    <string name="graph_3d_note">3D view: each function stands on its own lane; the shaded wall shows the area between the curve and the x-axis. Use the zoom buttons to change the range.</string>
 </resources>

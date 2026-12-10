@@ -831,6 +831,11 @@
     <string name="fig_live">Figura (atualiza ao vivo)</string>
     <string name="fig_adjust">Ajuste com os controles</string>
     <string name="home_tools">Ferramentas</string>
+    <string name="td_fullscreen">Tela cheia</string>
+    <string name="td_fullscreen_exit">Sair da tela cheia</string>
+    <string name="td_auto_rotate">Rotação automática</string>
+    <string name="td_zoom_in">Aproximar</string>
+    <string name="td_zoom_out">Afastar</string>
     <string name="co_area">Área do triângulo P₁P₂P₃</string>
     <string name="co_circle">Circunferência pelos três pontos</string>
     <string name="co_point_line">Distância de P₃ à reta P₁P₂</string>
@@ -864,4 +869,7 @@
     <string name="tri_heights">Alturas hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Solução %1$d</string>
     <string name="vec_parallelogram">Área do paralelogramo ‖a × b‖</string>
+    <string name="fig_view_2d">2D</string>
+    <string name="fig_view_3d">3D</string>
+    <string name="graph_3d_note">Vista 3D: cada função fica na sua própria faixa; a parede sombreada mostra a área entre a curva e o eixo x. Use os botões de zoom para mudar o intervalo.</string>
 </resources>

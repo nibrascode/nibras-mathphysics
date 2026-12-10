@@ -831,6 +831,11 @@
     <string name="fig_live">Abbildung (live aktualisiert)</string>
     <string name="fig_adjust">Mit Schiebereglern anpassen</string>
     <string name="home_tools">Werkzeuge</string>
+    <string name="td_fullscreen">Vollbild</string>
+    <string name="td_fullscreen_exit">Vollbild beenden</string>
+    <string name="td_auto_rotate">Automatisch drehen</string>
+    <string name="td_zoom_in">Vergrößern</string>
+    <string name="td_zoom_out">Verkleinern</string>
     <string name="co_area">Fläche des Dreiecks P₁P₂P₃</string>
     <string name="co_circle">Kreis durch die drei Punkte</string>
     <string name="co_point_line">Abstand von P₃ zur Geraden P₁P₂</string>
@@ -864,4 +869,7 @@
     <string name="tri_heights">Höhen hₐ, h_b, h_c</string>
     <string name="tri_solution_n" formatted="false">Lösung %1$d</string>
     <string name="vec_parallelogram">Parallelogrammfläche ‖a × b‖</string>
+    <string name="fig_view_2d">2D</string>
+    <string name="fig_view_3d">3D</string>
+    <string name="graph_3d_note">3D-Ansicht: Jede Funktion steht auf einer eigenen Spur; die schattierte Wand zeigt die Fläche zwischen Kurve und x-Achse. Mit den Zoom-Tasten ändern Sie den Bereich.</string>
 </resources>
