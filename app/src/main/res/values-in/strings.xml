@@ -1439,6 +1439,23 @@
     <string name="exam_timed_out">Waktu habis; ujian dikumpulkan otomatis.</string>
     <string name="exam_by_topic">Per topik</string>
     <string name="exam_review">Tinjau kesalahan Anda</string>
+    <string name="flash_title">Kartu belajar</string>
+    <string name="flash_today">Jadwal hari ini</string>
+    <string name="flash_today_detail" formatted="false">%1$d diulang, %2$d baru</string>
+    <string name="flash_learned" formatted="false">Dilihat %1$d dari %2$d kartu</string>
+    <string name="flash_start">Mulai mengulang</string>
+    <string name="flash_session_done" formatted="false">Sesi selesai: %1$d jawaban.</string>
+    <string name="flash_about" formatted="false">Rumus dan konstanta dengan pengulangan berjarak (SM-2): kartu yang Anda kuasai kembali dengan jeda makin panjang; kartu yang salah kembali di sesi ini dan besok. Hingga %1$d kartu baru per hari.</string>
+    <string name="flash_kind_formula">Rumus</string>
+    <string name="flash_kind_constant">Konstanta</string>
+    <string name="flash_tap_to_show">Ingat jawabannya, lalu ketuk untuk memeriksa.</string>
+    <string name="flash_show">Tampilkan jawaban</string>
+    <string name="flash_again">Ulangi</string>
+    <string name="flash_hard">Sulit</string>
+    <string name="flash_good">Baik</string>
+    <string name="flash_easy">Mudah</string>
+    <string name="flash_again_now">sekarang</string>
+    <string name="flash_days" formatted="false">%1$d h</string>
     <string name="graph_derivative">Turunan</string>
     <string name="graph_derivative_note">Kurva putus-putus menunjukkan f′(x) dengan warna setiap fungsi.</string>
     <string name="graph_integral">Integral tentu</string>

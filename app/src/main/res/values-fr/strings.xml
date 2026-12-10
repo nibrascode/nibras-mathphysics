@@ -1439,6 +1439,23 @@
     <string name="exam_timed_out">Temps écoulé ; l\'examen a été remis automatiquement.</string>
     <string name="exam_by_topic">Par thème</string>
     <string name="exam_review">Revoir vos erreurs</string>
+    <string name="flash_title">Cartes mémoire</string>
+    <string name="flash_today">À réviser aujourd\'hui</string>
+    <string name="flash_today_detail" formatted="false">%1$d à revoir, %2$d nouvelles</string>
+    <string name="flash_learned" formatted="false">%1$d cartes vues sur %2$d</string>
+    <string name="flash_start">Commencer la révision</string>
+    <string name="flash_session_done" formatted="false">Séance terminée : %1$d réponses.</string>
+    <string name="flash_about" formatted="false">Formules et constantes en répétition espacée (SM-2) : les cartes connues reviennent à des intervalles de plus en plus longs ; les cartes ratées reviennent dans cette séance et demain. Jusqu\'à %1$d nouvelles cartes par jour.</string>
+    <string name="flash_kind_formula">Formule</string>
+    <string name="flash_kind_constant">Constante</string>
+    <string name="flash_tap_to_show">Rappelez-vous la réponse, puis touchez pour vérifier.</string>
+    <string name="flash_show">Afficher la réponse</string>
+    <string name="flash_again">À revoir</string>
+    <string name="flash_hard">Difficile</string>
+    <string name="flash_good">Bien</string>
+    <string name="flash_easy">Facile</string>
+    <string name="flash_again_now">maintenant</string>
+    <string name="flash_days" formatted="false">%1$d j</string>
     <string name="graph_derivative">Dérivée</string>
     <string name="graph_derivative_note">Les courbes en pointillés montrent f′(x) dans la couleur de chaque fonction.</string>
     <string name="graph_integral">Intégrale définie</string>

@@ -122,6 +122,7 @@ fun NibrasRoot(container: AppContainer, settings: AppSettings, openRoute: String
                     composable("science/{id}") { Screen("science/") { ScienceScreen(it.arguments?.getString("id")!!) } }
                     composable("sims") { Screen("sims") { SimsHome() } }
                     composable("quiz") { Screen("quiz") { FavoriteScreen("screen:quiz") { QuizHome() } } }
+                    composable("flashcards") { Screen("flashcards") { FavoriteScreen("screen:flashcards") { com.nibrascode.mathphysics.ui.quiz.FlashcardsScreen() } } }
                     composable("exam") { Screen("exam") { FavoriteScreen("screen:exam") { com.nibrascode.mathphysics.ui.quiz.ExamHome() } } }
                     composable("exam/run/{topic}/{diff}/{count}/{minutes}") {
                         val a = it.arguments

@@ -1439,6 +1439,23 @@
     <string name="exam_timed_out">Время вышло; экзамен сдан автоматически.</string>
     <string name="exam_by_topic">По темам</string>
     <string name="exam_review">Разбор ошибок</string>
+    <string name="flash_title">Карточки</string>
+    <string name="flash_today">На сегодня</string>
+    <string name="flash_today_detail" formatted="false">%1$d на повторение, %2$d новых</string>
+    <string name="flash_learned" formatted="false">Изучено %1$d из %2$d карточек</string>
+    <string name="flash_start">Начать повторение</string>
+    <string name="flash_session_done" formatted="false">Сеанс завершён: %1$d ответов.</string>
+    <string name="flash_about" formatted="false">Формулы и константы с интервальным повторением (SM-2): знакомые карточки возвращаются всё реже, ошибочные — ещё в этом сеансе и завтра. До %1$d новых карточек в день.</string>
+    <string name="flash_kind_formula">Формула</string>
+    <string name="flash_kind_constant">Константа</string>
+    <string name="flash_tap_to_show">Вспомните ответ и нажмите, чтобы проверить.</string>
+    <string name="flash_show">Показать ответ</string>
+    <string name="flash_again">Снова</string>
+    <string name="flash_hard">Трудно</string>
+    <string name="flash_good">Хорошо</string>
+    <string name="flash_easy">Легко</string>
+    <string name="flash_again_now">сейчас</string>
+    <string name="flash_days" formatted="false">%1$d д</string>
     <string name="graph_derivative">Производная</string>
     <string name="graph_derivative_note">Пунктирные кривые показывают f′(x) цветом каждой функции.</string>
     <string name="graph_integral">Определённый интеграл</string>

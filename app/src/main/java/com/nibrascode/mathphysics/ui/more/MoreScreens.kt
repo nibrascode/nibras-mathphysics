@@ -39,6 +39,7 @@ fun MoreScreen() {
     val items = listOfNotNull(
         MoreItem("quiz", R.string.quiz_title, Icons.Default.EmojiEvents),
         MoreItem("exam", R.string.exam_title, Icons.Default.Timer),
+        MoreItem("flashcards", R.string.flash_title, Icons.Default.Style),
         MoreItem("three", R.string.td_title, Icons.Default.ViewInAr),
         MoreItem("science", R.string.sci_title, Icons.Default.Biotech),
         MoreItem("sims", R.string.sim_title, Icons.Default.Science),

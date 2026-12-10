@@ -1439,6 +1439,23 @@
     <string name="exam_timed_out">انتهى الوقت؛ سُلّم الامتحان تلقائيًا.</string>
     <string name="exam_by_topic">حسب الموضوع</string>
     <string name="exam_review">راجع أخطاءك</string>
+    <string name="flash_title">البطاقات التعليمية</string>
+    <string name="flash_today">المستحق اليوم</string>
+    <string name="flash_today_detail" formatted="false">%1$d للمراجعة، %2$d جديدة</string>
+    <string name="flash_learned" formatted="false">شوهدت %1$d من %2$d بطاقة</string>
+    <string name="flash_start">ابدأ المراجعة</string>
+    <string name="flash_session_done" formatted="false">انتهت الجلسة: %1$d إجابة.</string>
+    <string name="flash_about" formatted="false">معادلات وثوابت بالتكرار المتباعد (SM-2): البطاقات التي تعرفها تعود بعد فترات أطول فأطول، والبطاقات الخاطئة تعود في هذه الجلسة وغدًا. حتى %1$d بطاقة جديدة يوميًا.</string>
+    <string name="flash_kind_formula">معادلة</string>
+    <string name="flash_kind_constant">ثابت</string>
+    <string name="flash_tap_to_show">تذكّر الإجابة ثم اضغط للتحقق.</string>
+    <string name="flash_show">أظهر الإجابة</string>
+    <string name="flash_again">مجددًا</string>
+    <string name="flash_hard">صعب</string>
+    <string name="flash_good">جيد</string>
+    <string name="flash_easy">سهل</string>
+    <string name="flash_again_now">الآن</string>
+    <string name="flash_days" formatted="false">%1$d ي</string>
     <string name="graph_derivative">المشتقة</string>
     <string name="graph_derivative_note">المنحنيات المتقطعة تُظهر f′(x) بلون كل دالة.</string>
     <string name="graph_integral">التكامل المحدد</string>

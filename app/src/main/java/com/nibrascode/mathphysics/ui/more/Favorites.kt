@@ -33,7 +33,7 @@ fun favoriteTitle(id: String): String? {
         "science" -> scienceTitle(key)
         "three" -> threeTitle(key)
         "sim" -> simTitle(key)
-        "screen" -> when (key) { "converter" -> R.string.conv_title; "scan" -> R.string.scan_title; "tables" -> R.string.fc_tables_title; "quiz" -> R.string.quiz_title; "exam" -> R.string.exam_title; else -> null }
+        "screen" -> when (key) { "converter" -> R.string.conv_title; "scan" -> R.string.scan_title; "tables" -> R.string.fc_tables_title; "quiz" -> R.string.quiz_title; "exam" -> R.string.exam_title; "flashcards" -> R.string.flash_title; else -> null }
         else -> null
     }
     return res?.let { stringResource(it) }

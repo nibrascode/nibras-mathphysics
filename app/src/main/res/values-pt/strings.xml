@@ -1439,6 +1439,23 @@
     <string name="exam_timed_out">O tempo acabou; o exame foi entregue automaticamente.</string>
     <string name="exam_by_topic">Por tema</string>
     <string name="exam_review">Reveja seus erros</string>
+    <string name="flash_title">Flashcards</string>
+    <string name="flash_today">Para hoje</string>
+    <string name="flash_today_detail" formatted="false">%1$d para revisar, %2$d novos</string>
+    <string name="flash_learned" formatted="false">Vistos %1$d de %2$d cartões</string>
+    <string name="flash_start">Iniciar revisão</string>
+    <string name="flash_session_done" formatted="false">Sessão concluída: %1$d respostas.</string>
+    <string name="flash_about" formatted="false">Fórmulas e constantes com repetição espaçada (SM-2): os cartões que você sabe voltam em intervalos cada vez maiores; os errados voltam nesta sessão e amanhã. Até %1$d cartões novos por dia.</string>
+    <string name="flash_kind_formula">Fórmula</string>
+    <string name="flash_kind_constant">Constante</string>
+    <string name="flash_tap_to_show">Lembre a resposta e toque para conferir.</string>
+    <string name="flash_show">Mostrar resposta</string>
+    <string name="flash_again">De novo</string>
+    <string name="flash_hard">Difícil</string>
+    <string name="flash_good">Bom</string>
+    <string name="flash_easy">Fácil</string>
+    <string name="flash_again_now">agora</string>
+    <string name="flash_days" formatted="false">%1$d d</string>
     <string name="graph_derivative">Derivada</string>
     <string name="graph_derivative_note">As curvas tracejadas mostram f′(x) na cor de cada função.</string>
     <string name="graph_integral">Integral definida</string>

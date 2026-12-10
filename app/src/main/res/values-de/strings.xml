@@ -1439,6 +1439,23 @@
     <string name="exam_timed_out">Die Zeit ist abgelaufen; die Prüfung wurde automatisch abgegeben.</string>
     <string name="exam_by_topic">Nach Thema</string>
     <string name="exam_review">Fehler ansehen</string>
+    <string name="flash_title">Karteikarten</string>
+    <string name="flash_today">Heute fällig</string>
+    <string name="flash_today_detail" formatted="false">%1$d zu wiederholen, %2$d neu</string>
+    <string name="flash_learned" formatted="false">%1$d von %2$d Karten gesehen</string>
+    <string name="flash_start">Wiederholung starten</string>
+    <string name="flash_session_done" formatted="false">Sitzung beendet: %1$d Antworten.</string>
+    <string name="flash_about" formatted="false">Formeln und Konstanten mit verteilter Wiederholung (SM-2): Bekannte Karten kommen in immer größeren Abständen wieder, falsch beantwortete noch in dieser Sitzung und morgen. Bis zu %1$d neue Karten pro Tag.</string>
+    <string name="flash_kind_formula">Formel</string>
+    <string name="flash_kind_constant">Konstante</string>
+    <string name="flash_tap_to_show">Antwort erinnern, dann zum Prüfen antippen.</string>
+    <string name="flash_show">Antwort zeigen</string>
+    <string name="flash_again">Nochmal</string>
+    <string name="flash_hard">Schwer</string>
+    <string name="flash_good">Gut</string>
+    <string name="flash_easy">Leicht</string>
+    <string name="flash_again_now">jetzt</string>
+    <string name="flash_days" formatted="false">%1$d T</string>
     <string name="graph_derivative">Ableitung</string>
     <string name="graph_derivative_note">Gestrichelte Kurven zeigen f′(x) in der Farbe der jeweiligen Funktion.</string>
     <string name="graph_integral">Bestimmtes Integral</string>

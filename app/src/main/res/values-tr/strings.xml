@@ -1439,6 +1439,23 @@
     <string name="exam_timed_out">Süre doldu; sınav otomatik olarak teslim edildi.</string>
     <string name="exam_by_topic">Konuya göre</string>
     <string name="exam_review">Hatalarınızı gözden geçirin</string>
+    <string name="flash_title">Bilgi kartları</string>
+    <string name="flash_today">Bugün tekrar</string>
+    <string name="flash_today_detail" formatted="false">%1$d tekrar, %2$d yeni</string>
+    <string name="flash_learned" formatted="false">%2$d karttan %1$d tanesi görüldü</string>
+    <string name="flash_start">Tekrara başla</string>
+    <string name="flash_session_done" formatted="false">Oturum bitti: %1$d cevap.</string>
+    <string name="flash_about" formatted="false">Aralıklı tekrarla formüller ve sabitler (SM-2): bildiğiniz kartlar giderek daha uzun aralıklarla döner; yanlış kartlar bu oturumda ve yarın tekrar gelir. Günde en fazla %1$d yeni kart.</string>
+    <string name="flash_kind_formula">Formül</string>
+    <string name="flash_kind_constant">Sabit</string>
+    <string name="flash_tap_to_show">Cevabı hatırlayın, sonra kontrol için dokunun.</string>
+    <string name="flash_show">Cevabı göster</string>
+    <string name="flash_again">Tekrar</string>
+    <string name="flash_hard">Zor</string>
+    <string name="flash_good">İyi</string>
+    <string name="flash_easy">Kolay</string>
+    <string name="flash_again_now">şimdi</string>
+    <string name="flash_days" formatted="false">%1$d g</string>
     <string name="graph_derivative">Türev</string>
     <string name="graph_derivative_note">Kesikli eğriler her fonksiyonun renginde f′(x) gösterir.</string>
     <string name="graph_integral">Belirli integral</string>

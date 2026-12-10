@@ -1439,6 +1439,23 @@
     <string name="exam_timed_out">Se acabó el tiempo; el examen se entregó automáticamente.</string>
     <string name="exam_by_topic">Por tema</string>
     <string name="exam_review">Revisa tus errores</string>
+    <string name="flash_title">Tarjetas de estudio</string>
+    <string name="flash_today">Para hoy</string>
+    <string name="flash_today_detail" formatted="false">%1$d por repasar, %2$d nuevas</string>
+    <string name="flash_learned" formatted="false">Vistas %1$d de %2$d tarjetas</string>
+    <string name="flash_start">Empezar repaso</string>
+    <string name="flash_session_done" formatted="false">Sesión terminada: %1$d respuestas.</string>
+    <string name="flash_about" formatted="false">Fórmulas y constantes con repetición espaciada (SM-2): las tarjetas que sabes vuelven cada vez más tarde; las falladas vuelven en esta sesión y mañana. Hasta %1$d tarjetas nuevas al día.</string>
+    <string name="flash_kind_formula">Fórmula</string>
+    <string name="flash_kind_constant">Constante</string>
+    <string name="flash_tap_to_show">Recuerda la respuesta y toca para comprobar.</string>
+    <string name="flash_show">Mostrar respuesta</string>
+    <string name="flash_again">Otra vez</string>
+    <string name="flash_hard">Difícil</string>
+    <string name="flash_good">Bien</string>
+    <string name="flash_easy">Fácil</string>
+    <string name="flash_again_now">ahora</string>
+    <string name="flash_days" formatted="false">%1$d d</string>
     <string name="graph_derivative">Derivada</string>
     <string name="graph_derivative_note">Las curvas discontinuas muestran f′(x) con el color de cada función.</string>
     <string name="graph_integral">Integral definida</string>

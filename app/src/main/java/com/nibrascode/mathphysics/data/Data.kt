@@ -109,5 +109,6 @@ object Premium {
 class AppContainer(context: Context) {
     val settings = SettingsRepository(context)
     val quiz = QuizStore(context)
+    val flash = FlashStore(context)
     val db: AppDatabase = Room.databaseBuilder(context, AppDatabase::class.java, "nibras.db").build()
 }
