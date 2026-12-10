@@ -1,5 +1,8 @@
 package com.nibrascode.mathphysics.ui.science
 
+import com.nibrascode.mathphysics.ui.ar.ArActivity
+import com.nibrascode.mathphysics.ui.ar.ArButton
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -99,6 +102,7 @@ fun MoleculesPanel() {
     LaunchedEffect(m.id, fill.value) { view.camera = view.camera.copy(distance = ScienceScenes.moleculeViewDistance(m, fill.value), pan = 0.0 to 0.0) }
     val scene = remember(m, fill.value) { ScienceScenes.molecule(m, fill.value) }
     Viewport3D(scene, view, height = 320.dp)
+    run { val ctx = LocalContext.current; ArButton { ArActivity.moleculeIntent(ctx, m.id) } }
     ResultCard(stringResource(moleculeName(m.id)) + " · " + m.formula, Exactness.APPROXIMATE) {
         ValueRow(stringResource(R.string.sci_shape), stringResource(shapeName(m.shape)), mono = false)
         ValueRow(stringResource(R.string.sci_molar_mass), "${env.fmt(m.molarMass)} g/mol")

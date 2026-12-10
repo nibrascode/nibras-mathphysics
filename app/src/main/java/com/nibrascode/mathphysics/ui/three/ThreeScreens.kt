@@ -1,5 +1,8 @@
 package com.nibrascode.mathphysics.ui.three
 
+import com.nibrascode.mathphysics.ui.ar.ArActivity
+import com.nibrascode.mathphysics.ui.ar.ArButton
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -113,6 +116,7 @@ fun SolidsPanel() {
     val bottom = mesh?.vertices?.filter { it.isFinite }?.minOfOrNull { it.z }
     Viewport3D(Scene(meshes = listOfNotNull(mesh?.let { SceneMesh(it, if (polyhedron) Steel else Gold, edges = polyhedron, material = if (polyhedron) Material.GLOSSY else Material.METAL, closed = true) }),
         arrows = dims, axes = 0.0, shadowZ = bottom?.let { it - 0.03 }), view)
+    if (measures.isSuccess) { val ctx = LocalContext.current; ArButton { ArActivity.solidIntent(ctx, kind, p, if (polyhedron) 0xFF5C8DD6 else 0xFFE8B23A) } }
     SectionTitle(stringResource(R.string.fig_adjust))
     kind.params.forEach { name ->
         val v = p[name]!!
