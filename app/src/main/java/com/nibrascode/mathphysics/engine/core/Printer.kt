@@ -54,6 +54,8 @@ object Printer {
     private const val P_ATOM = 5
 
     fun plain(e: Expr): String = Ctx(false).str(e)
+    /** Plain text with decimal numbers printed to [sig] significant digits (input for another solver). */
+    fun plain(e: Expr, sig: Int): String = Ctx(false, sig).str(e)
     fun pretty(e: Expr): String = Ctx(true).str(e)
 
     private val prettyNames = mapOf(
@@ -77,7 +79,7 @@ object Printer {
         return if (s.all { it.isDigit() }) s.map { sub[it - '0'] }.joinToString("") else prettyNames[s]?.let { "_$it" } ?: "_$s"
     }
 
-    private class Ctx(val pretty: Boolean) {
+    private class Ctx(val pretty: Boolean, val sig: Int = 10) {
         val minus = if (pretty) "−" else "-"
         val times = if (pretty) "·" else "*"
 
@@ -92,7 +94,7 @@ object Printer {
                 else wrap((if (r.signum < 0) minus else "") + "${r.num.abs()}/${r.den}", if (r.signum < 0) P_NEG else P_PROD, ctxPrec)
             }
             is Expr.Real -> {
-                val t = NumberFormatter.format(e.value, 10, pretty = pretty)
+                val t = NumberFormatter.format(e.value, sig, pretty = pretty)
                 wrap(t, if (e.value < 0 || t.contains('×') || t.contains('e')) P_NEG else P_ATOM, ctxPrec)
             }
             is Expr.Const -> if (pretty) prettyNames[e.name] ?: e.name else e.name

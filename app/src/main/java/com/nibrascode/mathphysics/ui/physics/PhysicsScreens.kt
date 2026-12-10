@@ -20,6 +20,7 @@ import com.nibrascode.mathphysics.engine.physics.*
 import com.nibrascode.mathphysics.engine.units.Quantity
 import com.nibrascode.mathphysics.engine.units.UnitDef
 import com.nibrascode.mathphysics.ui.common.*
+import com.nibrascode.mathphysics.ui.more.FavoritesStrip
 import com.nibrascode.mathphysics.ui.i18n.L10n
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -51,10 +52,20 @@ fun PhysicsHome() {
             if (hits.isEmpty()) Text(stringResource(R.string.label_no_results))
             hits.take(60).forEach { FormulaRow(it) }
         } else {
+            FavoritesStrip()
             ElevatedCard(Modifier.fillMaxWidth().clickable { env.navigate("sims") }) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Science, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(16.dp))
                     Text(stringResource(R.string.sim_title), style = MaterialTheme.typography.titleMedium)
+                }
+            }
+            ElevatedCard(Modifier.fillMaxWidth().clickable { env.navigate("tables") }) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.TableChart, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(16.dp))
+                    Column {
+                        Text(stringResource(R.string.fc_tables_title), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.fc_tables_subtitle), style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
             Module.entries.forEach { m ->
@@ -115,10 +126,10 @@ private class VarInput(val v: FVar) {
 fun FormulaScreen(id: String) {
     val env = LocalEnv.current
     val f = FormulaLibrary.byId[id] ?: return ToolScaffold("?") { ErrorCard(MathException(ErrorCode.INVALID_INPUT, id)) }
-    ToolScaffold(formulaName(f)) {
+    FavoriteScreen("formula:${f.id}") { ToolScaffold(formulaName(f)) {
         if (f.premium && !env.premium) { MathText(equationText(f), big = true); PremiumGate {}; return@ToolScaffold }
         FormulaBody(f)
-    }
+    } }
 }
 
 @Composable
@@ -128,6 +139,7 @@ private fun FormulaBody(f: Formula) {
     val inputs = remember(f.id) { f.vars.associate { it.symbol to VarInput(it) } }
     var targetUnit by remember(f.id, target) { mutableStateOf(initialUnit(f.variable(target).quantity)) }
     var result by remember { mutableStateOf<Result<FormulaResult>?>(null) }
+    var sig by rememberSaveable { mutableStateOf(0) }
     val known = f.vars.filter { it.symbol != target }
     val snapshot = known.map { inputs[it.symbol]!!.text to inputs[it.symbol]!!.unit.id }
     val dimOk = remember(f.id) { runCatching { FormulaSolver.checkDimensions(f); true }.getOrDefault(false) }
@@ -172,18 +184,22 @@ private fun FormulaBody(f: Formula) {
     }
 
     SectionTitle(stringResource(R.string.label_known_values))
-    known.forEach { v -> VarEditor(inputs[v.symbol]!!) }
+    known.forEach { v -> VarEditor(inputs[v.symbol]!!, f.topic) }
 
     result?.onFailure { ErrorCard(it) }?.onSuccess { r ->
         val tv = f.variable(target)
+        val fmt: (Double) -> String = { x -> if (sig == 0) env.fmt(x) else NumberFormatter.format(x, sig) }
         ResultCard(stringResource(R.string.label_result), r.answers.firstOrNull()?.exactness ?: Exactness.APPROXIMATE) {
             if (r.answers.isEmpty()) Text(stringResource(R.string.label_no_solution))
-            r.answers.forEach { a -> MathText("${symbolText(target)} = ${env.fmt(targetUnit.fromSI(a.valueSI))} ${targetUnit.symbol}", big = true) }
+            r.answers.forEach { a -> MathText("${symbolText(target)} = ${fmt(targetUnit.fromSI(a.valueSI))} ${targetUnit.symbol}", big = true) }
+            if (r.answers.size > 1 && r.steps.any { it.kind == StepKind.PERIODIC_SOLUTIONS }) Text(stringResource(R.string.fc_answers_more), style = MaterialTheme.typography.bodySmall)
             UnitPicker(tv.quantity, targetUnit) { targetUnit = it }
+            Text(stringResource(R.string.fc_sig_figs), style = MaterialTheme.typography.labelMedium)
+            ChipRow(listOf(0, 3, 4, 6, 8), sig, { n -> if (n == 0) stringResource(R.string.fc_sig_auto) else n.toString() }) { sig = it }
             r.answers.firstOrNull()?.rearranged?.let { e -> ValueRow(stringResource(R.string.label_rearranged), "${symbolText(target)} = ${Printer.pretty(e)}") }
             if (r.rejected.isNotEmpty()) ValueRow(stringResource(R.string.label_rejected), r.rejected.joinToString(", ") { env.fmt(it.first) })
-            val res = r.answers.joinToString("; ") { "${symbolText(target)} = ${env.fmt(targetUnit.fromSI(it.valueSI))} ${targetUnit.symbol}" }
-            ShareBar("formula", formulaName(f), equationText(f) + " | " + known.joinToString(", ") { "${symbolText(it.symbol)} = ${inputs[it.symbol]!!.text} ${inputs[it.symbol]!!.unit.symbol}" }, res, r.steps)
+            val res = r.answers.joinToString("; ") { "${symbolText(target)} = ${fmt(targetUnit.fromSI(it.valueSI))} ${targetUnit.symbol}" }
+            ShareBar("formula:${f.id}", formulaName(f), equationText(f) + " | " + known.joinToString(", ") { "${symbolText(it.symbol)} = ${inputs[it.symbol]!!.text} ${inputs[it.symbol]!!.unit.symbol}" }, res, r.steps)
         }
         ResultCard(stringResource(R.string.label_explanation)) {
             Text(stringResource(R.string.expl_found, symbolText(target), equationText(f)))
@@ -195,16 +211,35 @@ private fun FormulaBody(f: Formula) {
             if (r.answers.size > 1) Text(stringResource(R.string.expl_multi))
         }
         StepsCard(r.steps)
+        // the same problem in the general equation solver (numeric root finding, all branches, graph-free steps)
+        val knownSI = known.mapNotNull { v -> val inp = inputs[v.symbol]!!; parseNumber(inp.text)?.let { v.symbol to inp.unit.toSI(it) } }.toMap()
+        if (knownSI.size == known.size) {
+            val eq = remember(f.id, target, knownSI) { runCatching { FormulaTools.asEquation(f, target, knownSI) }.getOrNull() }
+            if (eq != null) {
+                OutlinedButton(onClick = { env.navigate("math/equation?q=" + android.net.Uri.encode(eq) + "&rad=true") }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Default.Functions, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.fc_solve_as_equation))
+                }
+                Text(stringResource(R.string.fc_equation_hint), style = MaterialTheme.typography.bodySmall)
+            }
+        }
     }
 }
 
 @Composable
-private fun VarEditor(inp: VarInput) {
-    val env = LocalEnv.current
+private fun VarEditor(inp: VarInput, topic: Topic) {
     val v = inp.v
+    val rows = remember(v.symbol, v.quantity, topic) { ReferenceData.forVariable(v.symbol, v.quantity, topic) }
+    var picking by remember { mutableStateOf(false) }
+    if (picking) RefPickerSheet(rows, onDismiss = { picking = false }) { r ->
+        val shown = inp.unit.fromSI(r.valueSI)
+        inp.text = NumberFormatter.format(shown, 10); inp.anchor = shown; picking = false
+    }
+    val problem = FormulaTools.check(v, parseNumber(inp.text)?.let { inp.unit.toSI(it) })
     Column {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            NumField(inp.text, { t -> inp.text = t; parseNumber(t)?.let { inp.anchor = it } }, "${symbolText(v.symbol)} — ${stringResource(L10n.quantity(v.quantity))}", Modifier.weight(1f))
+            NumField(inp.text, { t -> inp.text = t; parseNumber(t)?.let { inp.anchor = it } }, "${symbolText(v.symbol)} — ${stringResource(L10n.quantity(v.quantity))}", Modifier.weight(1f),
+                error = problem?.let { inputErrorText(it) },
+                trailing = if (rows.isNotEmpty()) ({ IconButton(onClick = { picking = true }) { Icon(Icons.Default.TableChart, stringResource(R.string.fc_insert_value)) } }) else null)
             UnitPicker(v.quantity, inp.unit) { u ->
                 // keep the physical value, convert the number shown
                 parseNumber(inp.text)?.let { x -> val nx = u.fromSI(inp.unit.toSI(x)); inp.text = NumberFormatter.format(nx, 6); inp.anchor = nx }
@@ -232,9 +267,10 @@ fun UnitPicker(q: Quantity, selected: UnitDef, onSelect: (UnitDef) -> Unit) {
     var open by remember { mutableStateOf(false) }
     if (q.units.size <= 1) { Text(selected.symbol, style = MaterialTheme.typography.bodyLarge); return }
     Box {
-        AssistChip(onClick = { open = true }, label = { Text(selected.symbol) }, trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) })
+        // the plain-number unit has no symbol: show "1" so the chip is not empty
+        AssistChip(onClick = { open = true }, label = { Text(selected.symbol.ifEmpty { "1" }) }, trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) })
         DropdownMenu(open, { open = false }) {
-            q.units.forEach { u -> DropdownMenuItem(text = { Text(u.symbol) }, onClick = { onSelect(u); open = false }) }
+            q.units.forEach { u -> DropdownMenuItem(text = { Text(u.symbol.ifEmpty { "1" }) }, onClick = { onSelect(u); open = false }) }
         }
     }
 }

@@ -1,5 +1,8 @@
 package com.nibrascode.mathphysics.ui.three
 
+import com.nibrascode.mathphysics.ui.ar.ArActivity
+import com.nibrascode.mathphysics.ui.ar.ArButton
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -56,7 +59,7 @@ fun ThreeHome() {
 @Composable
 fun ThreeScreen(id: String) {
     val tool = THREE_TOOLS.firstOrNull { it.id == id } ?: THREE_TOOLS[0]
-    ToolScaffold(stringResource(tool.title)) {
+    FavoriteScreen("three:${tool.id}") { ToolScaffold(stringResource(tool.title)) {
         val body: @Composable () -> Unit = {
             when (tool.id) {
                 "solids" -> SolidsPanel(); "vectors" -> VectorsPanel(); "forces" -> ForcesPanel(); "spring" -> Spring3DPanel()
@@ -65,13 +68,16 @@ fun ThreeScreen(id: String) {
             }
         }
         if (tool.premium) PremiumGate(body) else body()
-    }
+    } }
 }
+
+fun threeTitle(id: String): Int? = THREE_TOOLS.firstOrNull { it.id == id }?.title
 
 val Gold = Color(0xFFE8B23A)
 val Steel = Color(0xFF5C8DD6)
 val Coral = Color(0xFFE5674F)
 val Teal = Color(0xFF2BB3A3)
+val PurplePalette = listOf(Color(0xFF4A2C8F), Color(0xFF7E57C2), Color(0xFFB39DDB), Color(0xFFF48FB1), Color(0xFFFFD180))
 
 // ------------------------------------------------------------------ solids
 private val SOLID_FORMULAS = mapOf(
@@ -92,14 +98,25 @@ fun SolidsPanel() {
     var kind by rememberSaveable { mutableStateOf(SolidKind.CUBOID) }
     val values = remember { mutableStateMapOf<String, Double>() }
     val p = kind.params.associateWith { values["${kind.name}.$it"] ?: paramDefault(kind, it) }
-    val view = rememberViewState(distance = 9.0)
+    val view = rememberViewState(distance = 9.0, autoRotate = true)
     ChipRow(SolidKind.entries, kind, { k -> stringResource(L10n.solid(k)) + if (k.premium && !env.premium) " 🔒" else "" }) { kind = it }
     if (kind.premium && !env.premium) { PremiumGate {}; return }
     val measures = remember(kind, p) { attempt { Solids.measures(kind, p) } }
-    val mesh = remember(kind, p, measures.isSuccess) { if (measures.isSuccess) Solids.mesh(kind, p, 40) else null }
+    // the drawn solid glides to new slider values and pops in when another solid is picked
+    val ps = kind.params.associateWith { name -> key(kind.name, name) { if (name == "n") p[name]!! else smoothValue(p[name]!!) } }
+    val pop = popScale(kind)
+    val busy = view.busy
+    val mesh = remember(kind, ps, measures.isSuccess, busy) { if (measures.isSuccess) Solids.mesh(kind, ps, if (busy) 24 else 72).mapped { it * pop } else null }
     SectionTitle(stringResource(R.string.fig_live))
     val polyhedron = kind in setOf(SolidKind.CUBE, SolidKind.CUBOID, SolidKind.PYRAMID, SolidKind.PRISM, SolidKind.TETRAHEDRON, SolidKind.OCTAHEDRON)
-    Viewport3D(Scene(meshes = listOfNotNull(mesh?.let { SceneMesh(it, if (polyhedron) Steel else Gold, edges = polyhedron) }), axes = 0.0), view)
+    val dimColor = MaterialTheme.colorScheme.primary
+    val dims = remember(kind, ps, measures.isSuccess, dimColor, pop) {
+        if (measures.isSuccess) solidDimensions(kind, ps, dimColor).map { it.copy(from = it.from * pop, to = it.to * pop) } else emptyList()
+    }
+    val bottom = mesh?.vertices?.filter { it.isFinite }?.minOfOrNull { it.z }
+    Viewport3D(Scene(meshes = listOfNotNull(mesh?.let { SceneMesh(it, if (polyhedron) Steel else Gold, edges = polyhedron, material = if (polyhedron) Material.GLOSSY else Material.METAL, closed = true) }),
+        arrows = dims, axes = 0.0, shadowZ = bottom?.let { it - 0.03 }), view)
+    if (measures.isSuccess) { val ctx = LocalContext.current; ArButton { ArActivity.solidIntent(ctx, kind, p, if (polyhedron) 0xFF5C8DD6 else 0xFFE8B23A) } }
     SectionTitle(stringResource(R.string.fig_adjust))
     kind.params.forEach { name ->
         val v = p[name]!!
@@ -133,7 +150,7 @@ fun VectorsPanel() {
     val comps = remember { mutableStateListOf(2.0, 1.0, 1.0, -1.0, 2.0, 0.5) }
     val a = V3(comps[0], comps[1], comps[2]); val b = V3(comps[3], comps[4], comps[5])
     val c = a cross b
-    val view = rememberViewState(6.5)
+    val view = rememberViewState(6.5, autoRotate = true)
     val k = 2.2 / maxOf(a.norm, b.norm, c.norm, 1e-9)
     Viewport3D(Scene(arrows = listOf(SceneArrow(V3.ZERO, a * k, Coral, "a"), SceneArrow(V3.ZERO, b * k, Steel, "b"), SceneArrow(V3.ZERO, c * k, Gold, "a×b")), axes = 2.6), view)
     listOf("a", "b").forEachIndexed { vi, n ->
@@ -161,10 +178,10 @@ fun ForcesPanel() {
     val maxN = (valid.map { it.norm } + res.norm).maxOrNull()?.coerceAtLeast(1e-9) ?: 1.0
     val k = 2.2 / maxN
     val colors = listOf(Coral, Steel, Teal, Color(0xFF9C6ADE), Color(0xFF8D6E63), Color(0xFFEC407A))
-    val view = rememberViewState(6.5)
+    val view = rememberViewState(6.5, autoRotate = true)
     Viewport3D(Scene(
         arrows = valid.mapIndexed { i, v -> SceneArrow(V3.ZERO, v * k, colors[i % colors.size], "F${i + 1}") } + SceneArrow(V3.ZERO, res * k, Gold, "R"),
-        balls = listOf(SceneBall(V3.ZERO, 0.25, Color(0xFF90A4AE))), axes = 2.6), view)
+        balls = listOf(SceneBall(V3.ZERO, 0.25, Color(0xFF90A4AE), castShadow = false)), axes = 2.6), view)
     forces.forEachIndexed { i, f ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             ExprField(f, { forces[i] = it }, "F${i + 1} (Fx, Fy, Fz)", Modifier.weight(1f))
@@ -212,10 +229,12 @@ fun SurfacePanel() {
     ExprField(text, { text = it }, "z = f(x, y)")
     ChipRow(presets, text, { it }) { text = it }
     LabeledSlider(stringResource(R.string.td_range), range, 0.5f..10f, env.fmt(range.d())) { range = (it * 10).roundToInt() / 10f }
-    val r = remember(text, range, env.settings.angle) { attempt { val m = Plot3D.surface(text, range.d(), 36, env.settings.angle); val fit = Fit(m.vertices, false); fit.mesh(m) to fit } }
-    val view = rememberViewState(10.0)
-    r.onFailure { ErrorCard(it) }.onSuccess { (m, fit) ->
-        Viewport3D(Scene(meshes = listOf(SceneMesh(m, Teal)), axes = 2.4), view, height = 340.dp)
+    val view = rememberViewState(10.0, autoRotate = true)
+    val n = if (view.busy) 28 else 48 // coarser while a finger turns the view
+    val r = remember(text, range, env.settings.angle, n) { attempt { val m = Plot3D.surface(text, range.d(), n, env.settings.angle); val fit = Fit(m.vertices, false); fit.mesh(m).heightColored() to fit } }
+    r.onFailure { ErrorCard(it) }.onSuccess { (target, fit) ->
+        val m = rememberMorph(target)
+        Viewport3D(Scene(meshes = listOf(SceneMesh(m, Teal, material = Material.SATIN)), axes = 2.4, shadowZ = -2.0), view, height = 340.dp)
         RangeInfo(fit)
     }
 }
@@ -230,9 +249,13 @@ fun CurvePanel() {
     ExprField(xs, { xs = it }, "x(t)"); ExprField(ys, { ys = it }, "y(t)"); ExprField(zs, { zs = it }, "z(t)")
     LabeledSlider(stringResource(R.string.td_t_range) + " 0 …", t1, 1f..60f, env.fmt(t1.d())) { t1 = it.roundToInt().toFloat() }
     val r = remember(xs, ys, zs, t1) { attempt { val pts = Plot3D.parametricCurve(xs, ys, zs, 0.0, t1.d(), 800); val fit = Fit(pts, true); pts.map { fit(it) } to fit } }
-    val view = rememberViewState(10.0)
+    val view = rememberViewState(10.0, autoRotate = true)
+    val play = rememberPlaying()
+    val ph = animatedPhase(0.08, play.value)
     r.onFailure { ErrorCard(it) }.onSuccess { (pts, fit) ->
-        Viewport3D(Scene(lines = listOf(SceneLine(pts, Coral, 4f)), balls = listOfNotNull(pts.lastOrNull { it.isFinite }?.let { SceneBall(it, 0.12, Gold) }), axes = 2.4), view)
+        // a bead runs along the curve in the direction of increasing t
+        val bead = pts.getOrNull(((ph - floor(ph)) * (pts.size - 1)).toInt())?.takeIf { it.isFinite } ?: pts.lastOrNull { it.isFinite }
+        Viewport3D(Scene(lines = listOf(SceneLine(pts, Coral, 3.6f, tube = true)), balls = listOfNotNull(bead?.let { SceneBall(it, 0.12, Gold) }), axes = 2.4), view, playing = play)
         RangeInfo(fit)
     }
 }
@@ -244,10 +267,12 @@ fun ParamSurfacePanel() {
     var zs by rememberSaveable { mutableStateOf("sin(v)") }
     ExprField(xs, { xs = it }, "x(u, v)"); ExprField(ys, { ys = it }, "y(u, v)"); ExprField(zs, { zs = it }, "z(u, v)")
     Text(stringResource(R.string.td_u_range) + " 2π", style = MaterialTheme.typography.bodySmall)
-    val r = remember(xs, ys, zs) { attempt { val m = Plot3D.parametricSurface(xs, ys, zs, 0.0 to 2 * PI, 0.0 to 2 * PI, 36); val fit = Fit(m.vertices, true); fit.mesh(m) to fit } }
-    val view = rememberViewState(10.0)
-    r.onFailure { ErrorCard(it) }.onSuccess { (m, fit) ->
-        Viewport3D(Scene(meshes = listOf(SceneMesh(m, Color(0xFF9C6ADE)))), view, height = 340.dp)
+    val view = rememberViewState(10.0, autoRotate = true)
+    val n = if (view.busy) 26 else 48
+    val r = remember(xs, ys, zs, n) { attempt { val m = Plot3D.parametricSurface(xs, ys, zs, 0.0 to 2 * PI, 0.0 to 2 * PI, n); val fit = Fit(m.vertices, true); fit.mesh(m).heightColored(PurplePalette) to fit } }
+    r.onFailure { ErrorCard(it) }.onSuccess { (target, fit) ->
+        val m = rememberMorph(target)
+        Viewport3D(Scene(meshes = listOf(SceneMesh(m, Color(0xFF9C6ADE), material = Material.GLOSSY)), shadowZ = -2.3), view, height = 340.dp)
         RangeInfo(fit)
     }
 }
@@ -273,9 +298,16 @@ fun FieldPanel() {
         }
     }
     val lines = remember(charges) { Fields3D.fieldLines(charges, perCharge = 16) }
-    val view = rememberViewState(10.0)
-    Viewport3D(Scene(lines = lines.map { SceneLine(it, Gold.copy(alpha = 0.85f), 2.5f) },
-        balls = charges.map { SceneBall(it.pos, 0.12 + 0.08 * sqrt(abs(it.q)), if (it.q > 0) Coral else Steel) }), view, height = 340.dp)
+    val view = rememberViewState(10.0, autoRotate = true)
+    val play = rememberPlaying()
+    val ph = animatedPhase(0.35, play.value)
+    // little sparks flow along every line from + to −, showing the direction of the field
+    val sparks = lines.flatMapIndexed { i, l ->
+        if (l.size < 4) emptyList() else listOf(0.0, 0.5).mapNotNull { o -> val f = ph + o + i * 0.137; l.getOrNull(((f - floor(f)) * (l.size - 1)).toInt()) }
+    }
+    Viewport3D(Scene(lines = lines.map { SceneLine(it, Gold.copy(alpha = 0.8f), 2.2f) },
+        balls = charges.map { SceneBall(it.pos, 0.12 + 0.08 * sqrt(abs(it.q)), if (it.q > 0) Coral else Steel, glow = true) } +
+            sparks.map { SceneBall(it, 0.035, Gold.lighter(0.5f), castShadow = false) }), view, height = 340.dp, playing = play)
     ResultCard(stringResource(R.string.td_charges)) {
         charges.forEach { ValueRow("q = ${env.fmt(it.q)}", "(${env.fmt(it.pos.x)}, ${env.fmt(it.pos.y)}, ${env.fmt(it.pos.z)})") }
         Text(stringResource(R.string.td_field_note), style = MaterialTheme.typography.bodySmall)
@@ -290,14 +322,16 @@ fun OrbitPanel() {
     var e by rememberSaveable { mutableStateOf(0.4f) }
     var inc by rememberSaveable { mutableStateOf(30f) }
     var node by rememberSaveable { mutableStateOf(0f) }
-    val running = remember { mutableStateOf(true) }
-    val t = animatedTime(running.value)
+    val running = rememberPlaying()
     val period = a.d().pow(1.5) // years when a is in AU (Sun)
+    val frac = animatedPhase(1 / (4 * period), running.value)
     val path = remember(a, e, inc, node) { Orbit3D.points(a.d(), e.d(), Math.toRadians(inc.d()), Math.toRadians(node.d()), 0.0, 240) }
-    val planet = Orbit3D.positionAt(a.d(), e.d(), Math.toRadians(inc.d()), Math.toRadians(node.d()), 0.0, t / (4 * period))
+    fun at(f: Double) = Orbit3D.positionAt(a.d(), e.d(), Math.toRadians(inc.d()), Math.toRadians(node.d()), 0.0, f)
+    val planet = at(frac)
+    val trail = (24 downTo 0).map { at(frac - 0.006 * it) }
     val view = rememberViewState(12.0, pitch = 0.6)
-    Viewport3D(Scene(lines = listOf(SceneLine(path, Teal, 2.5f), SceneLine(listOf(V3.ZERO, planet), Color.Gray.copy(alpha = 0.5f), 1.5f)),
-        balls = listOf(SceneBall(V3.ZERO, 0.3, Color(0xFFFFA000)), SceneBall(planet, 0.14, Steel)), axes = 0.0), view, height = 320.dp)
+    Viewport3D(Scene(lines = listOf(SceneLine(path, Teal.copy(alpha = 0.85f), 2.2f), SceneLine(trail, Steel.lighter(0.45f), 6f, fade = true), SceneLine(listOf(V3.ZERO, planet), Color.White.copy(alpha = 0.3f), 1.2f)),
+        balls = listOf(SceneBall(V3.ZERO, 0.3, Color(0xFFFFB300), glow = true), SceneBall(planet, 0.14, Steel)), axes = 0.0, backdrop = Backdrop.SPACE), view, height = 320.dp, playing = running)
     PlayPause(running)
     LabeledSlider(stringResource(R.string.td_semi_major) + " (AU)", a, 0.5f..4f, env.fmt(a.d())) { a = (it * 10).roundToInt() / 10f }
     LabeledSlider(stringResource(R.string.p_eccentricity), e, 0f..0.9f, env.fmt(e.d())) { e = (it * 100).roundToInt() / 100f }
@@ -343,7 +377,7 @@ fun SphericalPendulumPanel() {
     var len by rememberSaveable { mutableStateOf(2f) }
     var th0 by rememberSaveable { mutableStateOf(40f) }
     var swirl by rememberSaveable { mutableStateOf(1.2f) }
-    val running = remember { mutableStateOf(true) }
+    val running = rememberPlaying()
     val sp = remember(len) { SphericalPendulum(len.d()) }
     var state by remember(len, th0, swirl) { mutableStateOf(doubleArrayOf(Math.toRadians(th0.d()), 0.0, 0.0, swirl / max(sin(Math.toRadians(th0.d())), 0.05))) }
     val trail = remember(len, th0, swirl) { mutableStateListOf<V3>() }
@@ -364,9 +398,10 @@ fun SphericalPendulumPanel() {
     val pos = sp.position(state)
     val view = rememberViewState(9.0, pitch = 0.25)
     Viewport3D(Scene(
-        lines = listOf(SceneLine(listOf(V3(0.0, 0.0, 0.0), pos), Color(0xFF78909C), 3f), SceneLine(trail.toList(), Teal.copy(alpha = 0.7f), 2f)),
-        balls = listOf(SceneBall(pos, 0.18, Coral), SceneBall(V3.ZERO, 0.06, Color.DarkGray)),
-        meshes = listOf(SceneMesh(Meshes.box(1.2, 1.2, 0.08).let { m -> m.copy(vertices = m.vertices.map { it + V3(0.0, 0.0, 0.04) }) }, Color(0xFF8D6E63)))), view, height = 320.dp)
+        lines = listOf(SceneLine(listOf(V3(0.0, 0.0, 0.0), pos), Color(0xFF78909C), 2.8f, tube = true), SceneLine(trail.toList(), Teal.copy(alpha = 0.85f), 3f, fade = true)),
+        balls = listOf(SceneBall(pos, 0.18, Coral), SceneBall(V3.ZERO, 0.06, Color.DarkGray, castShadow = false)),
+        meshes = listOf(SceneMesh(Meshes.box(1.2, 1.2, 0.08).let { m -> m.copy(vertices = m.vertices.map { it + V3(0.0, 0.0, 0.04) }) }, Color(0xFF8D6E63), material = Material.MATTE, closed = true, castShadow = false)),
+        floor = listOf(Scenes3D.floor(-2.4, 2.4, -2.4, 2.4, -len - 0.35, 8, 8, Color(0xFFCFD8DC), 0.5f))), view, height = 320.dp, playing = running)
     PlayPause(running)
     LabeledSlider(stringResource(R.string.p_length) + " (m)", len, 0.5f..3f, env.fmt(len.d())) { len = (it * 10).roundToInt() / 10f }
     LabeledSlider(stringResource(R.string.p_angle), th0, 5f..80f, "${th0.roundToInt()}°") { th0 = it.roundToInt().toFloat() }
@@ -387,7 +422,7 @@ fun Spring3DPanel() {
     var amp by rememberSaveable { mutableStateOf(0.4f) }
     var damping by rememberSaveable { mutableStateOf(0.2f) }
     var coils by rememberSaveable { mutableStateOf(10f) }
-    val running = remember { mutableStateOf(true) }
+    val running = rememberPlaying()
     val osc = remember(m, k, amp, damping) { SpringOscillator(m.d(), k.d(), damping.d(), amp.d(), 0.0) }
     var t0 by remember(m, k, amp, damping) { mutableDoubleStateOf(0.0) }
     val t = animatedTime(running.value) - 0.0
@@ -399,9 +434,9 @@ fun Spring3DPanel() {
     val helix = remember(coils, bottom) { Meshes.helix(0.3, 0.0, bottom + 0.3, coils.d(), 360) }
     val view = rememberViewState(9.0, pitch = 0.2)
     Viewport3D(Scene(
-        meshes = listOf(SceneMesh(Meshes.box(1.4, 1.4, 0.12).let { b -> b.copy(vertices = b.vertices.map { it + V3(0.0, 0.0, 0.06) }) }, Color(0xFF8D6E63))),
-        lines = listOf(SceneLine(helix, Color(0xFF90A4AE), 4f), SceneLine(listOf(V3(0.9, 0.0, -rest), V3(1.3, 0.0, -rest)), Color.Gray, 2f)),
-        balls = listOf(SceneBall(V3(0.0, 0.0, bottom), 0.3 * m.d().pow(1.0 / 3), Coral))).copy(), view, height = 340.dp)
+        meshes = listOf(SceneMesh(Meshes.box(1.4, 1.4, 0.12).let { b -> b.copy(vertices = b.vertices.map { it + V3(0.0, 0.0, 0.06) }) }, Color(0xFF8D6E63), material = Material.MATTE, closed = true)),
+        lines = listOf(SceneLine(helix, Color(0xFF90A4AE), 3.4f, tube = true), SceneLine(listOf(V3(0.9, 0.0, -rest), V3(1.3, 0.0, -rest)), Color.Gray, 2f)),
+        balls = listOf(SceneBall(V3(0.0, 0.0, bottom), 0.3 * m.d().pow(1.0 / 3), Coral))), view, height = 340.dp, playing = running)
     PlayPause(running)
     LabeledSlider(stringResource(R.string.p_mass) + " (kg)", m, 0.2f..5f, env.fmt(m.d())) { m = (it * 10).roundToInt() / 10f }
     LabeledSlider(stringResource(R.string.p_stiffness) + " (N/m)", k, 2f..100f, env.fmt(k.d())) { k = it.roundToInt().toFloat() }

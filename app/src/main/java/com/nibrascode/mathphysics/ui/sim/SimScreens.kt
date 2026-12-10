@@ -34,7 +34,7 @@ import com.nibrascode.mathphysics.ui.common.*
 import com.nibrascode.mathphysics.ui.three.*
 import kotlin.math.*
 
-private data class SimDef(val id: String, val title: Int, val icon: ImageVector)
+private data class SimDef(val id: String, val title: Int, val icon: ImageVector, val lab: Boolean = false)
 
 private val SIMS = listOf(
     SimDef("projectile", R.string.sim_projectile, Icons.Default.SportsBaseball),
@@ -46,13 +46,20 @@ private val SIMS = listOf(
     SimDef("waves", R.string.sim_waves, Icons.Default.Waves),
     SimDef("planetary", R.string.sim_planetary, Icons.Default.Public),
     SimDef("lens", R.string.sim_lens, Icons.Default.Lens),
+    SimDef("incline_lab", R.string.sim_incline_lab, Icons.Default.Terrain, lab = true),
+    SimDef("collisions", R.string.sim_collisions, Icons.Default.SportsHockey, lab = true),
+    SimDef("heat", R.string.sim_heat, Icons.Default.Thermostat, lab = true),
 )
 
 @Composable
 fun SimsHome() {
     val env = LocalEnv.current
     ToolScaffold(stringResource(R.string.sim_title)) {
-        SIMS.forEach { s ->
+        SIMS.forEachIndexed { i, s ->
+            if (s.lab && (i == 0 || !SIMS[i - 1].lab)) {
+                SectionTitle(stringResource(R.string.lab_section))
+                Text(stringResource(R.string.lab_section_desc), style = MaterialTheme.typography.bodySmall)
+            }
             ElevatedCard(Modifier.fillMaxWidth().clickable { env.navigate("sim/${s.id}") }) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(s.icon, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(16.dp))
@@ -66,13 +73,16 @@ fun SimsHome() {
 @Composable
 fun SimScreen(id: String) {
     val s = SIMS.firstOrNull { it.id == id } ?: SIMS[0]
-    ToolScaffold(stringResource(s.title)) {
+    FavoriteScreen("sim:${s.id}") { ToolScaffold(stringResource(s.title)) {
         when (s.id) {
             "projectile" -> ProjectileSim(); "free_fall" -> FreeFallSim(); "newton" -> InclineSim(); "pendulum" -> PendulumSim()
-            "spring" -> SpringSim(); "circuits" -> CircuitSim(); "waves" -> WaveSim(); "planetary" -> PlanetSim(); else -> LensSim()
+            "spring" -> SpringSim(); "circuits" -> CircuitSim(); "waves" -> WaveSim(); "planetary" -> PlanetSim()
+            "incline_lab" -> InclineLab(); "collisions" -> CollisionLab(); "heat" -> HeatLab(); else -> LensSim()
         }
-    }
+    } }
 }
+
+fun simTitle(id: String): Int? = SIMS.firstOrNull { it.id == id }?.title
 
 // ------------------------------------------------------------------ drawing helpers
 /** Maps world coordinates (metres, y up) to the canvas with equal scale on both axes. */
@@ -146,7 +156,7 @@ fun ProjectileSim() {
     var h0 by rememberSaveable { mutableStateOf(0f) }
     var g by rememberSaveable { mutableStateOf(9.81f) }
     var drag by rememberSaveable { mutableStateOf(0f) }
-    val running = remember { mutableStateOf(true) }
+    val running = rememberPlaying()
     val ideal = remember(v0, ang, h0, g) { Projectile(v0.d(), Math.toRadians(ang.d()), h0.d(), g.d()) }
     val real = remember(v0, ang, h0, g, drag) { Projectile(v0.d(), Math.toRadians(ang.d()), h0.d(), g.d(), drag.d()).simulate(2e-3) }
     val idealPath = remember(ideal) { val T = ideal.flightTimeExact; (0..120).map { ideal.positionExact(T * it / 120) } }
@@ -154,10 +164,26 @@ fun ProjectileSim() {
     val now = animatedTime(running.value)
     if (t0 < 0) t0 = now
     val T = real.flightTime
-    val t = ((now - t0) % (T + 1.0)).coerceAtMost(T)
+    val tc = (now - t0) % (T + 1.0)
+    val t = tc.coerceAtMost(T)
     val sample = real.samples.minByOrNull { abs(it.t - t) }
     SectionTitle(stringResource(R.string.fig_live))
-    SimCanvas {
+    val mode3d = rememberView3D()
+    ViewModeToggle(mode3d)
+    if (mode3d.value) {
+        val view = rememberViewState(5.2, yaw = 0.3, pitch = 0.35)
+        val ref = max(max(ideal.rangeExact, real.range), max(ideal.maxHeightExact, h0.d())) * 1.05 + 0.5
+        Viewport3D(
+            Scenes3D.projectile(
+                idealPath.map { it.x to it.y }, if (drag > 0) real.samples.map { it.pos.x to it.pos.y } else null,
+                sample?.let { it.pos.x to it.pos.y }, sample?.let { it.vel.x to it.vel.y }, v0.d(),
+                h0.d(), Math.toRadians(ang.d()), ideal.rangeExact,
+                ideal.vx0 * max(ideal.vy0, 0.0) / g.d(), ideal.maxHeightExact, ref,
+                trail = real.samples.filter { it.t <= t && it.t >= t - 0.22 * T }.let { tr -> tr.filterIndexed { i, _ -> i % max(1, tr.size / 14) == 0 } + listOfNotNull(sample) }.map { it.pos.x to it.pos.y },
+                impact = if (tc > T) real.range to (tc - T) / 1.0 else null,
+            ), view, height = 300.dp, playing = running,
+        )
+    } else SimCanvas {
         val xMax = max(ideal.rangeExact, real.range) * 1.08 + 1; val yMax = max(ideal.maxHeightExact, h0.d()) * 1.2 + 1
         val w = World(-xMax * 0.05, xMax, -yMax * 0.08, yMax, size.width, size.height)
         val g0 = w.p(0.0, 0.0)

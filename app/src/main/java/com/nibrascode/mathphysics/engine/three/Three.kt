@@ -28,9 +28,11 @@ data class Camera(val yaw: Double = 0.7, val pitch: Double = 0.45, val distance:
     fun toView(p: V3): V3 {
         val x1 = p.x * cy + p.y * sy
         val y1 = -p.x * sy + p.y * cy
-        // y1 points away from viewer before tilt; z is up
-        val yv = p.z * cp - y1 * sp
-        val zv = -(y1 * cp + p.z * sp)
+        // y1 points away from viewer before tilt; z is up. A positive pitch lifts the camera above the xy plane, so
+        // points with larger z come nearer and far points (larger y1) rise on screen (1.0.x had the sign flipped and
+        // showed every scene from below).
+        val yv = p.z * cp + y1 * sp
+        val zv = -(y1 * cp - p.z * sp)
         return V3(x1, yv, zv - distance)
     }
     /** Projects to normalized screen coordinates (−1..1 range for the visible square), plus depth. */
@@ -279,6 +281,19 @@ object Meshes {
         }
 
     fun curve(p: (Double) -> V3, t0: Double, t1: Double, n: Int = 400): List<V3> = (0..n).map { p(t0 + (t1 - t0) * it / n) }
+
+    /** Open cylinder (no caps) of radius [r] from [a] to [b]: used for bonds, wires and sticks. */
+    fun cylinderBetween(a: V3, b: V3, r: Double, seg: Int = 12): Mesh {
+        val d = b - a; val len = d.norm
+        if (len < 1e-12) return Mesh(emptyList(), emptyList())
+        val w = d * (1 / len)
+        val ref = if (abs(w.z) < 0.9) V3.Z else V3.X
+        val u = (w cross ref).unit(); val v = w cross u
+        val verts = ArrayList<V3>(); val faces = ArrayList<Face>()
+        for (i in 0 until seg) { val t = 2 * PI * i / seg; val o = u * (r * cos(t)) + v * (r * sin(t)); verts += a + o; verts += b + o }
+        for (i in 0 until seg) { val j = (i + 1) % seg; faces += Face(intArrayOf(2 * i, 2 * j, 2 * j + 1, 2 * i + 1)) }
+        return Mesh(verts, faces)
+    }
 
     fun helix(radius: Double, z0: Double, z1: Double, turns: Double, n: Int = 300) =
         curve({ t -> V3(radius * cos(2 * PI * turns * t), radius * sin(2 * PI * turns * t), z0 + (z1 - z0) * t) }, 0.0, 1.0, n)
