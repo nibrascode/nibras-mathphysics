@@ -1,6 +1,8 @@
 package com.nibrascode.mathphysics.ui.tools
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
@@ -32,7 +34,13 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.nibrascode.mathphysics.engine.ocr.OcrMath
+import com.nibrascode.mathphysics.engine.solve.EquationSolver
+import com.nibrascode.mathphysics.engine.solve.SolveKind
+import com.nibrascode.mathphysics.engine.core.Printer
+import com.nibrascode.mathphysics.ui.math.solutionText
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
@@ -65,11 +73,20 @@ private suspend fun recognize(bmp: Bitmap): String = suspendCancellableCoroutine
         .addOnFailureListener { cont.resumeWithException(it); client.close() }
 }
 
-/** Light clean-up of OCR output for math: unicode operators to parser syntax. */
-fun normalizeOcr(s: String): String = s.lines().map { it.trim() }.filter { it.isNotEmpty() }.joinToString("\n") { l ->
-    l.replace('×', '*').replace('·', '*').replace('÷', '/').replace('−', '-').replace('–', '-').replace("²", "^2").replace("³", "^3")
-        .replace("√(", "sqrt(").replace(Regex("√([0-9A-Za-z.]+)"), "sqrt($1)")
-}
+/** Clean-up of OCR output for math (see [OcrMath.normalize]). */
+fun normalizeOcr(s: String): String = OcrMath.normalize(s)
+
+/**
+ * The scanner uses the system camera app, so the app itself needs no CAMERA permission. If some
+ * library ever merges CAMERA into the manifest, Android requires it to be granted even for
+ * ACTION_IMAGE_CAPTURE; this detects that case so we can ask for it first.
+ */
+private fun cameraPermissionNeeded(ctx: Context): Boolean = try {
+    @Suppress("DEPRECATION")
+    val info = ctx.packageManager.getPackageInfo(ctx.packageName, PackageManager.GET_PERMISSIONS)
+    info.requestedPermissions?.contains(Manifest.permission.CAMERA) == true &&
+        ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+} catch (_: Exception) { false }
 
 @Composable
 fun ScanScreen() {
@@ -90,14 +107,25 @@ fun ScanScreen() {
     }
     val take = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) load(photoUri) }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) load(uri) }
+    val hasCamera = remember { ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
+    fun launchCamera() {
+        error = null
+        try { take.launch(photoUri) }
+        catch (_: android.content.ActivityNotFoundException) { error = res.getString(R.string.scan_no_camera) }
+        catch (_: SecurityException) { error = res.getString(R.string.scan_camera_denied) }
+    }
+    val askCamera = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) launchCamera() else error = res.getString(R.string.scan_camera_denied)
+    }
     ToolScaffold(stringResource(R.string.scan_title)) {
         Text(stringResource(R.string.scan_note), style = MaterialTheme.typography.bodySmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { try { take.launch(photoUri) } catch (_: android.content.ActivityNotFoundException) { error = res.getString(R.string.scan_no_camera) } }) {
+            Button(enabled = hasCamera, onClick = { if (cameraPermissionNeeded(ctx)) askCamera.launch(Manifest.permission.CAMERA) else launchCamera() }) {
                 Icon(Icons.Default.PhotoCamera, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.scan_take)) }
             OutlinedButton(onClick = { try { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } catch (_: android.content.ActivityNotFoundException) { error = res.getString(R.string.scan_none) } }) {
                 Icon(Icons.Default.Image, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.scan_pick)) }
         }
+        if (!hasCamera) Text(stringResource(R.string.scan_no_camera), style = MaterialTheme.typography.bodySmall)
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         bitmap?.let { bmp ->
             Text(stringResource(R.string.scan_crop_hint), style = MaterialTheme.typography.bodySmall)
@@ -126,13 +154,57 @@ fun ScanScreen() {
         }
         if (text.isNotEmpty() || bitmap != null) {
             ExprField(text, { text = it }, stringResource(R.string.scan_result), singleLine = false, minLines = 2)
-            if (text.isNotBlank()) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val first = text.lines().first { it.isNotBlank() }
-                Button(onClick = { env.navigate("math/equation?q=" + Uri.encode(first)) }) { Text(stringResource(R.string.scan_send_solver)) }
-                OutlinedButton(onClick = { env.navigate("math/simplify?q=" + Uri.encode(first)) }) { Text(stringResource(R.string.scan_send_calc)) }
+            if (text.isNotBlank()) ScanActions(text)
+        }
+    }
+}
+
+/** Lets the user pick the recognised line, previews the solution, and sends it to a solver. */
+@Composable
+private fun ScanActions(text: String) {
+    val env = LocalEnv.current
+    val analysis = remember(text) { OcrMath.analyze(text) }
+    var picked by rememberSaveable(text) { mutableIntStateOf(analysis.best.coerceAtLeast(0)) }
+    val lines = analysis.lines
+    if (lines.isEmpty()) return
+    val sel = lines[picked.coerceIn(0, lines.size - 1)]
+    if (lines.size > 1) {
+        Text(stringResource(R.string.scan_lines), style = MaterialTheme.typography.labelLarge)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            lines.forEachIndexed { i, c ->
+                FilterChip(selected = i == picked, onClick = { picked = i }, label = { Ltr { Text(c.text, maxLines = 1) } },
+                    leadingIcon = if (c.parses) { { Icon(if (c.kind == OcrMath.Kind.EQUATION) Icons.Default.Functions else Icons.Default.Calculate, null, Modifier.size(16.dp)) } } else null)
             }
         }
     }
+    if (sel.kind == OcrMath.Kind.EQUATION && sel.parses) {
+        val preview by produceState<String?>(null, sel.text) {
+            value = withContext(Dispatchers.Default) {
+                try {
+                    val r = EquationSolver.solveText(sel.text, null, EquationSolver.Options(env.settings.angle))
+                    when (r.kind) {
+                        SolveKind.SOLUTIONS -> r.solutions.take(4).joinToString(";  ") { "${Printer.prettyName(r.variable)} = " + solutionText(it, env.settings.precision) }
+                        else -> null
+                    }
+                } catch (_: Exception) { null }
+            }
+        }
+        preview?.let { p ->
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp)) {
+                    Text(stringResource(R.string.scan_preview), style = MaterialTheme.typography.labelLarge)
+                    MathText(p)
+                }
+            }
+        }
+    }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (sel.kind != OcrMath.Kind.EXPRESSION) Button(onClick = { env.navigate("math/equation?q=" + Uri.encode(sel.text)) }) { Text(stringResource(R.string.scan_send_solver)) }
+        if (analysis.system.isNotEmpty()) Button(onClick = { env.navigate("math/system?q=" + Uri.encode(analysis.system.joinToString("\n"))) }) {
+            Text(stringResource(R.string.scan_send_system, analysis.system.size.toString())) }
+        if (sel.kind != OcrMath.Kind.EQUATION) OutlinedButton(onClick = { env.navigate("math/simplify?q=" + Uri.encode(sel.text)) }) { Text(stringResource(R.string.scan_send_calc)) }
+    }
+    if (!sel.parses) Text(stringResource(R.string.scan_check_line), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
 }
 
 @Composable

@@ -22,6 +22,7 @@ import com.nibrascode.mathphysics.data.AppSettings
 import com.nibrascode.mathphysics.ui.calc.CalculatorScreen
 import com.nibrascode.mathphysics.ui.common.AppEnv
 import com.nibrascode.mathphysics.ui.common.LocalEnv
+import com.nibrascode.mathphysics.ui.common.FavoriteScreen
 import com.nibrascode.mathphysics.ui.tools.ConverterScreen
 import com.nibrascode.mathphysics.ui.graph.GraphScreen
 import com.nibrascode.mathphysics.ui.math.MathHome
@@ -29,8 +30,11 @@ import com.nibrascode.mathphysics.ui.math.MathToolScreen
 import com.nibrascode.mathphysics.ui.more.*
 import com.nibrascode.mathphysics.ui.physics.FormulaScreen
 import com.nibrascode.mathphysics.ui.physics.PhysicsHome
+import com.nibrascode.mathphysics.ui.physics.ReferenceTablesScreen
 import com.nibrascode.mathphysics.ui.physics.TopicScreen
 import com.nibrascode.mathphysics.ui.tools.ScanScreen
+import com.nibrascode.mathphysics.ui.science.ScienceHome
+import com.nibrascode.mathphysics.ui.science.ScienceScreen
 import com.nibrascode.mathphysics.ui.sim.SimScreen
 import com.nibrascode.mathphysics.ui.sim.SimsHome
 import com.nibrascode.mathphysics.ui.three.ThreeHome
@@ -70,8 +74,10 @@ fun NibrasRoot(container: AppContainer, settings: AppSettings) {
                 NavHost(nav, startDestination = "calc", modifier = Modifier.padding(pad)) {
                     composable("calc") { CalculatorScreen() }
                     composable("math") { MathHome() }
-                    composable("math/{tool}?q={q}", arguments = listOf(navArgument("q") { type = NavType.StringType; nullable = true; defaultValue = null })) {
-                        MathToolScreen(it.arguments?.getString("tool") ?: "equation", it.arguments?.getString("q"))
+                    composable("math/{tool}?q={q}&rad={rad}", arguments = listOf(
+                        navArgument("q") { type = NavType.StringType; nullable = true; defaultValue = null },
+                        navArgument("rad") { type = NavType.BoolType; defaultValue = false })) {
+                        MathToolScreen(it.arguments?.getString("tool") ?: "equation", it.arguments?.getString("q"), it.arguments?.getBoolean("rad") ?: false)
                     }
                     composable("physics") { PhysicsHome() }
                     composable("topic/{topic}") { TopicScreen(it.arguments?.getString("topic")!!) }
@@ -80,10 +86,14 @@ fun NibrasRoot(container: AppContainer, settings: AppSettings) {
                     composable("more") { MoreScreen() }
                     composable("three") { ThreeHome() }
                     composable("three/{id}") { ThreeScreen(it.arguments?.getString("id")!!) }
+                    composable("science") { ScienceHome() }
+                    composable("science/{id}") { ScienceScreen(it.arguments?.getString("id")!!) }
                     composable("sims") { SimsHome() }
+                    composable("tables") { FavoriteScreen("screen:tables") { ReferenceTablesScreen() } }
                     composable("sim/{id}") { SimScreen(it.arguments?.getString("id")!!) }
-                    composable("converter") { ConverterScreen() }
-                    composable("scan") { ScanScreen() }
+                    composable("converter") { FavoriteScreen("screen:converter") { ConverterScreen() } }
+                    composable("scan") { FavoriteScreen("screen:scan") { ScanScreen() } }
+                    composable("favorites") { FavoritesScreen() }
                     composable("history") { HistoryScreen() }
                     composable("settings") { SettingsScreen() }
                     composable("premium") { PremiumScreen() }
