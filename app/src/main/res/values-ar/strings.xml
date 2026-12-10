@@ -1466,6 +1466,13 @@
     <string name="mat_rows">الصفوف</string>
     <string name="mat_cols">الأعمدة</string>
     <string name="mat_grid_hint">حتى 6 × 6. تقبل الخلايا الكسور والتعابير مثل 2/3 أو sqrt(2)؛ وتبقى النتائج دقيقة متى أمكن.</string>
+    <string name="export_chip">تصدير</string>
+    <string name="export_title">مشاركة كصورة أو PDF</string>
+    <string name="export_format">الصيغة</string>
+    <string name="export_png">صورة (PNG)</string>
+    <string name="export_pdf">مستند (PDF)</string>
+    <string name="export_look">المظهر</string>
+    <string name="export_formula">مشاركة المعادلة</string>
     <string name="conv_search">ابحث عن وحدة أو اكتب “5 ft to m”</string>
     <string name="conv_use">افتح في المحوّل</string>
     <string name="conv_no_match">لا توجد وحدات مطابقة</string>

@@ -1466,6 +1466,13 @@
     <string name="mat_rows">قطاریں</string>
     <string name="mat_cols">کالم</string>
     <string name="mat_grid_hint">زیادہ سے زیادہ 6 × 6۔ خانوں میں 2/3 یا sqrt(2) جیسے کسر اور اظہار لکھے جا سکتے ہیں؛ جہاں ممکن ہو نتائج بالکل درست رہتے ہیں۔</string>
+    <string name="export_chip">برآمد</string>
+    <string name="export_title">تصویر یا PDF کے طور پر شیئر کریں</string>
+    <string name="export_format">فارمیٹ</string>
+    <string name="export_png">تصویر (PNG)</string>
+    <string name="export_pdf">دستاویز (PDF)</string>
+    <string name="export_look">انداز</string>
+    <string name="export_formula">فارمولا شیئر کریں</string>
     <string name="conv_search">اکائی تلاش کریں یا “5 ft to m” لکھیں</string>
     <string name="conv_use">کنورٹر میں کھولیں</string>
     <string name="conv_no_match">کوئی مماثل اکائی نہیں</string>

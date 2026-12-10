@@ -33,8 +33,8 @@ import com.nibrascode.mathphysics.data.AppSettings
 import com.nibrascode.mathphysics.data.HistoryEntry
 import com.nibrascode.mathphysics.data.Premium
 import com.nibrascode.mathphysics.engine.core.*
+import com.nibrascode.mathphysics.engine.export.ExportDoc
 import com.nibrascode.mathphysics.ui.i18n.L10n
-import com.nibrascode.mathphysics.util.PdfExporter
 import kotlinx.coroutines.launch
 
 /** App-wide services available to every screen. */
@@ -242,7 +242,6 @@ fun LabeledSlider(label: String, value: Float, range: ClosedFloatingPointRange<F
 fun ShareBar(tool: String, title: String, input: String, result: String, steps: List<Step> = emptyList()) {
     val ctx = LocalContext.current
     val env = LocalEnv.current
-    val scope = rememberCoroutineScope()
     LaunchedEffect(tool, input, result) {
         if (result.isNotBlank()) {
             val dao = env.container.db.history()
@@ -255,16 +254,12 @@ fun ShareBar(tool: String, title: String, input: String, result: String, steps: 
         }
     }
     val full = { "$title\n$input\n= $result" + if (steps.isNotEmpty()) "\n\n" + Txt.stepsText(ctx, steps) else "" }
+    var export by remember { mutableStateOf(false) }
+    if (export) ExportDialog({ ExportDoc(title, input, result, steps.map { Txt.step(ctx, it) to it.math }) }) { export = false }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         AssistChip(onClick = { copy(ctx, full()) }, label = { Text(stringResource(R.string.action_copy)) }, leadingIcon = { Icon(Icons.Default.ContentCopy, null, Modifier.size(18.dp)) })
         AssistChip(onClick = { shareText(ctx, full()) }, label = { Text(stringResource(R.string.action_share)) }, leadingIcon = { Icon(Icons.Default.Share, null, Modifier.size(18.dp)) })
-        AssistChip(onClick = {
-            if (!env.premium) { Toast.makeText(ctx, R.string.premium_locked, Toast.LENGTH_SHORT).show(); env.navigate("premium") }
-            else scope.launch {
-                try { PdfExporter.exportAndShare(ctx, title, input, result, steps) }
-                catch (_: Exception) { Toast.makeText(ctx, R.string.err_INVALID_INPUT, Toast.LENGTH_SHORT).show() }
-            }
-        }, label = { Text("PDF") }, leadingIcon = { Icon(Icons.Default.PictureAsPdf, null, Modifier.size(18.dp)) })
+        AssistChip(onClick = { export = true }, label = { Text(stringResource(R.string.export_chip)) }, leadingIcon = { Icon(Icons.Default.Image, null, Modifier.size(18.dp)) })
     }
 }
 

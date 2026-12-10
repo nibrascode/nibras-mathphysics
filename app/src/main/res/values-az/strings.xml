@@ -1466,6 +1466,13 @@
     <string name="mat_rows">Sətirlər</string>
     <string name="mat_cols">Sütunlar</string>
     <string name="mat_grid_hint">6 × 6-ya qədər. Xanalara 2/3 və ya sqrt(2) kimi kəsr və ifadələr yazmaq olar; nəticələr mümkün olduqda dəqiq qalır.</string>
+    <string name="export_chip">İxrac</string>
+    <string name="export_title">Şəkil və ya PDF kimi paylaş</string>
+    <string name="export_format">Format</string>
+    <string name="export_png">Şəkil (PNG)</string>
+    <string name="export_pdf">Sənəd (PDF)</string>
+    <string name="export_look">Görünüş</string>
+    <string name="export_formula">Düsturu paylaş</string>
     <string name="conv_search">Vahid axtarın və ya “5 ft to m” yazın</string>
     <string name="conv_use">Çeviricidə aç</string>
     <string name="conv_no_match">Uyğun vahid yoxdur</string>

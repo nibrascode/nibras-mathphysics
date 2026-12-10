@@ -1466,6 +1466,13 @@
     <string name="mat_rows">Satırlar</string>
     <string name="mat_cols">Sütunlar</string>
     <string name="mat_grid_hint">6 × 6\'ya kadar. Hücreler 2/3 veya sqrt(2) gibi kesir ve ifadeleri kabul eder; sonuçlar mümkün olduğunda tam kalır.</string>
+    <string name="export_chip">Dışa aktar</string>
+    <string name="export_title">Görsel veya PDF olarak paylaş</string>
+    <string name="export_format">Biçim</string>
+    <string name="export_png">Görsel (PNG)</string>
+    <string name="export_pdf">Belge (PDF)</string>
+    <string name="export_look">Görünüm</string>
+    <string name="export_formula">Formülü paylaş</string>
     <string name="conv_search">Birim arayın veya “5 ft to m” yazın</string>
     <string name="conv_use">Dönüştürücüde aç</string>
     <string name="conv_no_match">Eşleşen birim yok</string>

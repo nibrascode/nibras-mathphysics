@@ -126,7 +126,13 @@ private class VarInput(val v: FVar) {
 fun FormulaScreen(id: String) {
     val env = LocalEnv.current
     val f = FormulaLibrary.byId[id] ?: return ToolScaffold("?") { ErrorCard(MathException(ErrorCode.INVALID_INPUT, id)) }
-    FavoriteScreen("formula:${f.id}") { ToolScaffold(formulaName(f)) {
+    var export by remember { mutableStateOf(false) }
+    val name = formulaName(f)
+    val legend = f.vars.map { v -> "${symbolText(v.symbol)} — ${stringResource(L10n.quantity(v.quantity))} [${v.quantity.siUnit.symbol.ifEmpty { "1" }}]" }
+    if (export) com.nibrascode.mathphysics.ui.common.ExportDialog({ com.nibrascode.mathphysics.engine.export.ExportDoc(name, equationText(f), "", legend.map { it to "" }) }) { export = false }
+    FavoriteScreen("formula:${f.id}") { ToolScaffold(name, actions = {
+        if (!f.premium || env.premium) IconButton(onClick = { export = true }) { Icon(Icons.Default.Share, stringResource(R.string.export_formula)) }
+    }) {
         if (f.premium && !env.premium) { MathText(equationText(f), big = true); PremiumGate {}; return@ToolScaffold }
         FormulaBody(f)
     } }

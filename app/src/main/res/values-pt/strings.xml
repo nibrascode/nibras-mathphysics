@@ -1466,6 +1466,13 @@
     <string name="mat_rows">Linhas</string>
     <string name="mat_cols">Colunas</string>
     <string name="mat_grid_hint">Até 6 × 6. As células aceitam frações e expressões como 2/3 ou sqrt(2); os resultados ficam exatos quando possível.</string>
+    <string name="export_chip">Exportar</string>
+    <string name="export_title">Compartilhar como imagem ou PDF</string>
+    <string name="export_format">Formato</string>
+    <string name="export_png">Imagem (PNG)</string>
+    <string name="export_pdf">Documento (PDF)</string>
+    <string name="export_look">Aparência</string>
+    <string name="export_formula">Compartilhar fórmula</string>
     <string name="conv_search">Pesquise uma unidade ou digite “5 ft to m”</string>
     <string name="conv_use">Abrir no conversor</string>
     <string name="conv_no_match">Nenhuma unidade correspondente</string>
