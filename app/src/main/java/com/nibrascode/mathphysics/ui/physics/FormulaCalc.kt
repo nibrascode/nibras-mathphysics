@@ -104,6 +104,8 @@ fun ReferenceTablesScreen() {
     var table by rememberSaveable { mutableStateOf<RefTable?>(null) }
     ToolScaffold(stringResource(R.string.fc_tables_title)) {
         Text(stringResource(R.string.fc_tables_subtitle), style = MaterialTheme.typography.bodyMedium)
+        val env = com.nibrascode.mathphysics.ui.common.LocalEnv.current
+        OutlinedButton(onClick = { env.navigate("science/constants") }) { Text(stringResource(R.string.sci_constants)) }
         OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.label_search)) },
             leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true)
         ChipRow(listOf<RefTable?>(null) + RefTable.entries, table, { t -> if (t == null) stringResource(R.string.hist_cat_all) else stringResource(L10n.refTable(t)) }) { table = it }

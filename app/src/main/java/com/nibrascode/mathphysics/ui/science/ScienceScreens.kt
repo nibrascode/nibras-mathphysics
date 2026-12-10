@@ -44,6 +44,10 @@ private val MODULES = listOf(
         SciTool("interference", R.string.sci_interference, Icons.Default.Waves),
         SciTool("optics", R.string.sci_optics, Icons.Default.Lens),
     )),
+    SciModule(R.string.sci_atoms_module, listOf(
+        SciTool("periodic", R.string.sci_periodic, Icons.Default.GridView),
+        SciTool("constants", R.string.sci_constants, Icons.Default.Tag),
+    )),
 )
 
 @Composable
@@ -70,7 +74,7 @@ fun ScienceScreen(id: String) {
     FavoriteScreen("science:${tool.id}") { ToolScaffold(stringResource(tool.title)) {
         when (tool.id) {
             "molecules" -> MoleculesPanel(); "efield" -> ChargesPanel(); "bfield" -> MagneticPanel(); "dc" -> DcPanel()
-            "interference" -> InterferencePanel(); else -> OpticsPanel()
+            "interference" -> InterferencePanel(); "periodic" -> PeriodicTablePanel(); "constants" -> ConstantsPanel(); else -> OpticsPanel()
         }
     } }
 }

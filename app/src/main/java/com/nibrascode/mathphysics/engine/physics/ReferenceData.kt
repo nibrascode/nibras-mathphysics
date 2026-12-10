@@ -40,11 +40,40 @@ object ReferenceData {
     private val V = Dim.of(L = 1, T = -1)
     private val G = Dim.of(L = 1, T = -2)
 
-    /** Extra CODATA 2022 constants (NIST) shown in the table but not usable as symbols inside formulas. */
+    /**
+     * Extra CODATA 2022 constants (NIST, https://physics.nist.gov/cuu/Constants/Table/allascii.txt) shown in the tables
+     * but not usable as symbols inside formulas. Exact values ending in "..." in the NIST table are truncated to 10 digits.
+     * Uncertainties and the NIST names are in [ConstantsCatalog].
+     */
     private val extraConstants = listOf(
         RefValue(RefTable.CONSTANTS, "m_n", 1.67492750056e-27, Dim.of(M = 1), display = "mₙ"),
         RefValue(RefTable.CONSTANTS, "m_u", 1.66053906892e-27, Dim.of(M = 1), display = "u"),
         RefValue(RefTable.CONSTANTS, "F_far", 96485.33212, Dim.of(T = 1, I = 1, mol = -1), display = "F"),
+        RefValue(RefTable.CONSTANTS, "m_mu", 1.883531627e-28, Dim.of(M = 1), display = "m_μ"),
+        RefValue(RefTable.CONSTANTS, "m_tau", 3.16754e-27, Dim.of(M = 1), display = "m_τ"),
+        RefValue(RefTable.CONSTANTS, "m_d", 3.3435837768e-27, Dim.of(M = 1), display = "m_d"),
+        RefValue(RefTable.CONSTANTS, "m_alpha", 6.6446573450e-27, Dim.of(M = 1), display = "m_α"),
+        RefValue(RefTable.CONSTANTS, "alpha_fs", 7.2973525643e-3, Dim.NONE, display = "α"),
+        RefValue(RefTable.CONSTANTS, "mp_me", 1836.152673426, Dim.NONE, display = "mₚ/mₑ"),
+        RefValue(RefTable.CONSTANTS, "e_me", 1.75882000838e11, Dim.of(M = -1, T = 1, I = 1), display = "e/mₑ"),  // magnitude; NIST lists −e/mₑ
+        RefValue(RefTable.CONSTANTS, "Z_0", 376.730313412, Dim.of(L = 2, M = 1, T = -3, I = -2), display = "Z₀"),
+        RefValue(RefTable.CONSTANTS, "Phi_0", 2.067833848e-15, Dim.of(L = 2, M = 1, T = -2, I = -1), display = "Φ₀"),
+        RefValue(RefTable.CONSTANTS, "K_J", 483597.8484e9, Dim.of(L = -2, M = -1, T = 2, I = 1), display = "K_J"),
+        RefValue(RefTable.CONSTANTS, "R_K", 25812.80745, Dim.of(L = 2, M = 1, T = -3, I = -2), display = "R_K"),
+        RefValue(RefTable.CONSTANTS, "G_0", 7.748091729e-5, Dim.of(L = -2, M = -1, T = 3, I = 2), display = "G₀"),
+        RefValue(RefTable.CONSTANTS, "mu_B", 9.2740100657e-24, Dim.of(L = 2, I = 1), display = "μ_B"),
+        RefValue(RefTable.CONSTANTS, "mu_N", 5.0507837393e-27, Dim.of(L = 2, I = 1), display = "μ_N"),
+        RefValue(RefTable.CONSTANTS, "lambda_C", 2.42631023538e-12, Dim.of(L = 1), display = "λ_C"),
+        RefValue(RefTable.CONSTANTS, "r_e", 2.8179403205e-15, Dim.of(L = 1), display = "rₑ"),
+        RefValue(RefTable.CONSTANTS, "sigma_e", 6.6524587051e-29, Dim.of(L = 2), display = "σₑ"),
+        RefValue(RefTable.CONSTANTS, "E_h", 4.3597447222060e-18, Dim.of(L = 2, M = 1, T = -2), display = "E_h"),
+        RefValue(RefTable.CONSTANTS, "eV", 1.602176634e-19, Dim.of(L = 2, M = 1, T = -2), display = "eV"),
+        RefValue(RefTable.CONSTANTS, "c_1", 3.741771852e-16, Dim.of(L = 4, M = 1, T = -3), display = "c₁"),
+        RefValue(RefTable.CONSTANTS, "c_2", 1.438776877e-2, Dim.of(L = 1, K = 1), display = "c₂"),
+        RefValue(RefTable.CONSTANTS, "V_m", 22.41396954e-3, Dim.of(L = 3, mol = -1), display = "V_m"),
+        RefValue(RefTable.CONSTANTS, "n_0", 2.686780111e25, Dim.of(L = -3), display = "n₀"),
+        RefValue(RefTable.CONSTANTS, "M_u", 1.00000000105e-3, Dim.of(M = 1, mol = -1), display = "M_u"),
+        RefValue(RefTable.CONSTANTS, "atm", 101325.0, Dim.of(L = -1, M = 1, T = -2), display = "atm"),
     )
 
     private fun t(table: RefTable, dim: Dim, vararg rows: Pair<String, Double>, note: RefNote = RefNote.NONE) = rows.map { (k, v) -> RefValue(table, k, v, dim, note) }
