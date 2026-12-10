@@ -125,19 +125,8 @@ object FormulaSolver {
         val answers = ArrayList<FormulaAnswer>()
         val rejected = ArrayList<Pair<Double, StepKind>>()
         val iso = Isolator.isolate(lhs, rhs, target)
-        if (iso != null && iso.branches.isNotEmpty()) {
-            if (iso.branches.any { it.periodic } && tv.constraint != Constraint.ACUTE) steps.add(Step(StepKind.PERIODIC_SOLUTIONS, "", listOf("2πk")))
-            for (b in iso.branches.distinctBy { it.solution.key() }) {
-                steps.add(Step(StepKind.REARRANGE, "${Printer.prettyName(target)} = ${Printer.pretty(b.solution)}"))
-                val substituted = b.solution.substitute(env.filterKeys { it in si }.mapValues { Real(it.value) })
-                steps.add(Step(StepKind.SUBSTITUTE, "${Printer.prettyName(target)} = ${Printer.pretty(substituted)}"))
-                val value = try { Evaluator.eval(b.solution, ctx) } catch (e: MathException) {
-                    rejected.add(Double.NaN to StepKind.REJECT_UNDEFINED); steps.add(Step(StepKind.REJECT_UNDEFINED, Printer.pretty(substituted))); continue
-                }
-                accept(value, tv, lhs, rhs, target, env, rejected, steps)?.let { answers.add(FormulaAnswer(it, Exactness.EXACT, b.solution)) }
-            }
-        } else {
-            // target occurs several times: substitute numbers and solve numerically / as a polynomial
+        fun numericPath() {
+            // substitute numbers and solve numerically / as a polynomial
             val subL = Simplifier.simplify(lhs.substitute(env.mapValues { Real(it.value) }))
             val subR = Simplifier.simplify(rhs.substitute(env.mapValues { Real(it.value) }))
             steps.add(Step(StepKind.SUBSTITUTE, Printer.pretty(subL) + " = " + Printer.pretty(subR)))
@@ -154,6 +143,29 @@ object FormulaSolver {
             steps.add(Step(StepKind.NUMERIC_REFINE))
             val uniq = candidates.sorted().fold(ArrayList<Double>()) { acc, c -> if (acc.none { abs(it - c) <= 1e-9 * max(abs(c), 1e-300) }) acc.add(c); acc }
             for (c in uniq) accept(c, tv, lhs, rhs, target, env, rejected, steps)?.let { answers.add(FormulaAnswer(it, Exactness.APPROXIMATE, null)) }
+        }
+        if (iso != null && iso.branches.isNotEmpty()) {
+            if (iso.branches.any { it.periodic } && tv.constraint != Constraint.ACUTE) steps.add(Step(StepKind.PERIODIC_SOLUTIONS, "", listOf("2πk")))
+            for (b in iso.branches.distinctBy { it.solution.key() }) {
+                steps.add(Step(StepKind.REARRANGE, "${Printer.prettyName(target)} = ${Printer.pretty(b.solution)}"))
+                val substituted = b.solution.substitute(env.filterKeys { it in si }.mapValues { Real(it.value) })
+                steps.add(Step(StepKind.SUBSTITUTE, "${Printer.prettyName(target)} = ${Printer.pretty(substituted)}"))
+                val value = try { Evaluator.eval(b.solution, ctx) } catch (e: MathException) {
+                    rejected.add(Double.NaN to StepKind.REJECT_UNDEFINED); steps.add(Step(StepKind.REJECT_UNDEFINED, Printer.pretty(substituted))); continue
+                }
+                accept(value, tv, lhs, rhs, target, env, rejected, steps)?.let { answers.add(FormulaAnswer(it, Exactness.EXACT, b.solution)) }
+            }
+            // the principal branches of a periodic inverse (acos, asin, …) can all violate the target's
+            // constraint (e.g. ω > 0): look for the physical solution numerically instead
+            if (answers.isEmpty() && iso.branches.any { it.periodic }) {
+                numericPath()
+                // a periodic target has infinitely many roots: keep the smallest few
+                val few = answers.sortedBy { abs(it.valueSI) }.take(3)
+                answers.clear(); answers.addAll(few.sortedBy { it.valueSI })
+            }
+        } else {
+            // target occurs several times
+            numericPath()
         }
         // dimension check of the result
         val dims = f.vars.associate { it.symbol to it.quantity.dim }
