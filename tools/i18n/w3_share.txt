@@ -1,0 +1,8 @@
+# Wave 3 · 6/7: share / export as PNG or PDF
+export_chip|Export|İxrac|تصدير|Dışa aktar|Экспорт|Exporter|Exportieren|Exportar|Exportar|Ekspor|برآمد
+export_title|Share as image or PDF|Şəkil və ya PDF kimi paylaş|مشاركة كصورة أو PDF|Görsel veya PDF olarak paylaş|Поделиться как изображение или PDF|Partager en image ou PDF|Als Bild oder PDF teilen|Compartir como imagen o PDF|Compartilhar como imagem ou PDF|Bagikan sebagai gambar atau PDF|تصویر یا PDF کے طور پر شیئر کریں
+export_format|Format|Format|الصيغة|Biçim|Формат|Format|Format|Formato|Formato|Format|فارمیٹ
+export_png|Image (PNG)|Şəkil (PNG)|صورة (PNG)|Görsel (PNG)|Изображение (PNG)|Image (PNG)|Bild (PNG)|Imagen (PNG)|Imagem (PNG)|Gambar (PNG)|تصویر (PNG)
+export_pdf|Document (PDF)|Sənəd (PDF)|مستند (PDF)|Belge (PDF)|Документ (PDF)|Document (PDF)|Dokument (PDF)|Documento (PDF)|Documento (PDF)|Dokumen (PDF)|دستاویز (PDF)
+export_look|Look|Görünüş|المظهر|Görünüm|Оформление|Apparence|Aussehen|Aspecto|Aparência|Tampilan|انداز
+export_formula|Share formula|Düsturu paylaş|مشاركة المعادلة|Formülü paylaş|Поделиться формулой|Partager la formule|Formel teilen|Compartir fórmula|Compartilhar fórmula|Bagikan rumus|فارمولا شیئر کریں

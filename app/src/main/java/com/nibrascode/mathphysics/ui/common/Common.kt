@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -33,8 +35,8 @@ import com.nibrascode.mathphysics.data.AppSettings
 import com.nibrascode.mathphysics.data.HistoryEntry
 import com.nibrascode.mathphysics.data.Premium
 import com.nibrascode.mathphysics.engine.core.*
+import com.nibrascode.mathphysics.engine.export.ExportDoc
 import com.nibrascode.mathphysics.ui.i18n.L10n
-import com.nibrascode.mathphysics.util.PdfExporter
 import kotlinx.coroutines.launch
 
 /** App-wide services available to every screen. */
@@ -43,6 +45,25 @@ class AppEnv(val container: AppContainer, val settings: AppSettings, val navigat
     fun fmt(x: Double) = NumberFormatter.format(x, settings.precision)
 }
 val LocalEnv = staticCompositionLocalOf<AppEnv> { error("no env") }
+
+/** The favourite id of the current screen; [ToolScaffold] then shows a star in its top bar. */
+val LocalFavoriteId = staticCompositionLocalOf<String?> { null }
+
+/** Runs [content] as a screen that can be starred under [id] (see [com.nibrascode.mathphysics.data.Favorites]). */
+@Composable
+fun FavoriteScreen(id: String, content: @Composable () -> Unit) = CompositionLocalProvider(LocalFavoriteId provides id, content = content)
+
+@Composable
+fun FavoriteStar(id: String) {
+    val env = LocalEnv.current
+    val scope = rememberCoroutineScope()
+    val favs by env.container.settings.favorites.collectAsState(initial = emptyList())
+    val on = id in favs
+    IconButton(onClick = { scope.launch { try { env.container.settings.toggleFavorite(id) } catch (_: Exception) {} } }) {
+        Icon(if (on) Icons.Default.Star else Icons.Default.StarBorder, stringResource(if (on) R.string.fav_remove else R.string.fav_add),
+            tint = if (on) MaterialTheme.colorScheme.tertiary else LocalContentColor.current)
+    }
+}
 
 // ------------------------------------------------------------------ localized text helpers (context based, usable for PDF too)
 object Txt {
@@ -67,13 +88,23 @@ inline fun <T> attempt(block: () -> T): Result<T> = try { Result.success(block()
 @Composable
 fun ToolScaffold(title: String, scroll: Boolean = true, topLevel: Boolean = false, actions: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
     val env = LocalEnv.current
+    val role = LocalPaneRole.current
     Scaffold(topBar = {
-        TopAppBar(title = { Text(title, maxLines = 1) }, navigationIcon = {
-            if (!topLevel) IconButton(onClick = env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back)) }
-        }, actions = actions)
-    }) { pad ->
+        TopAppBar(title = { Text(title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() }) }, navigationIcon = {
+            if (!topLevel) IconButton(onClick = env.back) {
+                Icon(if (role == PaneRole.DETAIL) Icons.Default.Close else Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back))
+            }
+        }, actions = { LocalFavoriteId.current?.let { FavoriteStar(it) }; actions() },
+            colors = if (role == PaneRole.LIST) TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) else TopAppBarDefaults.topAppBarColors())
+    }, containerColor = if (role == PaneRole.LIST) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.background) { pad ->
         val m = Modifier.padding(pad).fillMaxSize().let { if (scroll) it.verticalScroll(rememberScrollState()) else it }
-        Column(m.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        // on wide windows the column keeps a readable width, centred
+        Box(m, contentAlignment = Alignment.TopCenter) {
+            CompositionLocalProvider(LocalScreenTitle provides title) {
+                Column(Modifier.widthIn(max = Adaptive.MaxContentWidth).fillMaxWidth().let { if (scroll) it else it.fillMaxHeight() }.padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+            }
+        }
     }
 }
 
@@ -95,9 +126,10 @@ fun ExprField(value: String, onChange: (String) -> Unit, label: String, modifier
 }
 
 @Composable
-fun NumField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier) {
+fun NumField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, error: String? = null, trailing: (@Composable () -> Unit)? = null) {
     Ltr {
         OutlinedTextField(value, onChange, label = { Text(label, maxLines = 1) }, singleLine = true, modifier = modifier,
+            isError = error != null, supportingText = error?.let { e -> { Text(e) } }, trailingIcon = trailing,
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, autoCorrectEnabled = false))
     }
@@ -116,7 +148,7 @@ fun <T> ChipRow(options: List<T>, selected: T, label: @Composable (T) -> String,
 }
 
 @Composable
-fun SectionTitle(text: String) = Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+fun SectionTitle(text: String) = Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
 
 @Composable
 fun ValueRow(label: String, value: String, mono: Boolean = true) {
@@ -129,9 +161,13 @@ fun ValueRow(label: String, value: String, mono: Boolean = true) {
 @Composable
 fun ExactChip(e: Exactness) {
     val exact = e == Exactness.EXACT
-    AssistChip(onClick = {}, label = { Text(stringResource(if (exact) R.string.label_exact else R.string.label_approx)) },
-        leadingIcon = { Icon(if (exact) Icons.Default.Verified else Icons.Default.Approval, null, Modifier.size(18.dp)) },
-        colors = AssistChipDefaults.assistChipColors(containerColor = if (exact) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer))
+    // a label, not a button: TalkBack reads it as text
+    Surface(shape = MaterialTheme.shapes.small, color = if (exact) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer) {
+        Row(Modifier.padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(if (exact) Icons.Default.Verified else Icons.Default.Approval, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+            Text(stringResource(if (exact) R.string.label_exact else R.string.label_approx), style = MaterialTheme.typography.labelLarge)
+        }
+    }
 }
 
 @Composable
@@ -139,7 +175,7 @@ fun ResultCard(title: String = stringResource(R.string.label_result), exactness:
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).semantics { heading() })
                 exactness?.let { ExactChip(it) }
             }
             content()
@@ -175,7 +211,7 @@ fun StepsCard(steps: List<Step>, initiallyOpen: Boolean = true) {
                 Icon(Icons.Default.FormatListNumbered, null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.label_steps), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                IconButton(onClick = { open = !open }) { Icon(if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null) }
+                IconButton(onClick = { open = !open }) { Icon(if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore, stringResource(if (open) R.string.a11y_collapse else R.string.a11y_expand)) }
             }
             AnimatedVisibility(open) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -214,7 +250,6 @@ fun LabeledSlider(label: String, value: Float, range: ClosedFloatingPointRange<F
 fun ShareBar(tool: String, title: String, input: String, result: String, steps: List<Step> = emptyList()) {
     val ctx = LocalContext.current
     val env = LocalEnv.current
-    val scope = rememberCoroutineScope()
     LaunchedEffect(tool, input, result) {
         if (result.isNotBlank()) {
             val dao = env.container.db.history()
@@ -227,16 +262,12 @@ fun ShareBar(tool: String, title: String, input: String, result: String, steps: 
         }
     }
     val full = { "$title\n$input\n= $result" + if (steps.isNotEmpty()) "\n\n" + Txt.stepsText(ctx, steps) else "" }
+    var export by remember { mutableStateOf(false) }
+    if (export) ExportDialog({ ExportDoc(title, input, result, steps.map { Txt.step(ctx, it) to it.math }) }) { export = false }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         AssistChip(onClick = { copy(ctx, full()) }, label = { Text(stringResource(R.string.action_copy)) }, leadingIcon = { Icon(Icons.Default.ContentCopy, null, Modifier.size(18.dp)) })
         AssistChip(onClick = { shareText(ctx, full()) }, label = { Text(stringResource(R.string.action_share)) }, leadingIcon = { Icon(Icons.Default.Share, null, Modifier.size(18.dp)) })
-        AssistChip(onClick = {
-            if (!env.premium) { Toast.makeText(ctx, R.string.premium_locked, Toast.LENGTH_SHORT).show(); env.navigate("premium") }
-            else scope.launch {
-                try { PdfExporter.exportAndShare(ctx, title, input, result, steps) }
-                catch (_: Exception) { Toast.makeText(ctx, R.string.err_INVALID_INPUT, Toast.LENGTH_SHORT).show() }
-            }
-        }, label = { Text("PDF") }, leadingIcon = { Icon(Icons.Default.PictureAsPdf, null, Modifier.size(18.dp)) })
+        AssistChip(onClick = { export = true }, label = { Text(stringResource(R.string.export_chip)) }, leadingIcon = { Icon(Icons.Default.Image, null, Modifier.size(18.dp)) })
     }
 }
 

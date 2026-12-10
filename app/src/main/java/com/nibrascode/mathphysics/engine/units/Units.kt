@@ -26,16 +26,30 @@ data class Dim(val e: List<Rational>) {
 /** A unit: value_SI = value · factor + offset. Factors are exact decimal strings for high precision. */
 data class UnitDef(val id: String, val symbol: String, val dim: Dim, val factorText: String, val offsetText: String = "0") {
     val factor: BigDecimal = evalFactor(factorText)
-    val offset: BigDecimal = BigDecimal(offsetText)
+    val offset: BigDecimal = evalFactor(offsetText)
     val factorD = factor.toDouble()
     val offsetD = offset.toDouble()
     fun toSI(v: Double) = v * factorD + offsetD
     fun fromSI(v: Double) = (v - offsetD) / factorD
     fun toSI(v: BigDecimal): BigDecimal = v.multiply(factor, MC).add(offset, MC)
     fun fromSI(v: BigDecimal): BigDecimal = v.subtract(offset, MC).divide(factor, MC)
+    /** True when the SI factor is an exact terminating decimal by definition (not rounded π or a measured value). */
+    val exact: Boolean get() = id !in INEXACT && exactFactor(factorText) != null && exactFactor(offsetText) != null
 
     companion object {
         val MC = MathContext(34)
+        /** Units whose SI factor involves π or a measurement, so the stored decimal is rounded. */
+        val INEXACT = setOf("deg", "grad", "arcmin", "arcsec", "rev", "pc", "u", "degs", "rpm", "rps", "degs2", "rpm_f", "c_frac", "ly_au")
+        /** The factor with unlimited precision, or null when a division does not terminate. */
+        fun exactFactor(t: String): BigDecimal? = runCatching {
+            var result = BigDecimal.ONE; var op = '*'
+            for (tok in Regex("[*/]|[^*/]+").findAll(t.replace(" ", "")).map { it.value }) {
+                if (tok == "*" || tok == "/") { op = tok[0]; continue }
+                val v = BigDecimal(tok)
+                result = if (op == '*') result.multiply(v) else result.divide(v)
+            }
+            result
+        }.getOrNull()
         /** Factors may be written as products/quotients such as "0.3048*0.3048" or "1/3600". */
         fun evalFactor(t: String): BigDecimal {
             var result = BigDecimal.ONE
@@ -158,14 +172,14 @@ object Units {
         u("Nm", "N·m", E, "1"); u("kNm", "kN·m", E, "1000"); u("lbfft", "lbf·ft", E, "1.3558179483314004")
         val P = Dim.of(L = 2, M = 1, T = -3)
         u("W", "W", P, "1"); u("mW", "mW", P, "0.001"); u("kW", "kW", P, "1000"); u("MW", "MW", P, "1e6"); u("GW", "GW", P, "1e9")
-        u("hp", "hp", P, "745.69987158227022"); u("PS", "PS", P, "735.49875"); u("BTUh", "BTU/h", P, "0.29307107017222"); u("ergs", "erg/s", P, "1e-7")
+        u("hp", "hp", P, "745.69987158227022"); u("PS", "PS", P, "735.49875"); u("BTUh", "BTU/h", P, "1055.05585262/3600"); u("ergs", "erg/s", P, "1e-7")
         val pr = Dim.of(L = -1, M = 1, T = -2)
         u("Pa", "Pa", pr, "1"); u("hPa", "hPa", pr, "100"); u("kPa", "kPa", pr, "1000"); u("MPa", "MPa", pr, "1e6"); u("GPa", "GPa", pr, "1e9")
         u("bar", "bar", pr, "1e5"); u("mbar", "mbar", pr, "100"); u("atm", "atm", pr, "101325"); u("mmHg", "mmHg", pr, "133.322387415")
-        u("torr", "Torr", pr, "101325/760"); u("psi", "psi", pr, "6894.757293168361"); u("inHg", "inHg", pr, "3386.389")
+        u("torr", "Torr", pr, "101325/760"); u("psi", "psi", pr, "4.4482216152605/0.00064516"); u("inHg", "inHg", pr, "13595.1*9.80665*0.0254")
         u("Jm3", "J/m³", pr, "1")
         val K = Dim.of(K = 1)
-        u("K", "K", K, "1"); u("degC", "°C", K, "1", "273.15"); u("degF", "°F", K, "5/9", "255.37222222222222222222222222222222"); u("degR", "°R", K, "5/9")
+        u("K", "K", K, "1"); u("degC", "°C", K, "1", "273.15"); u("degF", "°F", K, "5/9", "459.67*5/9"); u("degR", "°R", K, "5/9")
         u("dK", "K", K, "1"); u("ddegC", "°C", K, "1"); u("ddegF", "°F", K, "5/9")
         val f = Dim.of(T = -1)
         u("Hz", "Hz", f, "1"); u("kHz", "kHz", f, "1000"); u("MHz", "MHz", f, "1e6"); u("GHz", "GHz", f, "1e9"); u("THz", "THz", f, "1e12")
@@ -184,7 +198,7 @@ object Units {
         u("ohm", "Ω", R, "1"); u("mohm", "mΩ", R, "0.001"); u("kohm", "kΩ", R, "1000"); u("Mohm", "MΩ", R, "1e6")
         val rho = Dim.of(L = -3, M = 1)
         u("kgm3", "kg/m³", rho, "1"); u("gcm3", "g/cm³", rho, "1000"); u("gL", "g/L", rho, "1"); u("gmL", "g/mL", rho, "1000")
-        u("lbft3", "lb/ft³", rho, "16.01846337396014"); u("lbin3", "lb/in³", rho, "27679.904710203")
+        u("lbft3", "lb/ft³", rho, "0.45359237/0.028316846592"); u("lbin3", "lb/in³", rho, "0.45359237/0.000016387064")
         val bit = Dim.of(bit = 1)
         u("bit", "bit", bit, "1"); u("B", "B", bit, "8"); u("kbit", "kbit", bit, "1000"); u("Mbit", "Mbit", bit, "1e6"); u("Gbit", "Gbit", bit, "1e9")
         u("kB", "kB", bit, "8000"); u("MB", "MB", bit, "8e6"); u("GB", "GB", bit, "8e9"); u("TB", "TB", bit, "8e12"); u("PB", "PB", bit, "8e15")
@@ -229,6 +243,20 @@ object Units {
         u("ohmm", "Ω·m", rr, "1"); u("ohmcm", "Ω·cm", rr, "0.01"); u("ohmmm2m", "Ω·mm²/m", rr, "1e-6")
         val fr = Dim.of(L = 3, T = -1)
         u("m3s", "m³/s", fr, "1"); u("Ls", "L/s", fr, "0.001"); u("Lmin", "L/min", fr, "0.001/60")
+    }
+
+    /**
+     * How many [to] in one [from] for linear units (no offset), exact when both factors are exact and the
+     * quotient terminates; null for affine scales such as °C → °F.
+     */
+    data class Factor(val value: BigDecimal, val exact: Boolean)
+    fun factor(from: UnitDef, to: UnitDef): Factor? {
+        if (from.dim != to.dim || from.offset.signum() != 0 || to.offset.signum() != 0) return null
+        if (from.exact && to.exact) {
+            val a = UnitDef.exactFactor(from.factorText)!!; val b = UnitDef.exactFactor(to.factorText)!!
+            runCatching { a.divide(b) }.getOrNull()?.let { return Factor(it.stripTrailingZeros(), true) }
+        }
+        return Factor(from.factor.divide(to.factor, UnitDef.MC), false)
     }
 
     /** Converts a value between two units of the same dimension with 34-digit precision. */
