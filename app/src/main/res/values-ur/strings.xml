@@ -841,6 +841,11 @@
     <string name="fig_live">شکل (فوری اپ ڈیٹ)</string>
     <string name="fig_adjust">سلائیڈر سے ایڈجسٹ کریں</string>
     <string name="home_tools">ٹولز</string>
+    <string name="td_fullscreen">فل اسکرین</string>
+    <string name="td_fullscreen_exit">فل اسکرین سے باہر نکلیں</string>
+    <string name="td_auto_rotate">خودکار گھماؤ</string>
+    <string name="td_zoom_in">زوم اِن</string>
+    <string name="td_zoom_out">زوم آؤٹ</string>
     <string name="co_area">مثلث P₁P₂P₃ کا رقبہ</string>
     <string name="co_circle">تین نقاط سے گزرنے والا دائرہ</string>
     <string name="co_point_line">P₃ سے خط P₁P₂ تک فاصلہ</string>

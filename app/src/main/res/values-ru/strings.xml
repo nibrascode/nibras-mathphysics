@@ -841,6 +841,11 @@
     <string name="fig_live">Рисунок (обновляется сразу)</string>
     <string name="fig_adjust">Меняйте ползунками</string>
     <string name="home_tools">Инструменты</string>
+    <string name="td_fullscreen">Во весь экран</string>
+    <string name="td_fullscreen_exit">Выйти из полноэкранного режима</string>
+    <string name="td_auto_rotate">Автоповорот</string>
+    <string name="td_zoom_in">Приблизить</string>
+    <string name="td_zoom_out">Отдалить</string>
     <string name="co_area">Площадь треугольника P₁P₂P₃</string>
     <string name="co_circle">Окружность через три точки</string>
     <string name="co_point_line">Расстояние от P₃ до прямой P₁P₂</string>

@@ -93,7 +93,7 @@ fun MoleculesPanel() {
     val m = Molecules.byId(id) ?: Molecules.H2O
     ChipRow(Molecules.all.map { it.id }, id, { mid -> Molecules.byId(mid)!!.formula }) { id = it }
     ChipRow(listOf(false, true), fill.value, { stringResource(if (it) R.string.sci_space_fill else R.string.sci_ball_stick) }) { fill.value = it }
-    val view = rememberViewState(ScienceScenes.moleculeViewDistance(m, fill.value), pitch = 0.35)
+    val view = rememberViewState(ScienceScenes.moleculeViewDistance(m, fill.value), pitch = 0.35, autoRotate = true)
     LaunchedEffect(m.id, fill.value) { view.camera = view.camera.copy(distance = ScienceScenes.moleculeViewDistance(m, fill.value), pan = 0.0 to 0.0) }
     val scene = remember(m, fill.value) { ScienceScenes.molecule(m, fill.value) }
     Viewport3D(scene, view, height = 320.dp)
@@ -133,8 +133,10 @@ fun ChargesPanel() {
     val list = charges.toList()
     val lines by produceState(emptyList<List<V3>>(), list) { value = withContext(Dispatchers.Default) { Fields3D.fieldLines(list.filter { it.q != 0.0 }, perCharge = 14) } }
     val probe = V3(px.d(), py.d(), pz.d())
-    val view = rememberViewState(10.0)
-    Viewport3D(ScienceScenes.charges(list, lines, probe), view, height = 330.dp)
+    val view = rememberViewState(10.0, autoRotate = true)
+    val play = rememberPlaying()
+    val ph = animatedPhase(0.35, play.value)
+    Viewport3D(ScienceScenes.charges(list, lines, probe, ph), view, height = 330.dp, playing = play)
     val e = Fields3D.field(list, probe)
     ResultCard(stringResource(R.string.sci_probe), Exactness.EXACT) {
         ValueRow("E", "(${env.fmt(e.x)}, ${env.fmt(e.y)}, ${env.fmt(e.z)})")
@@ -174,9 +176,11 @@ fun MagneticPanel() {
     var lenCm by rememberSaveable { mutableStateOf(10f) }
     var radCm by rememberSaveable { mutableStateOf(2f) }
     ChipRow(listOf(0, 1), mode, { stringResource(if (it == 0) R.string.sci_wire else R.string.sci_solenoid) }) { mode = it }
-    val view = rememberViewState(8.0, pitch = 0.35)
+    val view = rememberViewState(8.0, pitch = 0.35, autoRotate = true)
+    val play = rememberPlaying()
+    val ph = animatedPhase(0.25, play.value)
     if (mode == 0) {
-        Viewport3D(ScienceScenes.wire(current.d(), 0.3 + dist / 20.0 * 1.4), view, height = 320.dp)
+        Viewport3D(ScienceScenes.wire(current.d(), 0.3 + dist / 20.0 * 1.4, ph), view, height = 320.dp, playing = play)
         LabeledSlider(stringResource(R.string.sci_current) + " (A)", current, -20f..20f, env.fmt(current.d())) { current = (it * 2).roundToInt() / 2f }
         LabeledSlider(stringResource(R.string.sci_distance) + " (cm)", dist, 0.5f..20f, env.fmt(dist.d())) { dist = (it * 2).roundToInt() / 2f }
         ResultCard(exactness = Exactness.EXACT) {
@@ -189,7 +193,7 @@ fun MagneticPanel() {
         val scale = 2.6 / max(lenCm.d(), 2 * radCm.d())
         val r = radCm * scale; val l = lenCm * scale; val n = turns.roundToInt()
         val lines by produceState(emptyList<List<V3>>(), r, l, n) { value = withContext(Dispatchers.Default) { ScienceScenes.solenoidLines(r, l, n) } }
-        Viewport3D(ScienceScenes.solenoid(r, l, n, lines, current.d()), view, height = 320.dp)
+        Viewport3D(ScienceScenes.solenoid(r, l, n, lines, current.d(), ph), view, height = 320.dp, playing = play)
         LabeledSlider(stringResource(R.string.sci_current) + " (A)", current, -20f..20f, env.fmt(current.d())) { current = (it * 2).roundToInt() / 2f }
         LabeledSlider(stringResource(R.string.sci_turns), turns, 3f..30f, n.toString(), steps = 26) { turns = it.roundToInt().toFloat() }
         LabeledSlider(stringResource(R.string.sci_sol_length) + " (cm)", lenCm, 2f..30f, env.fmt(lenCm.d())) { lenCm = it.roundToInt().toFloat() }
@@ -311,13 +315,14 @@ fun InterferencePanel() {
     var sep by rememberSaveable { mutableStateOf(3f) }
     var phase by rememberSaveable { mutableStateOf(0f) }
     val amp = rememberSaveable { mutableStateOf(false) }
-    val running = remember { mutableStateOf(true) }
+    val running = rememberPlaying()
     ChipRow(listOf(false, true), amp.value, { stringResource(if (it) R.string.sci_intensity else R.string.sci_instant) }) { amp.value = it }
-    val t = animatedTime(running.value && !amp.value)
+    val t = animatedPhase(1.0, running.value && !amp.value)
     val w = remember(lambda, sep, phase) { TwoSourceInterference(lambda.d(), sep.d(), Math.toRadians(phase.d())) }
+    // the picture glides to new slider values (the readouts below use the exact ones)
+    val shown = TwoSourceInterference(smoothValue(lambda.d()).coerceAtLeast(0.3), smoothValue(sep.d()), Math.toRadians(phase.d()))
     val view = rememberViewState(11.0, pitch = 0.75)
-    Viewport3D(ScienceScenes.interference(w, t, amp.value, 36), view, height = 320.dp)
-    if (!amp.value) PlayPause(running)
+    Viewport3D(ScienceScenes.interference(shown, t, amp.value, 36), view, height = 320.dp, playing = if (amp.value) null else running)
     LabeledSlider(stringResource(R.string.p_wavelength) + " λ", lambda, 0.5f..2.5f, env.fmt(lambda.d())) { lambda = (it * 10).roundToInt() / 10f }
     LabeledSlider(stringResource(R.string.sci_separation), sep, 0f..5f, env.fmt(sep.d())) { sep = (it * 10).roundToInt() / 10f }
     LabeledSlider(stringResource(R.string.sci_phase), phase, 0f..360f, "${phase.roundToInt()}°") { phase = (it / 15).roundToInt() * 15f }
