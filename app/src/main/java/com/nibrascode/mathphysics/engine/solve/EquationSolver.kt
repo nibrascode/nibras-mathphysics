@@ -102,7 +102,7 @@ object EquationSolver {
             val allNumeric = coefs.all { it is Num || it is Real }
             if (allExact) return polySolve(RPoly(coefs.map { (it as Num).value }), x, lhs, rhs, denExp, steps, opts)
             if (allNumeric) return numericPolySolve(coefs.map { it.numericValueOrNull()!! }, x, lhs, rhs, denExp, steps, opts)
-            if (coefs.size <= 3) symbolicPolySolve(coefs, x, steps)?.let { return it }
+            if (coefs.size <= 3) symbolicPolySolve(coefs, x, steps, if (params.isEmpty()) Triple(lhs, rhs, opts) else null)?.let { return it }
         }
 
         // 2) isolation (variable occurs once)
@@ -143,6 +143,12 @@ object EquationSolver {
         val from = opts.searchFrom ?: if (hasTrig) -2 * opts.angle.fullTurn else -1e4
         val to = opts.searchTo ?: if (hasTrig) 2 * opts.angle.fullTurn else 1e4
         val sols = numericScan(f, x, lhs, rhs, from, to, opts, steps, record = true)
+        if (sols.isEmpty() && opts.searchFrom == null && opts.searchTo == null && !hasTrig) {
+            // nothing in the default window: look on a logarithmic scale for very large or very small
+            // roots (physical magnitudes such as 3·10⁸ m/s or 6·10⁻¹¹)
+            val wide = logScan(f, x, lhs, rhs, opts)
+            if (wide.isNotEmpty()) { steps.add(Step(StepKind.NUMERIC_REFINE)); return finish(x, wide, emptyList(), steps, null) }
+        }
         return finish(x, sols, emptyList(), steps, from to to)
     }
 
@@ -338,8 +344,12 @@ object EquationSolver {
         return finish(x, sols, rejected, steps, null)
     }
 
-    /** Linear or quadratic with symbolic coefficients (other letters treated as parameters). */
-    private fun symbolicPolySolve(c: List<Expr>, x: String, steps: MutableList<Step>): SolveResult? {
+    /**
+     * Linear or quadratic with symbolic coefficients (other letters treated as parameters). When the
+     * coefficients are numbers that are not rational (π, √2, cos 0.47, …) [numeric] holds the original
+     * equation: each root is then evaluated and checked, keeping its exact form.
+     */
+    private fun symbolicPolySolve(c: List<Expr>, x: String, steps: MutableList<Step>, numeric: Triple<Expr, Expr, Options>? = null): SolveResult? {
         val sols = ArrayList<Solution>()
         if (c.size == 2) {
             val sol = Simplifier.simplify(Prod(listOf(MINUS_ONE, c[0], Pow(c[1], MINUS_ONE))))
@@ -356,6 +366,24 @@ object EquationSolver {
                 sols.add(Solution(Complex(Double.NaN), sol, Exactness.EXACT))
             }
         } else return null
+        if (numeric != null) {
+            val (lhs, rhs, opts) = numeric
+            val out = ArrayList<Solution>(); val rejected = ArrayList<Rejected>()
+            for (sol in sols) {
+                val e = sol.exact!!
+                val z = try { Evaluator.evalComplex(e, EvalContext(opts.angle)) } catch (_: MathException) { rejected.add(Rejected(p(e), StepKind.REJECT_UNDEFINED)); continue }
+                if (!z.re.isFinite() || !z.im.isFinite()) { rejected.add(Rejected(p(e), StepKind.REJECT_UNDEFINED)); continue }
+                val real = abs(z.im) <= 1e-12 * max(1.0, abs(z.re))
+                if (real) {
+                    val why = verify(lhs, rhs, x, z.re, opts.angle)
+                    if (why != null) { rejected.add(Rejected("$x ≈ ${NumberFormatter.format(z.re)}", why)); continue }
+                }
+                val exact = e.takeIf { !containsReal(it) }
+                out.add(Solution(if (real) Complex(z.re) else z, exact, if (exact != null) Exactness.EXACT else Exactness.APPROXIMATE))
+            }
+            if (out.any { !it.isReal }) steps.add(Step(StepKind.NOTE_COMPLEX_ROOTS))
+            return finish(x, dedupe(out), rejected, steps, null)
+        }
         for (s in sols) steps.add(Step(StepKind.RESULT, "$x = ${p(s.exact!!)}"))
         return SolveResult(x, SolveKind.SOLUTIONS, dedupe(sols), emptyList(), steps)
     }
@@ -377,6 +405,22 @@ object EquationSolver {
         if (record && res.poles.isNotEmpty()) steps.add(Step(StepKind.REJECT_UNDEFINED, res.poles.joinToString("; ") { "$x ≈ ${NumberFormatter.format(it, 8)}" }))
         if (record) steps.add(Step(StepKind.SEARCH_RANGE, "", listOf(NumberFormatter.format(from), NumberFormatter.format(to))))
         return sols
+    }
+
+    /** Roots of magnitude 10⁻³⁰…10³⁰ of either sign, found by scanning t = log₁₀|x|. */
+    private fun logScan(f: Expr, x: String, lhs: Expr, rhs: Expr, opts: Options): List<Solution> {
+        val g = Compiler.compile(Simplifier.simplify(f), listOf(x), opts.angle)
+        val arr = DoubleArray(1)
+        val out = ArrayList<Solution>()
+        for (sign in listOf(1.0, -1.0)) {
+            val h: (Double) -> Double = { t -> arr[0] = sign * Math.pow(10.0, t); g(arr) }
+            for (t in RootFinding.scan(h, -30.0, 30.0, 6000).roots) {
+                val v = sign * Math.pow(10.0, t)
+                if (verify(lhs, rhs, x, v, opts.angle) != null) continue
+                if (out.none { abs(it.value.re - v) <= 1e-9 * abs(v) }) out.add(Solution(Complex(v), null, Exactness.APPROXIMATE))
+            }
+        }
+        return out.sortedBy { it.value.re }
     }
 
     /** Rounds values that are within 1e-12 of an integer or simple fraction. */

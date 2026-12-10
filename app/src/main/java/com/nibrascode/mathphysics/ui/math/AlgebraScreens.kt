@@ -24,7 +24,8 @@ fun solutionText(s: Solution, sig: Int): String {
 }
 
 @Composable
-fun EquationScreen(initial: String?) {
+/** [radians]: solve in radian mode whatever the app setting (equations sent from a formula, whose angles are in rad). */
+fun EquationScreen(initial: String?, radians: Boolean = false) {
     val env = LocalEnv.current
     val scope = rememberCoroutineScope()
     var text by rememberSaveable { mutableStateOf(initial ?: "") }
@@ -33,7 +34,7 @@ fun EquationScreen(initial: String?) {
     var to by rememberSaveable { mutableStateOf("") }
     var res by remember { mutableStateOf<Result<SolveResult>?>(null) }
     fun run() = scope.compute({
-        EquationSolver.solveText(text, variable.trim().ifEmpty { null }, EquationSolver.Options(env.settings.angle, parseNumber(from), parseNumber(to)))
+        EquationSolver.solveText(text, variable.trim().ifEmpty { null }, EquationSolver.Options(if (radians) AngleMode.RAD else env.settings.angle, parseNumber(from), parseNumber(to)))
     }) { res = it }
     LaunchedEffect(initial) { if (!initial.isNullOrBlank()) run() }
     ToolScaffold(stringResource(R.string.math_equation)) {

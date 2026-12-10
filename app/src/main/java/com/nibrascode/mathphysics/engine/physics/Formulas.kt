@@ -29,9 +29,15 @@ data class Formula(val id: String, val topic: Topic, val equation: String, val v
     fun variable(sym: String) = vars.first { it.symbol == sym }
 }
 
-/** Physical constants usable inside formulas (CODATA 2018; exact where defined by SI). */
+/** A physical constant usable inside formulas (see [PhysConstants]). */
 data class PhysConst(val symbol: String, val value: Double, val dim: Dim, val display: String)
 
+/**
+ * Physical constants, CODATA 2022 recommended values as published by NIST
+ * (https://physics.nist.gov/cuu/Constants/Table/allascii.txt, "2022 CODATA adjustment").
+ * c, h, e, k_B, N_A (and so R, ħ, σ, b) are exact by the 2019 SI definition. v_s0, T_ref and I_0 are
+ * conventional reference values, not CODATA constants.
+ */
 object PhysConstants {
     val all = listOf(
         PhysConst("c_0", 299792458.0, Dim.of(L = 1, T = -1), "c"),
@@ -42,17 +48,17 @@ object PhysConstants {
         PhysConst("N_A", 6.02214076e23, Dim.of(mol = -1), "N_A"),
         PhysConst("R_gas", 8.314462618, Dim.of(L = 2, M = 1, T = -2, K = -1, mol = -1), "R"),
         PhysConst("q_e", 1.602176634e-19, Dim.of(T = 1, I = 1), "e"),
-        PhysConst("m_e", 9.1093837015e-31, Dim.of(M = 1), "mₑ"),
-        PhysConst("m_p", 1.67262192369e-27, Dim.of(M = 1), "mₚ"),
-        PhysConst("eps_0", 8.8541878128e-12, Dim.of(L = -3, M = -1, T = 4, I = 2), "ε₀"),
-        PhysConst("mu_0", 1.25663706212e-6, Dim.of(L = 1, M = 1, T = -2, I = -2), "μ₀"),
-        PhysConst("k_e", 8.9875517923e9, Dim.of(L = 3, M = 1, T = -4, I = -2), "k"),
+        PhysConst("m_e", 9.1093837139e-31, Dim.of(M = 1), "mₑ"),
+        PhysConst("m_p", 1.67262192595e-27, Dim.of(M = 1), "mₚ"),
+        PhysConst("eps_0", 8.8541878188e-12, Dim.of(L = -3, M = -1, T = 4, I = 2), "ε₀"),
+        PhysConst("mu_0", 1.25663706127e-6, Dim.of(L = 1, M = 1, T = -2, I = -2), "μ₀"),
+        PhysConst("k_e", 8.9875517862e9, Dim.of(L = 3, M = 1, T = -4, I = -2), "k"),
         PhysConst("sigma_SB", 5.670374419e-8, Dim.of(M = 1, T = -3, K = -4), "σ"),
         PhysConst("b_W", 2.897771955e-3, Dim.of(L = 1, K = 1), "b"),
-        PhysConst("R_inf", 10973731.568160, Dim.of(L = -1), "R∞"),
-        PhysConst("E_R", 2.1798723611035e-18, Dim.of(L = 2, M = 1, T = -2), "R_E"),
+        PhysConst("R_inf", 10973731.568157, Dim.of(L = -1), "R∞"),
+        PhysConst("E_R", 2.1798723611030e-18, Dim.of(L = 2, M = 1, T = -2), "R_E"),
         PhysConst("I_0", 1e-12, Dim.of(M = 1, T = -3), "I₀"),
-        PhysConst("a_0", 5.29177210903e-11, Dim.of(L = 1), "a₀"),
+        PhysConst("a_0", 5.29177210544e-11, Dim.of(L = 1), "a₀"),
         PhysConst("v_s0", 331.3, Dim.of(L = 1, T = -1), "v₀"),
         PhysConst("T_ref", 273.15, Dim.of(K = 1), "T₀"),
         PhysConst("g_n", 9.80665, Dim.of(L = 1, T = -2), "gₙ")

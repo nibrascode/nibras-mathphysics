@@ -72,9 +72,9 @@ fun MathHome() {
 }
 
 @Composable
-fun MathToolScreen(tool: String, initial: String?) = FavoriteScreen("math:$tool") {
+fun MathToolScreen(tool: String, initial: String?, radians: Boolean = false) = FavoriteScreen("math:$tool") {
     when (tool) {
-        "equation" -> EquationScreen(initial)
+        "equation" -> EquationScreen(initial, radians)
         "system" -> SystemScreen(initial)
         "inequality" -> InequalityScreen()
         "simplify" -> SimplifyScreen(initial)

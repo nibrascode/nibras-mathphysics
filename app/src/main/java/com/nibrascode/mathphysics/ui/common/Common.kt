@@ -114,9 +114,10 @@ fun ExprField(value: String, onChange: (String) -> Unit, label: String, modifier
 }
 
 @Composable
-fun NumField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier) {
+fun NumField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, error: String? = null, trailing: (@Composable () -> Unit)? = null) {
     Ltr {
         OutlinedTextField(value, onChange, label = { Text(label, maxLines = 1) }, singleLine = true, modifier = modifier,
+            isError = error != null, supportingText = error?.let { e -> { Text(e) } }, trailingIcon = trailing,
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, autoCorrectEnabled = false))
     }
