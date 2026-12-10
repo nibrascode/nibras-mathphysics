@@ -1,0 +1,22 @@
+# Wave 3 · 4/7: exam mode
+exam_title|Exam mode|İmtahan rejimi|وضع الامتحان|Sınav modu|Режим экзамена|Mode examen|Prüfungsmodus|Modo examen|Modo exame|Mode ujian|امتحانی موڈ
+exam_subtitle|Timed tests from the quiz bank, with results by topic and a history.|Test bankından vaxtlı testlər, mövzular üzrə nəticələr və tarixçə.|اختبارات موقوتة من بنك الأسئلة، مع نتائج حسب الموضوع وسجل.|Soru bankından süreli testler; konu bazında sonuçlar ve geçmiş.|Тесты на время из банка вопросов, с результатами по темам и историей.|Tests chronométrés tirés de la banque de questions, avec résultats par thème et historique.|Zeitgesteuerte Tests aus dem Fragenpool, mit Ergebnissen nach Thema und Verlauf.|Pruebas cronometradas del banco de preguntas, con resultados por tema e historial.|Testes cronometrados do banco de perguntas, com resultados por tema e histórico.|Tes berwaktu dari bank soal, dengan hasil per topik dan riwayat.|سوالات کے ذخیرے سے وقت والے ٹیسٹ، موضوع وار نتائج اور تاریخچے کے ساتھ۔
+exam_difficulty|Difficulty|Çətinlik|الصعوبة|Zorluk|Сложность|Difficulté|Schwierigkeit|Dificultad|Dificuldade|Tingkat kesulitan|مشکل کی سطح
+exam_easy|Easy|Asan|سهل|Kolay|Лёгкий|Facile|Leicht|Fácil|Fácil|Mudah|آسان
+exam_medium|Medium|Orta|متوسط|Orta|Средний|Moyen|Mittel|Media|Média|Sedang|درمیانہ
+exam_hard|Hard|Çətin|صعب|Zor|Сложный|Difficile|Schwer|Difícil|Difícil|Sulit|مشکل
+exam_questions|Questions|Suallar|الأسئلة|Sorular|Вопросы|Questions|Fragen|Preguntas|Perguntas|Soal|سوالات
+exam_minutes|Time limit (minutes)|Vaxt həddi (dəqiqə)|المهلة (بالدقائق)|Süre sınırı (dakika)|Лимит времени (минуты)|Durée (minutes)|Zeitlimit (Minuten)|Tiempo límite (minutos)|Tempo limite (minutos)|Batas waktu (menit)|وقت کی حد (منٹ)
+exam_start|Start exam|İmtahana başla|ابدأ الامتحان|Sınavı başlat|Начать экзамен|Commencer l'examen|Prüfung starten|Empezar examen|Iniciar exame|Mulai ujian|امتحان شروع کریں
+exam_history|History|Tarixçə|السجل|Geçmiş|История|Historique|Verlauf|Historial|Histórico|Riwayat|تاریخچہ
+exam_no_history|No exams yet.|Hələ imtahan yoxdur.|لا توجد امتحانات بعد.|Henüz sınav yok.|Экзаменов пока нет.|Aucun examen pour l'instant.|Noch keine Prüfungen.|Aún no hay exámenes.|Ainda não há exames.|Belum ada ujian.|ابھی کوئی امتحان نہیں۔
+exam_clear_history|Clear history|Tarixçəni təmizlə|مسح السجل|Geçmişi temizle|Очистить историю|Effacer l'historique|Verlauf löschen|Borrar historial|Limpar histórico|Hapus riwayat|تاریخچہ صاف کریں
+exam_prev|Previous|Əvvəlki|السابق|Önceki|Назад|Précédente|Zurück|Anterior|Anterior|Sebelumnya|پچھلا
+exam_submit|Submit|Təhvil ver|تسليم|Teslim et|Сдать|Remettre|Abgeben|Entregar|Entregar|Kumpulkan|جمع کرائیں
+exam_submit_confirm|Submit the exam now? Unanswered questions: %1$d.|İmtahan indi təhvil verilsin? Cavabsız suallar: %1$d.|هل تريد تسليم الامتحان الآن؟ أسئلة دون إجابة: %1$d.|Sınav şimdi teslim edilsin mi? Boş sorular: %1$d.|Сдать экзамен сейчас? Без ответа: %1$d.|Remettre l'examen maintenant ? Questions sans réponse : %1$d.|Prüfung jetzt abgeben? Unbeantwortet: %1$d.|¿Entregar el examen ahora? Preguntas sin responder: %1$d.|Entregar o exame agora? Perguntas sem resposta: %1$d.|Kumpulkan ujian sekarang? Soal belum dijawab: %1$d.|کیا امتحان ابھی جمع کرائیں؟ بغیر جواب سوالات: %1$d۔
+exam_results|Results|Nəticələr|النتائج|Sonuçlar|Результаты|Résultats|Ergebnisse|Resultados|Resultados|Hasil|نتائج
+exam_time_used|Time used|Sərf olunan vaxt|الوقت المستغرق|Kullanılan süre|Затрачено времени|Temps utilisé|Benötigte Zeit|Tiempo usado|Tempo usado|Waktu terpakai|استعمال شدہ وقت
+exam_unanswered|Unanswered|Cavabsız|دون إجابة|Boş|Без ответа|Sans réponse|Unbeantwortet|Sin responder|Sem resposta|Tidak dijawab|بغیر جواب
+exam_timed_out|Time ran out; the exam was submitted automatically.|Vaxt bitdi; imtahan avtomatik təhvil verildi.|انتهى الوقت؛ سُلّم الامتحان تلقائيًا.|Süre doldu; sınav otomatik olarak teslim edildi.|Время вышло; экзамен сдан автоматически.|Temps écoulé ; l'examen a été remis automatiquement.|Die Zeit ist abgelaufen; die Prüfung wurde automatisch abgegeben.|Se acabó el tiempo; el examen se entregó automáticamente.|O tempo acabou; o exame foi entregue automaticamente.|Waktu habis; ujian dikumpulkan otomatis.|وقت ختم ہو گیا؛ امتحان خودبخود جمع ہو گیا۔
+exam_by_topic|By topic|Mövzular üzrə|حسب الموضوع|Konuya göre|По темам|Par thème|Nach Thema|Por tema|Por tema|Per topik|موضوع وار
+exam_review|Review your mistakes|Səhvlərinizə baxın|راجع أخطاءك|Hatalarınızı gözden geçirin|Разбор ошибок|Revoir vos erreurs|Fehler ansehen|Revisa tus errores|Reveja seus erros|Tinjau kesalahan Anda|اپنی غلطیاں دیکھیں

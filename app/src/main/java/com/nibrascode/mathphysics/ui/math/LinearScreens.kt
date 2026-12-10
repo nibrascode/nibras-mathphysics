@@ -12,7 +12,14 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.nibrascode.mathphysics.R
 import com.nibrascode.mathphysics.engine.core.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.nibrascode.mathphysics.engine.linalg.DMatrix
+import com.nibrascode.mathphysics.engine.linalg.LinearAlgebra
+import com.nibrascode.mathphysics.engine.linalg.LinearSolution
 import com.nibrascode.mathphysics.engine.linalg.RMatrix
 import com.nibrascode.mathphysics.engine.linalg.Vectors
 import com.nibrascode.mathphysics.ui.common.*
@@ -29,7 +36,7 @@ fun parseMatrix(text: String): RMatrix {
     }
     if (rows.isEmpty()) throw MathException(ErrorCode.EMPTY_INPUT)
     if (rows.any { it.size != rows[0].size }) throw MathException(ErrorCode.MATRIX_SIZE)
-    return RMatrix.of(rows)
+    return RMatrix.of(rows).also { com.nibrascode.mathphysics.engine.linalg.LinearAlgebra.checkSize(it) }
 }
 
 fun parseVector(text: String): DoubleArray = text.split(Regex("[\\s,;]+")).filter { it.isNotEmpty() }.map { parseNumber(it) ?: throw MathException(ErrorCode.INVALID_INPUT, it) }.toDoubleArray()
@@ -48,7 +55,46 @@ fun MatrixView(m: List<List<String>>) {
     }
 }
 
-private enum class MatOp(val label: Int) { DET(R.string.mat_det), INV(R.string.mat_inverse), TRANSPOSE(R.string.mat_transpose), RANK(R.string.mat_rank), RREF(R.string.mat_rref),
+/** A rows × cols grid of cells (1…6 each) with − / + steppers; [text] is "a b\nc d". */
+@Composable
+fun MatrixGrid(label: String, text: String, onChange: (String) -> Unit, fixedCols: Int? = null) {
+    val src = text.lines().map { l -> l.trim().split(Regex("[\\s,;]+")).filter { it.isNotEmpty() } }.filter { it.isNotEmpty() }
+    val rows = src.size.coerceIn(1, LinearAlgebra.MAX)
+    val cols = (fixedCols ?: (src.maxOfOrNull { it.size } ?: 1)).coerceIn(1, LinearAlgebra.MAX)
+    val cells = LinearAlgebra.cells(text, rows, cols)
+    fun resize(r: Int, c: Int) = onChange(LinearAlgebra.gridText(LinearAlgebra.cells(text, r.coerceIn(1, LinearAlgebra.MAX), c.coerceIn(1, LinearAlgebra.MAX))))
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Stepper(stringResource(R.string.mat_rows), rows) { resize(it, cols) }
+            if (fixedCols == null) Stepper(stringResource(R.string.mat_cols), cols) { resize(rows, it) }
+        }
+        Ltr {
+            Column(Modifier.horizontalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                cells.forEachIndexed { i, row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        row.forEachIndexed { j, v ->
+                            OutlinedTextField(v, { nv -> onChange(LinearAlgebra.gridText(cells.mapIndexed { a, r -> r.mapIndexed { b, x -> if (a == i && b == j) nv.replace(" ", "") else x } })) },
+                                Modifier.width(72.dp).semantics { contentDescription = "$label ${i + 1},${j + 1}" }, singleLine = true,
+                                textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Stepper(label: String, value: Int, onChange: (Int) -> Unit) {
+    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        IconButton(onClick = { onChange(value - 1) }, enabled = value > 1) { Icon(Icons.Default.Remove, "$label −") }
+        Text("$value", modifier = Modifier.semantics { contentDescription = "$label $value" })
+        IconButton(onClick = { onChange(value + 1) }, enabled = value < LinearAlgebra.MAX) { Icon(Icons.Default.Add, "$label +") }
+    }
+}
+
+private enum class MatOp(val label: Int) { SOLVE(R.string.mat_solve), DET(R.string.mat_det), INV(R.string.mat_inverse), TRANSPOSE(R.string.mat_transpose), RANK(R.string.mat_rank), RREF(R.string.mat_rref),
     EIGEN(R.string.mat_eigen), CHARPOLY(R.string.mat_charpoly), TRACE(R.string.mat_trace), NULL(R.string.mat_nullspace), ADD(R.string.mat_add), SUB(R.string.mat_sub), MUL(R.string.mat_mul) }
 
 @Composable
@@ -58,17 +104,29 @@ fun MatrixScreen() {
     var a by rememberSaveable { mutableStateOf("2 1\n1 3") }
     var b by rememberSaveable { mutableStateOf("1 0\n0 1") }
     var op by rememberSaveable { mutableStateOf(MatOp.DET) }
+    var bv by rememberSaveable { mutableStateOf("1\n2") }
     data class Out(val matrix: List<List<String>>? = null, val text: String? = null, val steps: List<Step> = emptyList(), val exact: Boolean = true)
     var res by remember { mutableStateOf<Result<Out>?>(null) }
     ToolScaffold(stringResource(R.string.math_matrix)) {
-        Text(stringResource(R.string.mat_hint), style = MaterialTheme.typography.bodySmall)
-        ExprField(a, { a = it }, stringResource(R.string.mat_a), singleLine = false, minLines = 3)
-        if (op in setOf(MatOp.ADD, MatOp.SUB, MatOp.MUL)) ExprField(b, { b = it }, stringResource(R.string.mat_b), singleLine = false, minLines = 3)
+        Text(stringResource(R.string.mat_grid_hint), style = MaterialTheme.typography.bodySmall)
         ChipRow(MatOp.entries, op, { stringResource(it.label) }) { op = it }
+        MatrixGrid(stringResource(R.string.mat_a), a, { a = it })
+        if (op in setOf(MatOp.ADD, MatOp.SUB, MatOp.MUL)) MatrixGrid(stringResource(R.string.mat_b), b, { b = it })
+        if (op == MatOp.SOLVE) MatrixGrid("b", bv, { bv = it }, fixedCols = 1)
         SolveButton(stringResource(R.string.action_calculate)) {
             scope.compute({
                 val m = parseMatrix(a)
                 when (op) {
+                    MatOp.SOLVE -> {
+                        val bb = parseMatrix(bv).let { v -> List(v.rows) { v[it, 0] } }
+                        fun vec(v: List<Rational>) = "(" + v.joinToString(", ") { NumberFormatter.formatRational(it) } + ")"
+                        val steps = listOf(Step(StepKind.GAUSS_ELIMINATION))
+                        when (val s = LinearAlgebra.solve(m, bb)) {
+                            is LinearSolution.Unique -> Out(text = s.x.indices.joinToString("\n") { "x${it + 1} = " + NumberFormatter.formatRational(s.x[it]) }, steps = steps + s.ops.take(60).map { Step(StepKind.ROW_OPERATION, it) })
+                            is LinearSolution.Infinite -> Out(text = "x = " + vec(s.particular) + s.basis.indices.joinToString("") { " + t${it + 1}·" + vec(s.basis[it]) }, steps = steps + s.ops.take(60).map { Step(StepKind.ROW_OPERATION, it) })
+                            is LinearSolution.None -> throw MathException(ErrorCode.NO_SOLUTION)
+                        }
+                    }
                     MatOp.DET -> { val r = m.rref(m.cols, true); Out(text = NumberFormatter.formatRational(m.determinant()), steps = listOf(Step(StepKind.GAUSS_ELIMINATION)) + r.ops.take(40).map { Step(StepKind.ROW_OPERATION, it) }) }
                     MatOp.INV -> Out(m.inverse().toStrings())
                     MatOp.TRANSPOSE -> Out(m.transpose().toStrings())
