@@ -831,6 +831,11 @@
     <string name="fig_live">Şekil (canlı güncellenir)</string>
     <string name="fig_adjust">Kaydırıcılarla ayarlayın</string>
     <string name="home_tools">Araçlar</string>
+    <string name="td_fullscreen">Tam ekran</string>
+    <string name="td_fullscreen_exit">Tam ekrandan çık</string>
+    <string name="td_auto_rotate">Otomatik döndür</string>
+    <string name="td_zoom_in">Yakınlaştır</string>
+    <string name="td_zoom_out">Uzaklaştır</string>
     <string name="co_area">P₁P₂P₃ üçgeninin alanı</string>
     <string name="co_circle">Üç noktadan geçen çember</string>
     <string name="co_point_line">P₃ noktasının P₁P₂ doğrusuna uzaklığı</string>

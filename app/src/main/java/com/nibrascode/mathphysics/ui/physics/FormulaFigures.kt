@@ -77,9 +77,9 @@ object FormulaFigures {
             "string_harmonic" -> WaveFig(g("L", 1.0), g("f", 1.0), g("n", 1.0).roundToInt().coerceIn(1, 12))
             "centripetal_acc", "centripetal_force", "angular_speed", "period_circular" -> CircleFig(g("r", 1.0), g("v", g("omega", 1.0) * g("r", 1.0)))
             "gravity_law", "orbital_speed", "escape_speed", "kepler3" -> OrbitFig(g("r", g("a", 1.0)), id == "escape_speed")
-            "sphere_volume", "sphere_area" -> SolidFig { s -> Meshes.parametric(36, 18, 0.0, 2 * PI, 0.0, PI) { a, b -> V3(sin(b) * cos(a), sin(b) * sin(a), cos(b)) * (g("r", 1.0) * s) } to g("r", 1.0) }
-            "cylinder_volume", "cylinder_area" -> SolidFig { s -> Meshes.frustum(g("r", 1.0) * s, g("r", 1.0) * s, g("h", 2.0) * s, 36) to max(g("r", 1.0), g("h", 2.0) / 2) }
-            "cone_volume" -> SolidFig { s -> Meshes.frustum(g("r", 1.0) * s, 0.0, g("h", 2.0) * s, 36) to max(g("r", 1.0), g("h", 2.0) / 2) }
+            "sphere_volume", "sphere_area" -> SolidFig { s -> Meshes.parametric(64, 32, 0.0, 2 * PI, 0.0, PI) { a, b -> V3(sin(b) * cos(a), sin(b) * sin(a), cos(b)) * (g("r", 1.0) * s) } to g("r", 1.0) }
+            "cylinder_volume", "cylinder_area" -> SolidFig { s -> Meshes.frustum(g("r", 1.0) * s, g("r", 1.0) * s, g("h", 2.0) * s, 64) to max(g("r", 1.0), g("h", 2.0) / 2) }
+            "cone_volume" -> SolidFig { s -> Meshes.frustum(g("r", 1.0) * s, 0.0, g("h", 2.0) * s, 64) to max(g("r", 1.0), g("h", 2.0) / 2) }
             "cube_volume" -> SolidFig(true) { s -> Meshes.box(g("a", 1.0) * s, g("a", 1.0) * s, g("a", 1.0) * s) to g("a", 1.0) / 2 }
             "box_volume", "box_diagonal" -> SolidFig(true) { s -> Meshes.box(g("a", 1.0) * s, g("b", 1.0) * s, g("c", 1.0) * s) to maxOf(g("a", 1.0), g("b", 1.0), g("c", 1.0)) / 2 }
             "pyramid_volume" -> SolidFig(true) { s -> val a = sqrt(g("A_b", 1.0).coerceAtLeast(0.0)); Meshes.pyramid(a * s, a * s, g("h", 1.0) * s) to max(a, g("h", 1.0)) / 2 }
@@ -285,9 +285,11 @@ object FormulaFigures {
         // first pass for the size; the scale factor keeps the object inside the view yet growing with the values
         val (_, half) = build(1.0)
         val ref = stableRef(half)
-        val (mesh, _) = build(1.2 / ref)
-        val view = rememberViewState(9.0)
-        Viewport3D(Scene(meshes = listOf(SceneMesh(mesh, if (edges) Steel else Gold, edges = edges))), view, height = 240.dp)
+        val (target, _) = build(1.2 / ref)
+        val mesh = rememberMorph(target)
+        val view = rememberViewState(9.0, autoRotate = true)
+        val bottom = mesh.vertices.filter { it.isFinite }.minOfOrNull { it.z } ?: -1.0
+        Viewport3D(Scene(meshes = listOf(SceneMesh(mesh, if (edges) Steel else Gold, edges = edges, material = Material.GLOSSY, closed = true)), shadowZ = bottom - 0.02), view, height = 240.dp)
     }
 
     @Composable
@@ -322,68 +324,99 @@ object FormulaFigures {
     }
 
     // ------------------------------------------------------------------ 3D scenes
+    // Every 3D figure plays by default (paused by default when system animations are off), has a play/pause button
+    // and glides to new slider values instead of jumping.
     @Composable
-    private fun Projectile3D(v0: Double, th: Double, g: Double, y0: Double) {
+    private fun Projectile3D(v0In: Double, thIn: Double, gIn: Double, y0In: Double) {
+        val play = rememberPlaying()
+        val v0 = smoothValue(v0In); val th = smoothValue(thIn); val g = smoothValue(gIn); val y0 = smoothValue(y0In)
         val vy = v0 * sin(th); val vx = v0 * cos(th)
         val T = (vy + sqrt(max(0.0, vy * vy + 2 * g * y0))) / g
         val range = vx * T; val hmax = y0 + if (vy > 0) vy * vy / (2 * g) else 0.0
         val ref = stableRef(max(range, hmax))
-        val t = animatedTime(true)
-        val tt = if (T.isFinite() && T > 0) (t % (T + 0.6)).coerceAtMost(T) else 0.0
-        val path = if (T.isFinite() && T > 0) (0..80).map { val s = T * it / 80; vx * s to y0 + vy * s - g * s * s / 2 } else emptyList()
+        val ok = T.isFinite() && T > 0
+        val pause = 0.9
+        val cycle = if (ok) T + pause else 1.0
+        val ph = animatedPhase(1 / cycle, play.value)
+        val tc = if (ok) (ph - floor(ph)) * cycle else 0.0
+        val tt = tc.coerceAtMost(if (ok) T else 0.0)
+        fun at(s: Double) = vx * s to y0 + vy * s - g * s * s / 2
+        val path = if (ok) (0..80).map { at(T * it / 80) } else emptyList()
+        val trail = if (ok && tt > 0) (0..14).map { at(max(0.0, tt - 0.22 * T * (1 - it / 14.0))) } else emptyList()
+        val impact = if (ok && tc > T) range to (tc - T) / pause else null
         val view = rememberViewState(5.2, yaw = 0.3, pitch = 0.35)
-        Viewport3D(Scenes3D.projectile(path, null, vx * tt to y0 + vy * tt - g * tt * tt / 2, vx to vy - g * tt, v0, y0, th, range, if (vy > 0) vx * vy / g else 0.0, hmax, ref * 1.2), view, height = 260.dp)
+        Viewport3D(Scenes3D.projectile(path, null, at(tt), vx to vy - g * tt, v0, y0, th, range, if (vy > 0) vx * vy / g else 0.0, hmax, ref * 1.2, trail, impact),
+            view, height = 260.dp, playing = play)
     }
 
     @Composable
-    private fun Pendulum3D(len: Double, g: Double) {
+    private fun Pendulum3D(lenIn: Double, gIn: Double) {
+        val play = rememberPlaying()
+        val len = smoothValue(lenIn); val g = smoothValue(gIn)
         val ref = stableRef(len)
-        val t = animatedTime(true)
-        val T = 2 * PI * sqrt(len / g)
-        val th = 0.45 * cos(2 * PI * t / T.coerceAtLeast(0.05))
+        val T = (2 * PI * sqrt(len / g)).coerceAtLeast(0.05)
+        val ph = animatedPhase(1 / T, play.value)
+        val amp = 0.45
+        fun th(p: Double) = amp * cos(2 * PI * p)
+        val trail = (10 downTo 1).map { th(ph - 0.014 * it) }
         val view = rememberViewState(5.5, yaw = 0.5, pitch = 0.25)
-        Viewport3D(Scenes3D.pendulum((1.6 * len / ref).coerceIn(0.3, 3.5), th, 0.45), view, height = 260.dp)
+        Viewport3D(Scenes3D.pendulum((1.6 * len / ref).coerceIn(0.3, 3.5), th(ph), amp, trail), view, height = 260.dp, playing = play)
     }
 
     @Composable
-    private fun Spring3D(m: Double, k: Double, stretch: Double?) {
-        val t = animatedTime(true)
-        val T = 2 * PI * sqrt(m / k)
+    private fun Spring3D(mIn: Double, kIn: Double, stretchIn: Double?) {
+        val play = rememberPlaying()
+        val m = smoothValue(mIn); val k = smoothValue(kIn)
+        val stretch = stretchIn?.let { smoothValue(it) }
+        val T = (2 * PI * sqrt(m / k)).coerceAtLeast(0.05)
+        val ph = animatedPhase(1 / T, play.value)
         val refM = stableRef(m)
-        val x = stretch ?: (0.25 * cos(2 * PI * t / T.coerceAtLeast(0.05)))
-        val refX = stableRef(max(abs(x), 0.25))
+        // Hooke's law figure: the block breathes gently around the given stretch so the spring never looks frozen
+        val x = stretch?.let { it * (1 + 0.08 * sin(2 * PI * ph)) } ?: (0.25 * cos(2 * PI * ph))
+        val refX = stableRef(max(abs(stretch ?: x), 0.25))
         val bw = 0.3 * (m / refM).pow(1.0 / 3).coerceIn(0.4, 1.8)
         val view = rememberViewState(4.4, yaw = 0.35, pitch = 0.45)
-        Viewport3D(Scenes3D.spring(x / refX * 0.5, bw, (0.06 * (1 + sqrt(k) / 10)).coerceAtMost(0.22), stretch?.let { x }), view, height = 220.dp)
+        Viewport3D(Scenes3D.spring(x / refX * 0.5, bw, (0.06 * (1 + sqrt(k) / 10)).coerceAtMost(0.22), stretch?.let { x }), view, height = 220.dp, playing = play)
     }
 
     @Composable
-    private fun Circle3D(r: Double, v: Double) {
+    private fun Circle3D(rIn: Double, vIn: Double) {
+        val play = rememberPlaying()
+        val r = smoothValue(rIn); val v = smoothValue(vIn)
         val ref = stableRef(r)
-        val t = animatedTime(true)
         val om = (v / r).coerceIn(-12.0, 12.0)
+        val ang = animatedPhase(if (om.isFinite()) om else 0.0, play.value)
         val view = rememberViewState(6.0, yaw = 0.6, pitch = 0.6)
-        Viewport3D(Scenes3D.circular((1.5 * r / ref).coerceIn(0.3, 3.5), om * t, om), view, height = 260.dp)
+        Viewport3D(Scenes3D.circular((1.5 * r / ref).coerceIn(0.3, 3.5), ang, om), view, height = 260.dp, playing = play)
     }
 
     @Composable
-    private fun Orbit3DFig(r: Double, escape: Boolean) {
+    private fun Orbit3DFig(rIn: Double, escape: Boolean) {
+        val play = rememberPlaying()
+        val r = smoothValue(rIn)
         val ref = stableRef(r)
-        val t = animatedTime(true)
+        val ang = animatedPhase(0.8, play.value)
         val view = rememberViewState(6.0, yaw = 0.6, pitch = 0.45)
-        Viewport3D(Scenes3D.orbit((1.6 * r / ref).coerceIn(0.6, 3.8), t * 0.8, escape), view, height = 260.dp)
+        Viewport3D(Scenes3D.orbit((1.6 * r / ref).coerceIn(0.6, 3.8), ang, escape), view, height = 260.dp, playing = play)
     }
 
     @Composable
-    private fun FreeFall3D(h: Double, g: Double) {
+    private fun FreeFall3D(hIn: Double, gIn: Double) {
+        val play = rememberPlaying()
+        val h = smoothValue(hIn); val g = smoothValue(gIn)
         val ref = stableRef(h)
-        val t = animatedTime(true)
         val T = sqrt(2 * max(h, 0.0) / g)
-        val tt = if (T > 0) (t % (T + 0.6)).coerceAtMost(T) else 0.0
+        val ok = T.isFinite() && T > 0
+        val pause = 0.9
+        val cycle = if (ok) T + pause else 1.0
+        val ph = animatedPhase(1 / cycle, play.value)
+        val tc = if (ok) (ph - floor(ph)) * cycle else 0.0
+        val tt = tc.coerceAtMost(if (ok) T else 0.0)
         val k = 2.6 / ref
         val hs = (h * k).coerceIn(0.2, 6.0)
-        val y = max(0.0, h - g * tt * tt / 2) * k
+        fun y(s: Double) = (max(0.0, h - g * s * s / 2) * k).coerceAtMost(hs)
+        val strobe = if (ok) (0 until 6).map { T * it / 6 }.filter { it < tt - 1e-9 }.map(::y) else emptyList()
         val view = rememberViewState(6.0, yaw = 0.5, pitch = 0.3)
-        Viewport3D(Scenes3D.freeFall(hs, y.coerceAtMost(hs), if (T > 0) tt / T else 0.0), view, height = 260.dp)
+        Viewport3D(Scenes3D.freeFall(hs, y(tt), if (ok) tt / T else 0.0, strobe, if (ok && tc > T) (tc - T) / pause else null), view, height = 260.dp, playing = play)
     }
 }

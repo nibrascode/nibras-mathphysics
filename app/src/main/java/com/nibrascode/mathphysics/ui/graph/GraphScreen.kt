@@ -256,10 +256,10 @@ internal fun graphScene(fns: List<Pair<Int, (Double) -> Double>>, vp: Viewport, 
             val a = pts[j]; val b = pts[j + 1]
             val ok = a.isFinite && b.isFinite && abs(a.z - b.z) < zMax
             if (ok) faces += Face(intArrayOf(2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2))
-            if (ok) { if (run.isEmpty()) run.add(a); run.add(b) } else if (run.isNotEmpty()) { lines += SceneLine(run, col, 4f); run = ArrayList() }
+            if (ok) { if (run.isEmpty()) run.add(a); run.add(b) } else if (run.isNotEmpty()) { lines += SceneLine(run, col, 3.6f, tube = true); run = ArrayList() }
         }
-        if (run.isNotEmpty()) lines += SceneLine(run, col, 4f)
-        if (faces.isNotEmpty()) meshes += SceneMesh(Mesh(verts, faces), col, alpha = 0.32f)
+        if (run.isNotEmpty()) lines += SceneLine(run, col, 3.6f, tube = true)
+        if (faces.isNotEmpty()) meshes += SceneMesh(Mesh(verts, faces), col, alpha = 0.32f, castShadow = false)
         // lane baseline (the x-axis of this function)
         lines += SceneLine(listOf(V3(-2.4, y0, zBase), V3(2.4, y0, zBase)), axisColor.copy(alpha = 0.35f), 1f)
     }

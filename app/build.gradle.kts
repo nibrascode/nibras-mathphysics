@@ -26,8 +26,8 @@ android {
         minSdk = 26
         targetSdk = 37
         // CI passes its run number; local builds use the next code after 1.0.0. AppGallery needs a higher code than the last upload.
-        versionCode = (System.getenv("NMP_VERSION_CODE") ?: "3").toInt()
-        versionName = "1.1.0"
+        versionCode = (System.getenv("NMP_VERSION_CODE") ?: "4").toInt()
+        versionName = "1.1.1"
         vectorDrawables.useSupportLibrary = true
         // Premium gating lives in data/Data.kt (object Premium). Until Google Play Billing products are
         // configured, enforcement is OFF so every feature is usable (see README "Premium").

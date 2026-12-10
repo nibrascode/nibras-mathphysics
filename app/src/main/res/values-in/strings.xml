@@ -831,6 +831,11 @@
     <string name="fig_live">Gambar (diperbarui langsung)</string>
     <string name="fig_adjust">Atur dengan slider</string>
     <string name="home_tools">Alat</string>
+    <string name="td_fullscreen">Layar penuh</string>
+    <string name="td_fullscreen_exit">Keluar dari layar penuh</string>
+    <string name="td_auto_rotate">Putar otomatis</string>
+    <string name="td_zoom_in">Perbesar</string>
+    <string name="td_zoom_out">Perkecil</string>
     <string name="co_area">Luas segitiga P₁P₂P₃</string>
     <string name="co_circle">Lingkaran melalui tiga titik</string>
     <string name="co_point_line">Jarak P₃ ke garis P₁P₂</string>
