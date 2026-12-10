@@ -1418,6 +1418,16 @@
     <string name="pane_pick_item">Pilih item dari daftar</string>
     <string name="theme_pure_black">Tema gelap hitam pekat</string>
     <string name="theme_pure_black_desc">Latar hitam pada tema gelap; menghemat daya di layar OLED.</string>
+    <string name="settings_text_size">Ukuran teks</string>
+    <string name="settings_text_size_desc">Diterapkan di atas ukuran font sistem. Layar menyesuaikan untuk teks besar.</string>
+    <string name="a11y_expand">Bentangkan</string>
+    <string name="a11y_collapse">Ciutkan</string>
+    <string name="a11y_describe_scene">Jelaskan adegan 3D</string>
+    <string name="a11y_scene">Tampilan 3D</string>
+    <string name="a11y_scene_title">Tampilan 3D %1$s</string>
+    <string name="a11y_scene_counts" formatted="false">%1$d bangun ruang, %2$d kurva, %3$d panah, %4$d titik</string>
+    <string name="a11y_scene_labels">Label: %1$s</string>
+    <string name="a11y_scene_space">Dengan latar luar angkasa berbintang</string>
     <string name="exam_title">Mode ujian</string>
     <string name="exam_subtitle">Tes berwaktu dari bank soal, dengan hasil per topik dan riwayat.</string>
     <string name="exam_difficulty">Tingkat kesulitan</string>

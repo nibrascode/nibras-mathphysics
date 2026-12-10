@@ -1418,6 +1418,16 @@
     <string name="pane_pick_item">Choose an item from the list</string>
     <string name="theme_pure_black">Pure black dark theme</string>
     <string name="theme_pure_black_desc">Black backgrounds in the dark theme; saves power on OLED screens.</string>
+    <string name="settings_text_size">Text size</string>
+    <string name="settings_text_size_desc">Applied on top of the system font size. Screens reflow for large text.</string>
+    <string name="a11y_expand">Expand</string>
+    <string name="a11y_collapse">Collapse</string>
+    <string name="a11y_describe_scene">Describe the 3D scene</string>
+    <string name="a11y_scene">3D view</string>
+    <string name="a11y_scene_title">3D view of %1$s</string>
+    <string name="a11y_scene_counts" formatted="false">%1$d solid shapes, %2$d curves, %3$d arrows, %4$d points</string>
+    <string name="a11y_scene_labels">Labelled: %1$s</string>
+    <string name="a11y_scene_space">Shown against a starry space background</string>
     <string name="exam_title">Exam mode</string>
     <string name="exam_subtitle">Timed tests from the quiz bank, with results by topic and a history.</string>
     <string name="exam_difficulty">Difficulty</string>

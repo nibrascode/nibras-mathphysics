@@ -29,6 +29,9 @@ import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -136,16 +139,20 @@ fun Viewport3D(scene: Scene, state: ViewState, modifier: Modifier = Modifier, he
         }
     }
     val labelColor = MaterialTheme.colorScheme.onSurface
-    Box(modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp))) {
+    val description = sceneDescription(scene)
+    var describe by rememberSaveable { mutableStateOf(false) }
+    Box(modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp)).semantics { contentDescription = description }) {
         SceneCanvas(scene, state, Modifier.fillMaxSize())
         Row(Modifier.align(Alignment.TopEnd).padding(6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             playing?.let { p -> OverlayButton(if (p.value) Icons.Default.Pause else Icons.Default.PlayArrow, stringResource(if (p.value) R.string.action_pause else R.string.action_start)) { p.value = !p.value } }
             OverlayButton(Icons.Default.Refresh, stringResource(R.string.graph_reset)) { state.reset() }
+            OverlayButton(Icons.Default.Info, stringResource(R.string.a11y_describe_scene), selected = describe) { describe = !describe }
             OverlayButton(Icons.Default.Fullscreen, stringResource(R.string.td_fullscreen)) { full = true }
         }
-        Text(stringResource(R.string.td_rotate_hint), Modifier.align(Alignment.BottomStart).padding(8.dp), style = MaterialTheme.typography.labelSmall,
-            color = (if (scene.backdrop == Backdrop.SPACE) Color.White else labelColor).copy(alpha = 0.6f))
+        Text(stringResource(R.string.td_rotate_hint), Modifier.align(Alignment.BottomStart).padding(8.dp).clearAndSetSemantics {}, style = MaterialTheme.typography.labelSmall,
+            color = (if (scene.backdrop == Backdrop.SPACE) Color.White else labelColor).copy(alpha = 0.75f))
     }
+    if (describe) Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
     if (full) Dialog(onDismissRequest = { full = false }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         ImmersiveDialogWindow()
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
@@ -190,7 +197,8 @@ private fun ImmersiveDialogWindow() {
 @Composable
 private fun OverlayButton(icon: ImageVector, description: String, selected: Boolean = false, onClick: () -> Unit) {
     FilledTonalIconButton(
-        onClick = onClick, modifier = Modifier.size(34.dp),
+        // 34 dp visually, 48 dp touch target
+        onClick = onClick, modifier = Modifier.minimumInteractiveComponentSize().size(34.dp),
         colors = IconButtonDefaults.filledTonalIconButtonColors(
             containerColor = (if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface).copy(alpha = 0.78f),
         ),
@@ -333,4 +341,18 @@ fun VectorsView(vectors: List<DoubleArray>, labels: List<String>) {
         Scene(arrows = vectors.mapIndexed { i, v -> SceneArrow(V3.ZERO, V3(v[0] * k, v[1] * k, v[2] * k), colors[i % colors.size], labels.getOrNull(i)) }, axes = 2.4),
         state, height = 260.dp
     )
+}
+
+/** Spoken (and optionally shown) description of a scene: the screen it belongs to, what it contains, and how to move it. */
+@Composable
+fun sceneDescription(scene: Scene): String {
+    val s = remember(scene) { com.nibrascode.mathphysics.ui.common.A11y.summarize(scene) }
+    val title = com.nibrascode.mathphysics.ui.common.LocalScreenTitle.current
+    val parts = ArrayList<String>()
+    parts += if (title.isNotBlank()) stringResource(R.string.a11y_scene_title, title) else stringResource(R.string.a11y_scene)
+    parts += stringResource(R.string.a11y_scene_counts, s.solids, s.curves, s.arrows, s.points)
+    if (s.labels.isNotEmpty()) parts += stringResource(R.string.a11y_scene_labels, s.labels.joinToString(", "))
+    if (s.space) parts += stringResource(R.string.a11y_scene_space)
+    parts += stringResource(R.string.td_rotate_hint)
+    return parts.joinToString(". ")
 }

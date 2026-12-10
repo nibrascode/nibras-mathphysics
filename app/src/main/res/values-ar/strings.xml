@@ -1418,6 +1418,16 @@
     <string name="pane_pick_item">اختر عنصرًا من القائمة</string>
     <string name="theme_pure_black">سمة داكنة بالأسود الخالص</string>
     <string name="theme_pure_black_desc">خلفيات سوداء في السمة الداكنة؛ توفر الطاقة على شاشات OLED.</string>
+    <string name="settings_text_size">حجم النص</string>
+    <string name="settings_text_size_desc">يُطبَّق فوق حجم خط النظام، وتُعاد ترتيب الشاشات للنص الكبير.</string>
+    <string name="a11y_expand">توسيع</string>
+    <string name="a11y_collapse">طي</string>
+    <string name="a11y_describe_scene">وصف المشهد ثلاثي الأبعاد</string>
+    <string name="a11y_scene">عرض ثلاثي الأبعاد</string>
+    <string name="a11y_scene_title">عرض ثلاثي الأبعاد لـ %1$s</string>
+    <string name="a11y_scene_counts" formatted="false">%1$d مجسمات، %2$d منحنيات، %3$d أسهم، %4$d نقاط</string>
+    <string name="a11y_scene_labels">التسميات: %1$s</string>
+    <string name="a11y_scene_space">معروض على خلفية فضاء مرصّع بالنجوم</string>
     <string name="exam_title">وضع الامتحان</string>
     <string name="exam_subtitle">اختبارات موقوتة من بنك الأسئلة، مع نتائج حسب الموضوع وسجل.</string>
     <string name="exam_difficulty">الصعوبة</string>

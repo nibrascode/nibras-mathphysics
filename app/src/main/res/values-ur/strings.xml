@@ -1418,6 +1418,16 @@
     <string name="pane_pick_item">فہرست سے کوئی آئٹم منتخب کریں</string>
     <string name="theme_pure_black">خالص سیاہ تاریک تھیم</string>
     <string name="theme_pure_black_desc">تاریک تھیم میں سیاہ پس منظر؛ OLED اسکرینوں پر توانائی بچاتا ہے۔</string>
+    <string name="settings_text_size">متن کا سائز</string>
+    <string name="settings_text_size_desc">سسٹم فونٹ سائز کے اوپر لاگو ہوتا ہے۔ بڑے متن کے لیے اسکرینیں دوبارہ ترتیب پاتی ہیں۔</string>
+    <string name="a11y_expand">پھیلائیں</string>
+    <string name="a11y_collapse">سمیٹیں</string>
+    <string name="a11y_describe_scene">3D منظر کی وضاحت کریں</string>
+    <string name="a11y_scene">3D منظر</string>
+    <string name="a11y_scene_title">%1$s کا 3D منظر</string>
+    <string name="a11y_scene_counts" formatted="false">%1$d ٹھوس اشکال، %2$d خمیدہ لکیریں، %3$d تیر، %4$d نقاط</string>
+    <string name="a11y_scene_labels">لیبل: %1$s</string>
+    <string name="a11y_scene_space">ستاروں بھرے خلائی پس منظر پر</string>
     <string name="exam_title">امتحانی موڈ</string>
     <string name="exam_subtitle">سوالات کے ذخیرے سے وقت والے ٹیسٹ، موضوع وار نتائج اور تاریخچے کے ساتھ۔</string>
     <string name="exam_difficulty">مشکل کی سطح</string>

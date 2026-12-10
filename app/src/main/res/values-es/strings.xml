@@ -1418,6 +1418,16 @@
     <string name="pane_pick_item">Elige un elemento de la lista</string>
     <string name="theme_pure_black">Tema oscuro negro puro</string>
     <string name="theme_pure_black_desc">Fondos negros en el tema oscuro; ahorra energía en pantallas OLED.</string>
+    <string name="settings_text_size">Tamaño del texto</string>
+    <string name="settings_text_size_desc">Se aplica sobre el tamaño de letra del sistema. Las pantallas se reorganizan para texto grande.</string>
+    <string name="a11y_expand">Expandir</string>
+    <string name="a11y_collapse">Contraer</string>
+    <string name="a11y_describe_scene">Describir la escena 3D</string>
+    <string name="a11y_scene">Vista 3D</string>
+    <string name="a11y_scene_title">Vista 3D de %1$s</string>
+    <string name="a11y_scene_counts" formatted="false">%1$d sólidos, %2$d curvas, %3$d flechas, %4$d puntos</string>
+    <string name="a11y_scene_labels">Etiquetas: %1$s</string>
+    <string name="a11y_scene_space">Sobre un fondo de espacio estrellado</string>
     <string name="exam_title">Modo examen</string>
     <string name="exam_subtitle">Pruebas cronometradas del banco de preguntas, con resultados por tema e historial.</string>
     <string name="exam_difficulty">Dificultad</string>

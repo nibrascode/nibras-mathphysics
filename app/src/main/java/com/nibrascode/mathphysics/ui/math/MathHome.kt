@@ -59,8 +59,8 @@ fun MathHome() {
             }
             item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { FavoritesStrip() }
             items(MATH_TOOLS) { t ->
-                ElevatedCard(onClick = { env.navigate("math/${t.id}") }, modifier = Modifier.height(104.dp)) {
-                    Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                ElevatedCard(onClick = { env.navigate("math/${t.id}") }, modifier = Modifier.heightIn(min = 104.dp)) {
+                    Column(Modifier.fillMaxWidth().heightIn(min = 104.dp).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(t.icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
                         Spacer(Modifier.height(8.dp))
                         Text(stringResource(t.title), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, maxLines = 2)

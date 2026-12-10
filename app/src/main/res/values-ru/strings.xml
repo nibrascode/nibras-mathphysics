@@ -1418,6 +1418,16 @@
     <string name="pane_pick_item">Выберите пункт в списке</string>
     <string name="theme_pure_black">Тёмная тема с чистым чёрным</string>
     <string name="theme_pure_black_desc">Чёрный фон в тёмной теме; экономит энергию на OLED-экранах.</string>
+    <string name="settings_text_size">Размер текста</string>
+    <string name="settings_text_size_desc">Применяется поверх системного размера шрифта. Экраны перестраиваются под крупный текст.</string>
+    <string name="a11y_expand">Развернуть</string>
+    <string name="a11y_collapse">Свернуть</string>
+    <string name="a11y_describe_scene">Описать 3D-сцену</string>
+    <string name="a11y_scene">3D-вид</string>
+    <string name="a11y_scene_title">3D-вид: %1$s</string>
+    <string name="a11y_scene_counts" formatted="false">Тел: %1$d, кривых: %2$d, стрелок: %3$d, точек: %4$d</string>
+    <string name="a11y_scene_labels">Подписи: %1$s</string>
+    <string name="a11y_scene_space">На фоне звёздного неба</string>
     <string name="exam_title">Режим экзамена</string>
     <string name="exam_subtitle">Тесты на время из банка вопросов, с результатами по темам и историей.</string>
     <string name="exam_difficulty">Сложность</string>

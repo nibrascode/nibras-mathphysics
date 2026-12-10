@@ -1418,6 +1418,16 @@
     <string name="pane_pick_item">Siyahıdan bir bənd seçin</string>
     <string name="theme_pure_black">Tam qara tünd mövzu</string>
     <string name="theme_pure_black_desc">Tünd mövzuda qara fon; OLED ekranlarda enerjiyə qənaət edir.</string>
+    <string name="settings_text_size">Mətn ölçüsü</string>
+    <string name="settings_text_size_desc">Sistem şrift ölçüsünün üzərinə tətbiq olunur. Böyük mətn üçün ekranlar yenidən düzülür.</string>
+    <string name="a11y_expand">Genişləndir</string>
+    <string name="a11y_collapse">Yığ</string>
+    <string name="a11y_describe_scene">3D səhnəni təsvir et</string>
+    <string name="a11y_scene">3D görünüş</string>
+    <string name="a11y_scene_title">%1$s üçün 3D görünüş</string>
+    <string name="a11y_scene_counts" formatted="false">%1$d cisim, %2$d əyri, %3$d ox, %4$d nöqtə</string>
+    <string name="a11y_scene_labels">Etiketlər: %1$s</string>
+    <string name="a11y_scene_space">Ulduzlu kosmos fonunda göstərilir</string>
     <string name="exam_title">İmtahan rejimi</string>
     <string name="exam_subtitle">Test bankından vaxtlı testlər, mövzular üzrə nəticələr və tarixçə.</string>
     <string name="exam_difficulty">Çətinlik</string>

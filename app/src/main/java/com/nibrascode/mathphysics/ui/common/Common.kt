@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -88,7 +90,7 @@ fun ToolScaffold(title: String, scroll: Boolean = true, topLevel: Boolean = fals
     val env = LocalEnv.current
     val role = LocalPaneRole.current
     Scaffold(topBar = {
-        TopAppBar(title = { Text(title, maxLines = 1) }, navigationIcon = {
+        TopAppBar(title = { Text(title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() }) }, navigationIcon = {
             if (!topLevel) IconButton(onClick = env.back) {
                 Icon(if (role == PaneRole.DETAIL) Icons.Default.Close else Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back))
             }
@@ -98,8 +100,10 @@ fun ToolScaffold(title: String, scroll: Boolean = true, topLevel: Boolean = fals
         val m = Modifier.padding(pad).fillMaxSize().let { if (scroll) it.verticalScroll(rememberScrollState()) else it }
         // on wide windows the column keeps a readable width, centred
         Box(m, contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.widthIn(max = Adaptive.MaxContentWidth).fillMaxWidth().let { if (scroll) it else it.fillMaxHeight() }.padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+            CompositionLocalProvider(LocalScreenTitle provides title) {
+                Column(Modifier.widthIn(max = Adaptive.MaxContentWidth).fillMaxWidth().let { if (scroll) it else it.fillMaxHeight() }.padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+            }
         }
     }
 }
@@ -144,7 +148,7 @@ fun <T> ChipRow(options: List<T>, selected: T, label: @Composable (T) -> String,
 }
 
 @Composable
-fun SectionTitle(text: String) = Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+fun SectionTitle(text: String) = Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
 
 @Composable
 fun ValueRow(label: String, value: String, mono: Boolean = true) {
@@ -157,9 +161,13 @@ fun ValueRow(label: String, value: String, mono: Boolean = true) {
 @Composable
 fun ExactChip(e: Exactness) {
     val exact = e == Exactness.EXACT
-    AssistChip(onClick = {}, label = { Text(stringResource(if (exact) R.string.label_exact else R.string.label_approx)) },
-        leadingIcon = { Icon(if (exact) Icons.Default.Verified else Icons.Default.Approval, null, Modifier.size(18.dp)) },
-        colors = AssistChipDefaults.assistChipColors(containerColor = if (exact) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer))
+    // a label, not a button: TalkBack reads it as text
+    Surface(shape = MaterialTheme.shapes.small, color = if (exact) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer) {
+        Row(Modifier.padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(if (exact) Icons.Default.Verified else Icons.Default.Approval, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+            Text(stringResource(if (exact) R.string.label_exact else R.string.label_approx), style = MaterialTheme.typography.labelLarge)
+        }
+    }
 }
 
 @Composable
@@ -167,7 +175,7 @@ fun ResultCard(title: String = stringResource(R.string.label_result), exactness:
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).semantics { heading() })
                 exactness?.let { ExactChip(it) }
             }
             content()
@@ -203,7 +211,7 @@ fun StepsCard(steps: List<Step>, initiallyOpen: Boolean = true) {
                 Icon(Icons.Default.FormatListNumbered, null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.label_steps), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                IconButton(onClick = { open = !open }) { Icon(if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null) }
+                IconButton(onClick = { open = !open }) { Icon(if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore, stringResource(if (open) R.string.a11y_collapse else R.string.a11y_expand)) }
             }
             AnimatedVisibility(open) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

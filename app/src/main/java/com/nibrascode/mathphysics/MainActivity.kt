@@ -67,7 +67,11 @@ class MainActivity : AppCompatActivity() {
                     onDispose {}
                 }
                 if (consented) {
-                    NibrasRoot(container, settings, pendingRoute.value) { pendingRoute.value = null }
+                    // the text size from Settings scales on top of the system font size
+                    val d = androidx.compose.ui.platform.LocalDensity.current
+                    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, com.nibrascode.mathphysics.ui.common.A11y.fontScale(d.fontScale, settings.fontScale))) {
+                        NibrasRoot(container, settings, pendingRoute.value) { pendingRoute.value = null }
+                    }
                 } else {
                     // Nothing of the app is shown or stored until the user has accepted the privacy policy.
                     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}

@@ -1418,6 +1418,16 @@
     <string name="pane_pick_item">Listeden bir öğe seçin</string>
     <string name="theme_pure_black">Saf siyah koyu tema</string>
     <string name="theme_pure_black_desc">Koyu temada siyah arka plan; OLED ekranlarda güç tasarrufu sağlar.</string>
+    <string name="settings_text_size">Metin boyutu</string>
+    <string name="settings_text_size_desc">Sistem yazı tipi boyutunun üzerine uygulanır. Ekranlar büyük metne göre yeniden düzenlenir.</string>
+    <string name="a11y_expand">Genişlet</string>
+    <string name="a11y_collapse">Daralt</string>
+    <string name="a11y_describe_scene">3B sahneyi açıkla</string>
+    <string name="a11y_scene">3B görünüm</string>
+    <string name="a11y_scene_title">%1$s için 3B görünüm</string>
+    <string name="a11y_scene_counts" formatted="false">%1$d cisim, %2$d eğri, %3$d ok, %4$d nokta</string>
+    <string name="a11y_scene_labels">Etiketler: %1$s</string>
+    <string name="a11y_scene_space">Yıldızlı uzay arka planında gösterilir</string>
     <string name="exam_title">Sınav modu</string>
     <string name="exam_subtitle">Soru bankından süreli testler; konu bazında sonuçlar ve geçmiş.</string>
     <string name="exam_difficulty">Zorluk</string>

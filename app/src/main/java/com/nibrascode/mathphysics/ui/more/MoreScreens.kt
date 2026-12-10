@@ -141,6 +141,10 @@ fun SettingsScreen() {
             }
             Switch(checked = env.settings.pureBlack, onCheckedChange = { v -> scope.launch { repo.setPureBlack(v) } })
         }
+        SectionTitle(stringResource(R.string.settings_text_size))
+        val scales = com.nibrascode.mathphysics.ui.common.A11y.FONT_SCALES
+        ChipRow(scales, com.nibrascode.mathphysics.ui.common.A11y.nearestScale(env.settings.fontScale), { "${Math.round(it * 100)}%" }) { scope.launch { repo.setFontScale(it) } }
+        Text(stringResource(R.string.settings_text_size_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         SectionTitle(stringResource(R.string.settings_angle))
         ChipRow(AngleMode.entries, env.settings.angle, { stringResource(when (it) { AngleMode.RAD -> R.string.angle_rad; AngleMode.DEG -> R.string.angle_deg; AngleMode.GRAD -> R.string.angle_grad }) }) {
             scope.launch { repo.setAngle(it) }

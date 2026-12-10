@@ -21,7 +21,8 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-val SERIES_COLORS = listOf(Color(0xFF3D8BFD), Color(0xFFE0A526), Color(0xFF2DB37A), Color(0xFFE0525B), Color(0xFF9B6CF0), Color(0xFF00A8B5))
+/** Plot colours; each has ≥ 3:1 contrast (WCAG 1.4.11) on the light and the dark plot backgrounds. */
+val SERIES_COLORS = listOf(Color(0xFF2F86F0), Color(0xFFB97A00), Color(0xFF1E9E64), Color(0xFFE0525B), Color(0xFF9B6CF0), Color(0xFF009AA6))
 
 /** Simple auto-scaled XY plot for result curves (ODE solutions, iterations, distributions…). */
 @Composable
