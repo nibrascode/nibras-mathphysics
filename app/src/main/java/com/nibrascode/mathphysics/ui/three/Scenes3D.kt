@@ -162,21 +162,7 @@ object Scenes3D {
         )
     }
 
-    /** Earth-like planet: ocean/land faces from a cheap smooth noise, turned by [spin] radians about its axis. */
-    fun planet(radius: Double, spin: Double, nu: Int = 44, nv: Int = 22): Mesh {
-        val m = Meshes.parametric(nu, nv, 0.0, 2 * PI, 0.0, PI) { a, b -> V3(sin(b) * cos(a + spin), sin(b) * sin(a + spin), cos(b)) * radius }
-        val ocean = Color(0xFF3F8FD8); val land = Color(0xFF66BB6A); val ice = Color(0xFFECEFF1)
-        val faces = m.faces.mapIndexed { k, f ->
-            val i = k % nu; val j = k / nu
-            val a = 2 * PI * (i + 0.5) / nu; val b = PI * (j + 0.5) / nv
-            val n = sin(3 * a + 1.3) * sin(2 * b + 0.4) + 0.6 * sin(5 * a - 2 * b) + 0.4 * cos(7 * a + 3 * b)
-            val c = when { b < 0.32 || b > PI - 0.32 -> ice; n > 0.45 -> land; else -> ocean }
-            f.copy(color = c.toArgbInt())
-        }
-        return m.copy(faces = faces)
-    }
-
-    /** Circular orbit of radius [r] (scene units) around a spinning planet, tilted for depth; [escape] adds the escape-velocity arrow. */
+    /** Circular orbit of radius [r] (scene units) around an (invisible) central body, tilted for depth; [escape] adds the escape-velocity arrow. */
     fun orbit(r: Double, ang: Double, escape: Boolean): Scene {
         val tilt = 0.35
         fun at(a: Double) = Orbit3D.rotate(V3(r * cos(a), r * sin(a), 0.0), tilt, 0.0, 0.0)
@@ -184,12 +170,11 @@ object Scenes3D {
         val tangent = Orbit3D.rotate(V3(-sin(ang), cos(ang), 0.0), tilt, 0.0, 0.0)
         val streak = (0..30).map { k -> at(ang - 1.1 * (1 - k / 30.0)) }
         return Scene(
-            meshes = listOf(SceneMesh(planet(0.4, ang * 1.6), Color(0xFF66BB6A), material = Material.SATIN, closed = true)),
             lines = listOf(SceneLine(circle(V3.ZERO, r, 120, tilt), Color(0xFF4FC3F7).copy(alpha = 0.8f), 1.8f), SceneLine(streak, Color(0xFFB3E5FC), 6f, fade = true),
                 SceneLine(listOf(V3.ZERO, sat), Color.White.copy(alpha = 0.3f), 1.1f)) +
                 dashed(circle(V3.ZERO, r * 1.25, 96), Color.White.copy(alpha = 0.22f), 1f),
             arrows = if (escape) listOf(SceneArrow(sat, sat + tangent * 0.9, BallC, "vₑ")) else listOf(SceneArrow(sat, sat + tangent * 0.5, Color(0xFFCE93D8), "v")),
-            balls = listOf(SceneBall(V3.ZERO, 0.425, Color(0x664FC3F7), glow = true), SceneBall(sat, 0.09, Color(0xFFCFD8DC))),
+            balls = listOf(SceneBall(sat, 0.09, Color(0xFFCFD8DC))),
             backdrop = Backdrop.SPACE,
         )
     }
