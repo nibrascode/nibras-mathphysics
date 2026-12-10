@@ -35,13 +35,17 @@ import com.nibrascode.mathphysics.R
 import com.nibrascode.mathphysics.engine.core.*
 import com.nibrascode.mathphysics.engine.solve.RootFinding
 import com.nibrascode.mathphysics.ui.common.*
+import com.nibrascode.mathphysics.engine.three.Mesh
+import com.nibrascode.mathphysics.engine.three.Face
+import com.nibrascode.mathphysics.engine.three.V3
+import com.nibrascode.mathphysics.ui.three.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.*
 
 data class Viewport(val cx: Double = 0.0, val cy: Double = 0.0, val halfW: Double = 10.0)
 
-private data class Analysis(val roots: List<Pair<Int, Double>>, val extrema: List<Triple<Int, Double, Boolean>>, val intersections: List<Triple<Pair<Int, Int>, Double, Double>>)
+internal data class Analysis(val roots: List<Pair<Int, Double>>, val extrema: List<Triple<Int, Double, Boolean>>, val intersections: List<Triple<Pair<Int, Int>, Double, Double>>)
 
 /** Finds sign changes on a fine grid, then polishes each bracket with Brent's method. */
 private fun rootsOf(f: (Double) -> Double, a: Double, b: Double, n: Int = 800): List<Double> {
@@ -64,7 +68,7 @@ private fun rootsOf(f: (Double) -> Double, a: Double, b: Double, n: Int = 800): 
     return out.distinctBy { (it * 1e9).roundToLong() }
 }
 
-private fun analyse(fs: List<Pair<Int, (Double) -> Double>>, a: Double, b: Double): Analysis {
+internal fun analyse(fs: List<Pair<Int, (Double) -> Double>>, a: Double, b: Double): Analysis {
     val roots = fs.flatMap { (i, f) -> rootsOf(f, a, b).map { i to it } }
     val h = (b - a) * 1e-5
     val ext = fs.flatMap { (i, f) ->
@@ -101,8 +105,15 @@ fun GraphScreen() {
     ToolScaffold(stringResource(R.string.nav_graph), topLevel = true, actions = {
         IconButton(onClick = { vp = Viewport(); trace = null }) { Icon(Icons.Default.CenterFocusStrong, stringResource(R.string.graph_reset)) }
     }) {
-        GraphCanvas(fns, vp, { vp = it }, trace, { trace = it }, analysis)
-        Text(stringResource(R.string.graph_trace), style = MaterialTheme.typography.bodySmall)
+        val mode3d = rememberView3D(default3D = false)
+        ViewModeToggle(mode3d)
+        if (mode3d.value) {
+            Graph3D(fns, vp, analysis)
+            Text(stringResource(R.string.graph_3d_note), style = MaterialTheme.typography.bodySmall)
+        } else {
+            GraphCanvas(fns, vp, { vp = it }, trace, { trace = it }, analysis)
+            Text(stringResource(R.string.graph_trace), style = MaterialTheme.typography.bodySmall)
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { vp = vp.copy(halfW = vp.halfW / 1.5) }) { Icon(Icons.Default.ZoomIn, null) }
             OutlinedButton(onClick = { vp = vp.copy(halfW = vp.halfW * 1.5) }) { Icon(Icons.Default.ZoomOut, null) }
@@ -211,4 +222,63 @@ private fun GraphCanvas(fns: List<Pair<Int, (Double) -> Double>>, vp: Viewport, 
             fns.forEach { (i, f) -> val y = f(x); if (y.isFinite()) drawCircle(SERIES_COLORS[i % SERIES_COLORS.size], 7f, Offset(sx(x), sy(y))) }
         }
     }
+}
+
+/**
+ * 3D view of the same functions: each y = f(x) is drawn on its own lane (depth), with a translucent wall down to
+ * the x-axis so the signed area is visible. Uses the app's software renderer ([Viewport3D]); rotate with one finger.
+ */
+@Composable
+private fun Graph3D(fns: List<Pair<Int, (Double) -> Double>>, vp: Viewport, analysis: Analysis?) {
+    val axisColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val view = rememberViewState(7.0, yaw = 0.45, pitch = 0.42)
+    Viewport3D(graphScene(fns, vp, analysis, axisColor), view, height = 340.dp)
+}
+
+/** Pure scene builder for [Graph3D] (kept separate so it can be unit-tested and previewed). */
+internal fun graphScene(fns: List<Pair<Int, (Double) -> Double>>, vp: Viewport, analysis: Analysis?, axisColor: Color): Scene {
+    val s = 2.4 / vp.halfW
+    val zMax = 2.0
+    fun zOf(y: Double) = (y - vp.cy) * s
+    val zBase = zOf(0.0).coerceIn(-zMax, zMax)
+    val n = fns.size
+    fun lane(k: Int) = (k - (n - 1) / 2.0) * 0.6
+    val meshes = ArrayList<SceneMesh>(); val lines = ArrayList<SceneLine>(); val balls = ArrayList<SceneBall>()
+    val N = 160
+    fns.forEachIndexed { k, (i, f) ->
+        val col = SERIES_COLORS[i % SERIES_COLORS.size]
+        val y0 = lane(k)
+        val pts = (0..N).map { j -> val x = vp.cx - vp.halfW + 2 * vp.halfW * j / N; val z = zOf(f(x)); V3((x - vp.cx) * s, y0, if (z.isFinite() && abs(z) <= zMax) z else Double.NaN) }
+        val verts = ArrayList<V3>(); val faces = ArrayList<Face>()
+        pts.forEach { verts += it; verts += V3(it.x, it.y, zBase) }
+        var run = ArrayList<V3>()
+        for (j in 0 until N) {
+            val a = pts[j]; val b = pts[j + 1]
+            val ok = a.isFinite && b.isFinite && abs(a.z - b.z) < zMax
+            if (ok) faces += Face(intArrayOf(2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2))
+            if (ok) { if (run.isEmpty()) run.add(a); run.add(b) } else if (run.isNotEmpty()) { lines += SceneLine(run, col, 3.6f, tube = true); run = ArrayList() }
+        }
+        if (run.isNotEmpty()) lines += SceneLine(run, col, 3.6f, tube = true)
+        if (faces.isNotEmpty()) meshes += SceneMesh(Mesh(verts, faces), col, alpha = 0.32f, castShadow = false)
+        // lane baseline (the x-axis of this function)
+        lines += SceneLine(listOf(V3(-2.4, y0, zBase), V3(2.4, y0, zBase)), axisColor.copy(alpha = 0.35f), 1f)
+    }
+    fun pos(i: Int, x: Double, y: Double): V3? {
+        val k = fns.indexOfFirst { it.first == i }; if (k < 0) return null
+        val z = zOf(y); return if (z.isFinite() && abs(z) <= zMax) V3((x - vp.cx) * s, lane(k), z) else null
+    }
+    analysis?.let { a ->
+        a.roots.forEach { (i, x) -> pos(i, x, 0.0)?.let { balls += SceneBall(it, 0.06, Color.White) } }
+        a.extrema.forEach { (i, x, _) -> fns.firstOrNull { it.first == i }?.let { (_, f) -> pos(i, x, f(x))?.let { p -> balls += SceneBall(p, 0.07, SERIES_COLORS[i % SERIES_COLORS.size]) } } }
+        a.intersections.forEach { (pair, x, y) -> val p = pos(pair.first, x, y); val q = pos(pair.second, x, y)
+            if (p != null && q != null) lines += SceneLine(listOf(p, q), Color(0xFFE0525B), 2.5f) }
+    }
+    val yAxisX = (-vp.cx * s).coerceIn(-2.4, 2.4)
+    val back = lane(0) - 0.5; val front = lane(n - 1) + 0.5
+    val arrows = listOf(
+        SceneArrow(V3(-2.6, front, zBase), V3(2.7, front, zBase), axisColor, "x"),
+        SceneArrow(V3(yAxisX, front, -zMax), V3(yAxisX, front, zMax + 0.3), axisColor, "y"),
+    )
+    val floor = Scenes3D.floor(-2.4, 2.4, min(back, -0.8), max(front, 0.8), zBase - 0.01, 8, 4, axisColor, 0.08f)
+    return Scene(meshes = meshes, lines = lines, arrows = arrows, balls = balls, floor = listOf(floor))
 }
