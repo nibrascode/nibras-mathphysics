@@ -397,6 +397,16 @@
     <string name="rule_quotient">aturan pembagian</string>
     <string name="rule_trig">aturan trigonometri</string>
     <string name="rule_substitution">substitusi</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">Pindahkan suku konstanta %1$s ke ruas kanan (tandanya berubah)</string>
+    <string name="step_LINEAR_DIVIDE">Bagi kedua ruas dengan koefisien %1$s</string>
+    <string name="step_QUADRATIC_COEFFS">Tentukan koefisien dari ax² + bx + c = 0</string>
+    <string name="step_QUADRATIC_ROOTS">Substitusikan a, b, dan D ke rumus untuk mendapatkan akar-akarnya</string>
+    <string name="step_QUADRATIC_FACTORED">Jadi persamaan dapat ditulis dalam bentuk faktor</string>
+    <string name="step_VIETA_CHECK">Periksa dengan rumus Vieta: jumlah akar −b/a dan hasil kalinya c/a</string>
+    <string name="step_VERIFY_SUBSTITUTE">Periksa: substitusikan setiap solusi ke persamaan awal — kedua ruas sama</string>
+    <string name="step_SYSTEM_DETERMINANT">Hitung determinan D dari matriks koefisien (D ≠ 0 berarti tepat satu solusi)</string>
+    <string name="step_CRAMER_RULE">Aturan Cramer: ganti satu kolom dengan konstanta lalu bagi dengan D</string>
+    <string name="step_SYSTEM_CHECK">Periksa: substitusikan solusi ke setiap persamaan</string>
     <string name="app_name">Nibras Rumus &amp; Kalkulator</string>
     <string name="nav_calculator">Kalkulator</string>
     <string name="nav_math">Matematika</string>

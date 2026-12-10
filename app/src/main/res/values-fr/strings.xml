@@ -397,6 +397,16 @@
     <string name="rule_quotient">règle du quotient</string>
     <string name="rule_trig">règle trigonométrique</string>
     <string name="rule_substitution">changement de variable</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">On fait passer le terme constant %1$s à droite (en changeant son signe)</string>
+    <string name="step_LINEAR_DIVIDE">On divise les deux membres par le coefficient %1$s</string>
+    <string name="step_QUADRATIC_COEFFS">On identifie les coefficients de ax² + bx + c = 0</string>
+    <string name="step_QUADRATIC_ROOTS">On remplace a, b et D dans la formule pour obtenir les racines</string>
+    <string name="step_QUADRATIC_FACTORED">L’équation peut donc s’écrire sous forme factorisée</string>
+    <string name="step_VIETA_CHECK">Vérification par les relations de Viète : somme des racines −b/a, produit c/a</string>
+    <string name="step_VERIFY_SUBSTITUTE">Vérification : on remplace chaque solution dans l’équation de départ — les deux membres sont égaux</string>
+    <string name="step_SYSTEM_DETERMINANT">On calcule le déterminant D de la matrice des coefficients (D ≠ 0 : une seule solution)</string>
+    <string name="step_CRAMER_RULE">Règle de Cramer : on remplace une colonne par les constantes et on divise par D</string>
+    <string name="step_SYSTEM_CHECK">Vérification : on remplace la solution dans chaque équation</string>
     <string name="app_name">Nibras Formules Calculatrice</string>
     <string name="nav_calculator">Calculatrice</string>
     <string name="nav_math">Maths</string>

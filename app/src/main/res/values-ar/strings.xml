@@ -397,6 +397,16 @@
     <string name="rule_quotient">قاعدة القسمة</string>
     <string name="rule_trig">قاعدة مثلثية</string>
     <string name="rule_substitution">التعويض</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">ننقل الحد الثابت %1$s إلى الطرف الأيمن (مع تغيير إشارته)</string>
+    <string name="step_LINEAR_DIVIDE">نقسم الطرفين على المعامل %1$s</string>
+    <string name="step_QUADRATIC_COEFFS">نحدد معاملات المعادلة ax² + bx + c = 0</string>
+    <string name="step_QUADRATIC_ROOTS">نعوض a وb وD في القانون لإيجاد الجذور</string>
+    <string name="step_QUADRATIC_FACTORED">إذن يمكن كتابة المعادلة على صورة حاصل ضرب عوامل</string>
+    <string name="step_VIETA_CHECK">نتحقق بعلاقات فييتا: مجموع الجذرين −b/a وحاصل ضربهما c/a</string>
+    <string name="step_VERIFY_SUBSTITUTE">التحقق: نعوض كل حل في المعادلة الأصلية فيتساوى الطرفان</string>
+    <string name="step_SYSTEM_DETERMINANT">نحسب المحدد D لمصفوفة المعاملات (إذا كان D ≠ 0 فللنظام حل وحيد)</string>
+    <string name="step_CRAMER_RULE">قاعدة كرامر: نستبدل عمودًا بالثوابت ثم نقسم على D</string>
+    <string name="step_SYSTEM_CHECK">التحقق: نعوض الحل في كل معادلة</string>
     <string name="app_name">Nibras صيغ الرياضيات والفيزياء</string>
     <string name="nav_calculator">الآلة الحاسبة</string>
     <string name="nav_math">الرياضيات</string>

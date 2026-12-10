@@ -397,6 +397,16 @@
     <string name="rule_quotient">правило частного</string>
     <string name="rule_trig">тригонометрическое правило</string>
     <string name="rule_substitution">замена переменной</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">Переносим свободный член %1$s в правую часть (меняя знак)</string>
+    <string name="step_LINEAR_DIVIDE">Делим обе части на коэффициент %1$s</string>
+    <string name="step_QUADRATIC_COEFFS">Выписываем коэффициенты уравнения ax² + bx + c = 0</string>
+    <string name="step_QUADRATIC_ROOTS">Подставляем a, b и D в формулу и находим корни</string>
+    <string name="step_QUADRATIC_FACTORED">Значит, уравнение можно записать в виде произведения множителей</string>
+    <string name="step_VIETA_CHECK">Проверяем по теореме Виета: сумма корней равна −b/a, произведение — c/a</string>
+    <string name="step_VERIFY_SUBSTITUTE">Проверка: подставляем каждое решение в исходное уравнение — обе части равны</string>
+    <string name="step_SYSTEM_DETERMINANT">Вычисляем определитель D матрицы коэффициентов (при D ≠ 0 решение единственно)</string>
+    <string name="step_CRAMER_RULE">Правило Крамера: заменяем столбец свободными членами и делим на D</string>
+    <string name="step_SYSTEM_CHECK">Проверка: подставляем решение в каждое уравнение</string>
     <string name="app_name">Nibras Формулы и Калькулятор</string>
     <string name="nav_calculator">Калькулятор</string>
     <string name="nav_math">Математика</string>

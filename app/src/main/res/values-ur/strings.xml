@@ -397,6 +397,16 @@
     <string name="rule_quotient">حاصل تقسیم کا اصول</string>
     <string name="rule_trig">مثلثیاتی اصول</string>
     <string name="rule_substitution">تعویض</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">مستقل رقم %1$s کو دائیں طرف منتقل کریں (علامت بدل جاتی ہے)</string>
+    <string name="step_LINEAR_DIVIDE">دونوں طرف کو عددی سر %1$s سے تقسیم کریں</string>
+    <string name="step_QUADRATIC_COEFFS">ax² + bx + c = 0 کے عددی سر پہچانیں</string>
+    <string name="step_QUADRATIC_ROOTS">جذر معلوم کرنے کے لیے a، b اور D کو فارمولے میں رکھیں</string>
+    <string name="step_QUADRATIC_FACTORED">لہٰذا مساوات کو اجزائے ضربی کی شکل میں لکھا جا سکتا ہے</string>
+    <string name="step_VIETA_CHECK">ویٹا کے فارمولوں سے جانچ: جذروں کا مجموعہ −b/a اور حاصلِ ضرب c/a ہے</string>
+    <string name="step_VERIFY_SUBSTITUTE">جانچ: ہر حل کو اصل مساوات میں رکھیں — دونوں طرف برابر ہیں</string>
+    <string name="step_SYSTEM_DETERMINANT">عددی سر میٹرکس کا ڈیٹرمیننٹ D معلوم کریں (D ≠ 0 کا مطلب ہے صرف ایک حل)</string>
+    <string name="step_CRAMER_RULE">کریمر کا قاعدہ: ایک کالم کو مستقل اعداد سے بدلیں اور D سے تقسیم کریں</string>
+    <string name="step_SYSTEM_CHECK">جانچ: حل کو ہر مساوات میں رکھیں</string>
     <string name="app_name">Nibras فارمولے اور کیلکولیٹر</string>
     <string name="nav_calculator">کیلکولیٹر</string>
     <string name="nav_math">ریاضی</string>

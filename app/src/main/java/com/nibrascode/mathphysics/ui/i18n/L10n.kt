@@ -80,6 +80,16 @@ object L10n {
         StepKind.COMPLEX_ROOT_NOTE -> R.string.step_COMPLEX_ROOT_NOTE
         StepKind.SEARCH_RANGE -> R.string.step_SEARCH_RANGE
         StepKind.DOUBLING_EFFECT -> R.string.step_DOUBLING_EFFECT
+        StepKind.LINEAR_MOVE_CONSTANT -> R.string.step_LINEAR_MOVE_CONSTANT
+        StepKind.LINEAR_DIVIDE -> R.string.step_LINEAR_DIVIDE
+        StepKind.QUADRATIC_COEFFS -> R.string.step_QUADRATIC_COEFFS
+        StepKind.QUADRATIC_ROOTS -> R.string.step_QUADRATIC_ROOTS
+        StepKind.QUADRATIC_FACTORED -> R.string.step_QUADRATIC_FACTORED
+        StepKind.VIETA_CHECK -> R.string.step_VIETA_CHECK
+        StepKind.VERIFY_SUBSTITUTE -> R.string.step_VERIFY_SUBSTITUTE
+        StepKind.SYSTEM_DETERMINANT -> R.string.step_SYSTEM_DETERMINANT
+        StepKind.CRAMER_RULE -> R.string.step_CRAMER_RULE
+        StepKind.SYSTEM_CHECK -> R.string.step_SYSTEM_CHECK
     }
     fun error(v: ErrorCode): Int = when (v) {
         ErrorCode.SYNTAX -> R.string.err_SYNTAX

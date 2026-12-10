@@ -397,6 +397,16 @@
     <string name="rule_quotient">regra do quociente</string>
     <string name="rule_trig">regra trigonométrica</string>
     <string name="rule_substitution">substituição</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">Passamos o termo constante %1$s para o lado direito (trocando o sinal)</string>
+    <string name="step_LINEAR_DIVIDE">Dividimos os dois lados pelo coeficiente %1$s</string>
+    <string name="step_QUADRATIC_COEFFS">Identificamos os coeficientes de ax² + bx + c = 0</string>
+    <string name="step_QUADRATIC_ROOTS">Substituímos a, b e D na fórmula para obter as raízes</string>
+    <string name="step_QUADRATIC_FACTORED">Assim, a equação pode ser escrita na forma fatorada</string>
+    <string name="step_VIETA_CHECK">Verificamos pelas relações de Girard (Viète): soma das raízes −b/a e produto c/a</string>
+    <string name="step_VERIFY_SUBSTITUTE">Verificação: substituímos cada solução na equação original — os dois lados são iguais</string>
+    <string name="step_SYSTEM_DETERMINANT">Calculamos o determinante D da matriz dos coeficientes (D ≠ 0 implica solução única)</string>
+    <string name="step_CRAMER_RULE">Regra de Cramer: substituímos uma coluna pelos termos independentes e dividimos por D</string>
+    <string name="step_SYSTEM_CHECK">Verificação: substituímos a solução em cada equação</string>
     <string name="app_name">Nibras Fórmulas e Calculadora</string>
     <string name="nav_calculator">Calculadora</string>
     <string name="nav_math">Matemática</string>

@@ -397,6 +397,16 @@
     <string name="rule_quotient">bölüm kuralı</string>
     <string name="rule_trig">trigonometrik kural</string>
     <string name="rule_substitution">değişken değiştirme</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">Sabit terim %1$s işaretini değiştirerek sağ tarafa geçiyor</string>
+    <string name="step_LINEAR_DIVIDE">Her iki tarafı %1$s katsayısına bölüyoruz</string>
+    <string name="step_QUADRATIC_COEFFS">ax² + bx + c = 0 denkleminin katsayılarını belirliyoruz</string>
+    <string name="step_QUADRATIC_ROOTS">Kökleri bulmak için a, b ve D\'yi formülde yerine koyuyoruz</string>
+    <string name="step_QUADRATIC_FACTORED">Yani denklem çarpanlarına ayrılmış biçimde yazılabilir</string>
+    <string name="step_VIETA_CHECK">Vieta formülleriyle kontrol: köklerin toplamı −b/a, çarpımı c/a</string>
+    <string name="step_VERIFY_SUBSTITUTE">Kontrol: her çözümü orijinal denklemde yerine koyuyoruz — iki taraf eşit</string>
+    <string name="step_SYSTEM_DETERMINANT">Katsayılar matrisinin D determinantını hesaplıyoruz (D ≠ 0 ise tek çözüm vardır)</string>
+    <string name="step_CRAMER_RULE">Cramer kuralı: bir sütunu sabitlerle değiştirip D\'ye bölüyoruz</string>
+    <string name="step_SYSTEM_CHECK">Kontrol: çözümü her denklemde yerine koyuyoruz</string>
     <string name="app_name">Nibras Formül Hesap Makinesi</string>
     <string name="nav_calculator">Hesap makinesi</string>
     <string name="nav_math">Matematik</string>

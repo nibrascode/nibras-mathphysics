@@ -397,6 +397,16 @@
     <string name="rule_quotient">quotient rule</string>
     <string name="rule_trig">trigonometric rule</string>
     <string name="rule_substitution">substitution</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">Move the constant term %1$s to the right-hand side (change its sign)</string>
+    <string name="step_LINEAR_DIVIDE">Divide both sides by the coefficient %1$s</string>
+    <string name="step_QUADRATIC_COEFFS">Read off the coefficients of ax² + bx + c = 0</string>
+    <string name="step_QUADRATIC_ROOTS">Substitute a, b and D into the formula to get the roots</string>
+    <string name="step_QUADRATIC_FACTORED">So the equation can be written in factored form</string>
+    <string name="step_VIETA_CHECK">Check with Vieta\'s formulas: the sum of the roots is −b/a and their product is c/a</string>
+    <string name="step_VERIFY_SUBSTITUTE">Check: substitute each solution into the original equation — both sides are equal</string>
+    <string name="step_SYSTEM_DETERMINANT">Compute the determinant D of the coefficient matrix (D ≠ 0 means exactly one solution)</string>
+    <string name="step_CRAMER_RULE">Cramer\'s rule: replace one column by the constants and divide by D</string>
+    <string name="step_SYSTEM_CHECK">Check: substitute the solution into every equation</string>
     <string name="app_name">Nibras Formulas &amp; Calculator</string>
     <string name="nav_calculator">Calculator</string>
     <string name="nav_math">Math</string>

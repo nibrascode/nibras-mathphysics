@@ -397,6 +397,16 @@
     <string name="rule_quotient">qismət qaydası</string>
     <string name="rule_trig">triqonometrik qayda</string>
     <string name="rule_substitution">əvəzetmə</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">Sabit hədd %1$s-i işarəsini dəyişərək sağ tərəfə keçiririk</string>
+    <string name="step_LINEAR_DIVIDE">Hər iki tərəfi %1$s əmsalına bölürük</string>
+    <string name="step_QUADRATIC_COEFFS">ax² + bx + c = 0 tənliyinin əmsallarını müəyyən edirik</string>
+    <string name="step_QUADRATIC_ROOTS">Kökləri tapmaq üçün a, b və D-ni düsturda yerinə qoyuruq</string>
+    <string name="step_QUADRATIC_FACTORED">Deməli, tənliyi vuruqlara ayrılmış şəkildə yazmaq olar</string>
+    <string name="step_VIETA_CHECK">Viyet teoremi ilə yoxlayırıq: köklərin cəmi −b/a, hasili isə c/a-dır</string>
+    <string name="step_VERIFY_SUBSTITUTE">Yoxlama: hər həlli ilkin tənlikdə yerinə qoyuruq — hər iki tərəf bərabərdir</string>
+    <string name="step_SYSTEM_DETERMINANT">Əmsallar matrisinin D determinantını hesablayırıq (D ≠ 0 olarsa, yeganə həll var)</string>
+    <string name="step_CRAMER_RULE">Kramer qaydası: bir sütunu sərbəst hədlərlə əvəz edib D-yə bölürük</string>
+    <string name="step_SYSTEM_CHECK">Yoxlama: həlli hər tənlikdə yerinə qoyuruq</string>
     <string name="app_name">Nibras Düsturlar Kalkulyator</string>
     <string name="nav_calculator">Kalkulyator</string>
     <string name="nav_math">Riyaziyyat</string>

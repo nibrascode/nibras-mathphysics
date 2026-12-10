@@ -397,6 +397,16 @@
     <string name="rule_quotient">regla del cociente</string>
     <string name="rule_trig">regla trigonométrica</string>
     <string name="rule_substitution">sustitución</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">Pasamos el término independiente %1$s al lado derecho (cambiando su signo)</string>
+    <string name="step_LINEAR_DIVIDE">Dividimos ambos lados entre el coeficiente %1$s</string>
+    <string name="step_QUADRATIC_COEFFS">Identificamos los coeficientes de ax² + bx + c = 0</string>
+    <string name="step_QUADRATIC_ROOTS">Sustituimos a, b y D en la fórmula para obtener las raíces</string>
+    <string name="step_QUADRATIC_FACTORED">Así, la ecuación se puede escribir en forma factorizada</string>
+    <string name="step_VIETA_CHECK">Comprobamos con las fórmulas de Vieta: la suma de las raíces es −b/a y el producto c/a</string>
+    <string name="step_VERIFY_SUBSTITUTE">Comprobación: sustituimos cada solución en la ecuación original y ambos lados coinciden</string>
+    <string name="step_SYSTEM_DETERMINANT">Calculamos el determinante D de la matriz de coeficientes (D ≠ 0 implica solución única)</string>
+    <string name="step_CRAMER_RULE">Regla de Cramer: sustituimos una columna por los términos independientes y dividimos entre D</string>
+    <string name="step_SYSTEM_CHECK">Comprobación: sustituimos la solución en cada ecuación</string>
     <string name="app_name">Nibras Fórmulas y Calculadora</string>
     <string name="nav_calculator">Calculadora</string>
     <string name="nav_math">Matemáticas</string>

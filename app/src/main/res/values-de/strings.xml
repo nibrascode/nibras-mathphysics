@@ -397,6 +397,16 @@
     <string name="rule_quotient">Quotientenregel</string>
     <string name="rule_trig">trigonometrische Regel</string>
     <string name="rule_substitution">Substitution</string>
+    <string name="step_LINEAR_MOVE_CONSTANT">Den konstanten Term %1$s auf die rechte Seite bringen (Vorzeichen wechselt)</string>
+    <string name="step_LINEAR_DIVIDE">Beide Seiten durch den Koeffizienten %1$s teilen</string>
+    <string name="step_QUADRATIC_COEFFS">Koeffizienten von ax² + bx + c = 0 ablesen</string>
+    <string name="step_QUADRATIC_ROOTS">a, b und D in die Formel einsetzen, um die Lösungen zu erhalten</string>
+    <string name="step_QUADRATIC_FACTORED">Die Gleichung lässt sich also faktorisiert schreiben</string>
+    <string name="step_VIETA_CHECK">Probe mit dem Satz von Vieta: Summe der Lösungen −b/a, Produkt c/a</string>
+    <string name="step_VERIFY_SUBSTITUTE">Probe: jede Lösung in die Ausgangsgleichung einsetzen — beide Seiten sind gleich</string>
+    <string name="step_SYSTEM_DETERMINANT">Determinante D der Koeffizientenmatrix berechnen (D ≠ 0 bedeutet genau eine Lösung)</string>
+    <string name="step_CRAMER_RULE">Cramersche Regel: eine Spalte durch die Konstanten ersetzen und durch D teilen</string>
+    <string name="step_SYSTEM_CHECK">Probe: die Lösung in jede Gleichung einsetzen</string>
     <string name="app_name">Nibras Formeln &amp; Rechner</string>
     <string name="nav_calculator">Rechner</string>
     <string name="nav_math">Mathe</string>
