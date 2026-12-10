@@ -44,6 +44,25 @@ class AppEnv(val container: AppContainer, val settings: AppSettings, val navigat
 }
 val LocalEnv = staticCompositionLocalOf<AppEnv> { error("no env") }
 
+/** The favourite id of the current screen; [ToolScaffold] then shows a star in its top bar. */
+val LocalFavoriteId = staticCompositionLocalOf<String?> { null }
+
+/** Runs [content] as a screen that can be starred under [id] (see [com.nibrascode.mathphysics.data.Favorites]). */
+@Composable
+fun FavoriteScreen(id: String, content: @Composable () -> Unit) = CompositionLocalProvider(LocalFavoriteId provides id, content = content)
+
+@Composable
+fun FavoriteStar(id: String) {
+    val env = LocalEnv.current
+    val scope = rememberCoroutineScope()
+    val favs by env.container.settings.favorites.collectAsState(initial = emptyList())
+    val on = id in favs
+    IconButton(onClick = { scope.launch { try { env.container.settings.toggleFavorite(id) } catch (_: Exception) {} } }) {
+        Icon(if (on) Icons.Default.Star else Icons.Default.StarBorder, stringResource(if (on) R.string.fav_remove else R.string.fav_add),
+            tint = if (on) MaterialTheme.colorScheme.tertiary else LocalContentColor.current)
+    }
+}
+
 // ------------------------------------------------------------------ localized text helpers (context based, usable for PDF too)
 object Txt {
     fun step(ctx: Context, s: Step): String {
@@ -67,13 +86,21 @@ inline fun <T> attempt(block: () -> T): Result<T> = try { Result.success(block()
 @Composable
 fun ToolScaffold(title: String, scroll: Boolean = true, topLevel: Boolean = false, actions: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
     val env = LocalEnv.current
+    val role = LocalPaneRole.current
     Scaffold(topBar = {
         TopAppBar(title = { Text(title, maxLines = 1) }, navigationIcon = {
-            if (!topLevel) IconButton(onClick = env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back)) }
-        }, actions = actions)
-    }) { pad ->
+            if (!topLevel) IconButton(onClick = env.back) {
+                Icon(if (role == PaneRole.DETAIL) Icons.Default.Close else Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back))
+            }
+        }, actions = { LocalFavoriteId.current?.let { FavoriteStar(it) }; actions() },
+            colors = if (role == PaneRole.LIST) TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) else TopAppBarDefaults.topAppBarColors())
+    }, containerColor = if (role == PaneRole.LIST) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.background) { pad ->
         val m = Modifier.padding(pad).fillMaxSize().let { if (scroll) it.verticalScroll(rememberScrollState()) else it }
-        Column(m.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        // on wide windows the column keeps a readable width, centred
+        Box(m, contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.widthIn(max = Adaptive.MaxContentWidth).fillMaxWidth().let { if (scroll) it else it.fillMaxHeight() }.padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        }
     }
 }
 
@@ -95,9 +122,10 @@ fun ExprField(value: String, onChange: (String) -> Unit, label: String, modifier
 }
 
 @Composable
-fun NumField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier) {
+fun NumField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, error: String? = null, trailing: (@Composable () -> Unit)? = null) {
     Ltr {
         OutlinedTextField(value, onChange, label = { Text(label, maxLines = 1) }, singleLine = true, modifier = modifier,
+            isError = error != null, supportingText = error?.let { e -> { Text(e) } }, trailingIcon = trailing,
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, autoCorrectEnabled = false))
     }
