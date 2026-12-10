@@ -841,6 +841,11 @@
     <string name="fig_live">الشكل (يتحدّث مباشرة)</string>
     <string name="fig_adjust">اضبط بالمنزلقات</string>
     <string name="home_tools">الأدوات</string>
+    <string name="td_fullscreen">ملء الشاشة</string>
+    <string name="td_fullscreen_exit">الخروج من ملء الشاشة</string>
+    <string name="td_auto_rotate">تدوير تلقائي</string>
+    <string name="td_zoom_in">تكبير</string>
+    <string name="td_zoom_out">تصغير</string>
     <string name="co_area">مساحة المثلث P₁P₂P₃</string>
     <string name="co_circle">الدائرة المارة بالنقاط الثلاث</string>
     <string name="co_point_line">بعد P₃ عن المستقيم P₁P₂</string>

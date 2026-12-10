@@ -841,6 +841,11 @@
     <string name="fig_live">Figura (atualiza ao vivo)</string>
     <string name="fig_adjust">Ajuste com os controles</string>
     <string name="home_tools">Ferramentas</string>
+    <string name="td_fullscreen">Tela cheia</string>
+    <string name="td_fullscreen_exit">Sair da tela cheia</string>
+    <string name="td_auto_rotate">Rotação automática</string>
+    <string name="td_zoom_in">Aproximar</string>
+    <string name="td_zoom_out">Afastar</string>
     <string name="co_area">Área do triângulo P₁P₂P₃</string>
     <string name="co_circle">Circunferência pelos três pontos</string>
     <string name="co_point_line">Distância de P₃ à reta P₁P₂</string>
