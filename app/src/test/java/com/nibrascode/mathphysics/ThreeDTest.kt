@@ -75,6 +75,13 @@ class ThreeDTest {
         assertTrue(faces.zipWithNext().all { it.first.depth >= it.second.depth })
     }
 
+    @Test fun positivePitchLooksFromAbove() {
+        val cam = Camera(yaw = 0.0, pitch = 0.5, distance = 5.0)
+        // the top of an object is nearer than its bottom, and the far side of the floor rises on screen
+        assertTrue(cam.project(V3(0.0, 0.0, 1.0))!!.z < cam.project(V3(0.0, 0.0, -1.0))!!.z)
+        assertTrue(cam.project(V3(0.0, 1.0, 0.0))!!.y > cam.project(V3(0.0, -1.0, 0.0))!!.y)
+    }
+
     @Test fun surfacesAndCurves() {
         val s = Plot3D.surface("x^2 + y^2", 1.0, 10)
         assertEquals(121, s.vertices.size)
