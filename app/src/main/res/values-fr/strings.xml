@@ -1418,6 +1418,12 @@
     <string name="pane_pick_item">Choisissez un élément dans la liste</string>
     <string name="theme_pure_black">Thème sombre noir pur</string>
     <string name="theme_pure_black_desc">Fonds noirs dans le thème sombre ; économise l\'énergie sur les écrans OLED.</string>
+    <string name="graph_derivative">Dérivée</string>
+    <string name="graph_derivative_note">Les courbes en pointillés montrent f′(x) dans la couleur de chaque fonction.</string>
+    <string name="graph_integral">Intégrale définie</string>
+    <string name="graph_lower">Borne inférieure a</string>
+    <string name="graph_upper">Borne supérieure b</string>
+    <string name="graph_area_note">Aire algébrique : les parties sous l\'axe des x comptent négativement.</string>
     <string name="widget_fotd_title">Formule du jour</string>
     <string name="widget_fotd_desc">Une nouvelle formule de physique chaque jour ; touchez-la pour ouvrir le calcul.</string>
     <string name="widget_calc_title">Calculatrice rapide</string>

@@ -43,6 +43,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.*
 
+/** The shaded definite integral of function [i] between [a] and [b]. */
+internal data class Shade(val i: Int, val a: Double, val b: Double)
+
 data class Viewport(val cx: Double = 0.0, val cy: Double = 0.0, val halfW: Double = 10.0)
 
 internal data class Analysis(val roots: List<Pair<Int, Double>>, val extrema: List<Triple<Int, Double, Boolean>>, val intersections: List<Triple<Pair<Int, Int>, Double, Double>>)
@@ -95,6 +98,14 @@ fun GraphScreen() {
     val compiled = funcs.map { t -> runCatching { val e = Parser.parseExpr(t); if ((e.variables() - setOf("x")).isNotEmpty()) throw MathException(ErrorCode.UNKNOWN_VARIABLE, (e.variables() - setOf("x")).first()); Compiler.compile(e, listOf("x"), angle) } }
     val fns: List<Pair<Int, (Double) -> Double>> = compiled.mapIndexedNotNull { i, r -> r.getOrNull()?.let { g -> val buf = DoubleArray(1); i to { x: Double -> buf[0] = x; g(buf) } } }
     var analysis by remember { mutableStateOf<Analysis?>(null) }
+    var showDeriv by rememberSaveable { mutableStateOf(false) }
+    var showIntegral by rememberSaveable { mutableStateOf(false) }
+    var aText by rememberSaveable { mutableStateOf("0") }
+    var bText by rememberSaveable { mutableStateOf("2") }
+    var intIdx by rememberSaveable { mutableStateOf(0) }
+    val bounds = remember(aText, bText) { attempt { com.nibrascode.mathphysics.engine.calculus.GraphTools.bound(aText) to com.nibrascode.mathphysics.engine.calculus.GraphTools.bound(bText) } }
+    val shadeFn = fns.firstOrNull { it.first == intIdx } ?: fns.firstOrNull()
+    val shade = if (showIntegral && shadeFn != null) bounds.getOrNull()?.let { (lo, hi) -> Shade(shadeFn.first, lo, hi) } else null
     LaunchedEffect(funcs.toList(), vp, angle) {
         analysis = null
         kotlinx.coroutines.delay(150)
@@ -111,17 +122,42 @@ fun GraphScreen() {
             Graph3D(fns, vp, analysis)
             Text(stringResource(R.string.graph_3d_note), style = MaterialTheme.typography.bodySmall)
         } else {
-            GraphCanvas(fns, vp, { vp = it }, trace, { trace = it }, analysis)
+            GraphCanvas(fns, vp, { vp = it }, trace, { trace = it }, analysis, showDeriv, shade)
             Text(stringResource(R.string.graph_trace), style = MaterialTheme.typography.bodySmall)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { vp = vp.copy(halfW = vp.halfW / 1.5) }) { Icon(Icons.Default.ZoomIn, null) }
-            OutlinedButton(onClick = { vp = vp.copy(halfW = vp.halfW * 1.5) }) { Icon(Icons.Default.ZoomOut, null) }
+            OutlinedButton(onClick = { vp = vp.copy(halfW = vp.halfW / 1.5) }) { Icon(Icons.Default.ZoomIn, stringResource(R.string.td_zoom_in)) }
+            OutlinedButton(onClick = { vp = vp.copy(halfW = vp.halfW * 1.5) }) { Icon(Icons.Default.ZoomOut, stringResource(R.string.td_zoom_out)) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(showDeriv, { showDeriv = !showDeriv }, label = { Text(stringResource(R.string.graph_derivative)) }, leadingIcon = { Text("f′") })
+            FilterChip(showIntegral, { showIntegral = !showIntegral }, label = { Text(stringResource(R.string.graph_integral)) }, leadingIcon = { Text("∫") })
+        }
+        if (showDeriv) Text(stringResource(R.string.graph_derivative_note), style = MaterialTheme.typography.bodySmall)
+        if (showIntegral) {
+            if (fns.size > 1) ChipRow(fns.map { it.first }, shadeFn?.first ?: 0, { "y${it + 1}" }) { intIdx = it }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ExprField(aText, { aText = it }, stringResource(R.string.graph_lower), Modifier.weight(1f))
+                ExprField(bText, { bText = it }, stringResource(R.string.graph_upper), Modifier.weight(1f))
+            }
+            bounds.exceptionOrNull()?.let { ErrorCard(it) }
+            shade?.let { sh ->
+                val area = remember(sh, funcs.toList(), angle) { attempt { com.nibrascode.mathphysics.engine.calculus.GraphTools.integral(fns.first { it.first == sh.i }.second, sh.a, sh.b) } }
+                area.onFailure { ErrorCard(it) }.onSuccess { ar ->
+                    ResultCard(stringResource(R.string.graph_integral), Exactness.APPROXIMATE) {
+                        MathText("∫ y${sh.i + 1} dx  [${env.fmt(sh.a)}, ${env.fmt(sh.b)}] = ${env.fmt(ar.value)}", big = true)
+                        Text(stringResource(R.string.graph_area_note), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
         }
         funcs.forEachIndexed { i, t ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(14.dp).clip(CircleShape).background(SERIES_COLORS[i % SERIES_COLORS.size])); Spacer(Modifier.width(8.dp))
-                ExprField(t, { funcs[i] = it }, "y${i + 1} = …", Modifier.weight(1f))
+                Column(Modifier.weight(1f)) {
+                    ExprField(t, { funcs[i] = it }, "y${i + 1} = …")
+                    if (showDeriv && compiled.getOrNull(i)?.isSuccess == true) remember(t) { com.nibrascode.mathphysics.engine.calculus.GraphTools.derivativeText(t) }?.let { Ltr { Text("y${i + 1}′ = $it", style = MaterialTheme.typography.bodySmall) } }
+                }
                 IconButton(onClick = { funcs.removeAt(i) }) { Icon(Icons.Default.Delete, stringResource(R.string.action_delete)) }
             }
             compiled.getOrNull(i)?.exceptionOrNull()?.let { if (t.isNotBlank()) ErrorCard(it) }
@@ -146,7 +182,7 @@ fun GraphScreen() {
 }
 
 @Composable
-private fun GraphCanvas(fns: List<Pair<Int, (Double) -> Double>>, vp: Viewport, onVp: (Viewport) -> Unit, trace: Double?, onTrace: (Double?) -> Unit, analysis: Analysis?) {
+private fun GraphCanvas(fns: List<Pair<Int, (Double) -> Double>>, vp: Viewport, onVp: (Viewport) -> Unit, trace: Double?, onTrace: (Double?) -> Unit, analysis: Analysis?, derivs: Boolean = false, shade: Shade? = null) {
     val tm = rememberTextMeasurer()
     val grid = MaterialTheme.colorScheme.outlineVariant
     val axis = MaterialTheme.colorScheme.onSurfaceVariant
@@ -201,6 +237,29 @@ private fun GraphCanvas(fns: List<Pair<Int, (Double) -> Double>>, vp: Viewport, 
         drawLine(axis, Offset(0f, sy(0.0)), Offset(size.width, sy(0.0)), 1.6f)
         drawLine(axis, Offset(sx(0.0), 0f), Offset(sx(0.0), size.height), 1.6f)
         val n = size.width.toInt().coerceAtMost(1400)
+        shade?.let { sh -> fns.firstOrNull { it.first == sh.i }?.let { (i, f) ->
+            val lo = max(min(sh.a, sh.b), x0); val hi = min(max(sh.a, sh.b), vp.cx + vp.halfW)
+            if (hi > lo) {
+                val p = Path(); p.moveTo(sx(lo), sy(0.0)); val m = 300
+                for (k in 0..m) { val x = lo + (hi - lo) * k / m; val y = f(x); p.lineTo(sx(x), sy(if (y.isFinite()) y.coerceIn(vp.cy - halfH * 4, vp.cy + halfH * 4) else 0.0)) }
+                p.lineTo(sx(hi), sy(0.0)); p.close()
+                val col = SERIES_COLORS[i % SERIES_COLORS.size]
+                drawPath(p, col.copy(alpha = 0.28f))
+                drawLine(col, Offset(sx(lo), 0f), Offset(sx(lo), size.height), 1.5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 6f)))
+                drawLine(col, Offset(sx(hi), 0f), Offset(sx(hi), size.height), 1.5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 6f)))
+            }
+        } }
+        if (derivs) for ((i, f) in fns) {
+            val d = com.nibrascode.mathphysics.engine.calculus.GraphTools.derivative(f)
+            val p = Path(); var pen = false; var lastY = 0.0
+            for (k in 0..n / 2) {
+                val x = x0 + 2 * vp.halfW * k / (n / 2); val y = d(x)
+                if (!y.isFinite() || abs(y - vp.cy) > halfH * 50 || (pen && abs(y - lastY) > halfH * 4)) { pen = false; lastY = y; continue }
+                if (!pen) p.moveTo(sx(x), sy(y)) else p.lineTo(sx(x), sy(y))
+                pen = true; lastY = y
+            }
+            drawPath(p, SERIES_COLORS[i % SERIES_COLORS.size].copy(alpha = 0.85f), style = Stroke(2.5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))))
+        }
         for ((i, f) in fns) {
             val col = SERIES_COLORS[i % SERIES_COLORS.size]
             val p = Path(); var pen = false; var lastY = 0.0

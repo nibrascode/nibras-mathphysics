@@ -1418,6 +1418,12 @@
     <string name="pane_pick_item">Выберите пункт в списке</string>
     <string name="theme_pure_black">Тёмная тема с чистым чёрным</string>
     <string name="theme_pure_black_desc">Чёрный фон в тёмной теме; экономит энергию на OLED-экранах.</string>
+    <string name="graph_derivative">Производная</string>
+    <string name="graph_derivative_note">Пунктирные кривые показывают f′(x) цветом каждой функции.</string>
+    <string name="graph_integral">Определённый интеграл</string>
+    <string name="graph_lower">Нижний предел a</string>
+    <string name="graph_upper">Верхний предел b</string>
+    <string name="graph_area_note">Ориентированная площадь: части ниже оси x считаются отрицательными.</string>
     <string name="widget_fotd_title">Формула дня</string>
     <string name="widget_fotd_desc">Каждый день новая формула физики; нажмите, чтобы открыть расчёт.</string>
     <string name="widget_calc_title">Быстрый калькулятор</string>
