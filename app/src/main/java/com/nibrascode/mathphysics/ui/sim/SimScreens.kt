@@ -34,7 +34,7 @@ import com.nibrascode.mathphysics.ui.common.*
 import com.nibrascode.mathphysics.ui.three.*
 import kotlin.math.*
 
-private data class SimDef(val id: String, val title: Int, val icon: ImageVector)
+private data class SimDef(val id: String, val title: Int, val icon: ImageVector, val lab: Boolean = false)
 
 private val SIMS = listOf(
     SimDef("projectile", R.string.sim_projectile, Icons.Default.SportsBaseball),
@@ -46,13 +46,20 @@ private val SIMS = listOf(
     SimDef("waves", R.string.sim_waves, Icons.Default.Waves),
     SimDef("planetary", R.string.sim_planetary, Icons.Default.Public),
     SimDef("lens", R.string.sim_lens, Icons.Default.Lens),
+    SimDef("incline_lab", R.string.sim_incline_lab, Icons.Default.Terrain, lab = true),
+    SimDef("collisions", R.string.sim_collisions, Icons.Default.SportsHockey, lab = true),
+    SimDef("heat", R.string.sim_heat, Icons.Default.Thermostat, lab = true),
 )
 
 @Composable
 fun SimsHome() {
     val env = LocalEnv.current
     ToolScaffold(stringResource(R.string.sim_title)) {
-        SIMS.forEach { s ->
+        SIMS.forEachIndexed { i, s ->
+            if (s.lab && (i == 0 || !SIMS[i - 1].lab)) {
+                SectionTitle(stringResource(R.string.lab_section))
+                Text(stringResource(R.string.lab_section_desc), style = MaterialTheme.typography.bodySmall)
+            }
             ElevatedCard(Modifier.fillMaxWidth().clickable { env.navigate("sim/${s.id}") }) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(s.icon, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(16.dp))
@@ -66,13 +73,16 @@ fun SimsHome() {
 @Composable
 fun SimScreen(id: String) {
     val s = SIMS.firstOrNull { it.id == id } ?: SIMS[0]
-    ToolScaffold(stringResource(s.title)) {
+    FavoriteScreen("sim:${s.id}") { ToolScaffold(stringResource(s.title)) {
         when (s.id) {
             "projectile" -> ProjectileSim(); "free_fall" -> FreeFallSim(); "newton" -> InclineSim(); "pendulum" -> PendulumSim()
-            "spring" -> SpringSim(); "circuits" -> CircuitSim(); "waves" -> WaveSim(); "planetary" -> PlanetSim(); else -> LensSim()
+            "spring" -> SpringSim(); "circuits" -> CircuitSim(); "waves" -> WaveSim(); "planetary" -> PlanetSim()
+            "incline_lab" -> InclineLab(); "collisions" -> CollisionLab(); "heat" -> HeatLab(); else -> LensSim()
         }
-    }
+    } }
 }
+
+fun simTitle(id: String): Int? = SIMS.firstOrNull { it.id == id }?.title
 
 // ------------------------------------------------------------------ drawing helpers
 /** Maps world coordinates (metres, y up) to the canvas with equal scale on both axes. */
@@ -84,10 +94,17 @@ class World(val x0: Double, val x1: Double, val y0: Double, val y1: Double, w: F
 }
 
 @Composable
-fun SimCanvas(height: Dp = 260.dp, draw: DrawScope.() -> Unit) {
+fun SimCanvas(height: Dp = 260.dp, draw: InkDrawScope.() -> Unit) {
     val bg = MaterialTheme.colorScheme.surfaceContainerHighest
-    Canvas(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp)).background(Brush.verticalGradient(listOf(Color(0xFFBFDDF5).copy(alpha = 0.35f), bg))), onDraw = draw)
+    val ink = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+    val dark = com.nibrascode.mathphysics.ui.theme.LocalDarkTheme.current
+    Canvas(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp)).background(Brush.verticalGradient(listOf(Color(0xFFBFDDF5).copy(alpha = if (dark) 0.10f else 0.35f), bg)))) {
+        InkDrawScope(this, ink).draw()
+    }
 }
+
+/** DrawScope for 2D figures plus [ink], the theme's foreground colour for strings, rods, pivots and wires (light on dark). */
+class InkDrawScope(scope: DrawScope, val ink: Color) : DrawScope by scope
 
 /** Scale for hand-tuned pixel sizes so strokes and balls look the same on every screen density. */
 val DrawScope.u: Float get() = density * 0.75f
@@ -146,7 +163,7 @@ fun ProjectileSim() {
     var h0 by rememberSaveable { mutableStateOf(0f) }
     var g by rememberSaveable { mutableStateOf(9.81f) }
     var drag by rememberSaveable { mutableStateOf(0f) }
-    val running = remember { mutableStateOf(true) }
+    val running = rememberPlaying()
     val ideal = remember(v0, ang, h0, g) { Projectile(v0.d(), Math.toRadians(ang.d()), h0.d(), g.d()) }
     val real = remember(v0, ang, h0, g, drag) { Projectile(v0.d(), Math.toRadians(ang.d()), h0.d(), g.d(), drag.d()).simulate(2e-3) }
     val idealPath = remember(ideal) { val T = ideal.flightTimeExact; (0..120).map { ideal.positionExact(T * it / 120) } }
@@ -154,10 +171,26 @@ fun ProjectileSim() {
     val now = animatedTime(running.value)
     if (t0 < 0) t0 = now
     val T = real.flightTime
-    val t = ((now - t0) % (T + 1.0)).coerceAtMost(T)
+    val tc = (now - t0) % (T + 1.0)
+    val t = tc.coerceAtMost(T)
     val sample = real.samples.minByOrNull { abs(it.t - t) }
     SectionTitle(stringResource(R.string.fig_live))
-    SimCanvas {
+    val mode3d = rememberView3D()
+    ViewModeToggle(mode3d)
+    if (mode3d.value) {
+        val view = rememberViewState(5.2, yaw = 0.3, pitch = 0.35)
+        val ref = max(max(ideal.rangeExact, real.range), max(ideal.maxHeightExact, h0.d())) * 1.05 + 0.5
+        Viewport3D(
+            Scenes3D.projectile(
+                idealPath.map { it.x to it.y }, if (drag > 0) real.samples.map { it.pos.x to it.pos.y } else null,
+                sample?.let { it.pos.x to it.pos.y }, sample?.let { it.vel.x to it.vel.y }, v0.d(),
+                h0.d(), Math.toRadians(ang.d()), ideal.rangeExact,
+                ideal.vx0 * max(ideal.vy0, 0.0) / g.d(), ideal.maxHeightExact, ref,
+                trail = real.samples.filter { it.t <= t && it.t >= t - 0.22 * T }.let { tr -> tr.filterIndexed { i, _ -> i % max(1, tr.size / 14) == 0 } + listOfNotNull(sample) }.map { it.pos.x to it.pos.y },
+                impact = if (tc > T) real.range to (tc - T) / 1.0 else null,
+            ), view, height = 300.dp, playing = running,
+        )
+    } else SimCanvas {
         val xMax = max(ideal.rangeExact, real.range) * 1.08 + 1; val yMax = max(ideal.maxHeightExact, h0.d()) * 1.2 + 1
         val w = World(-xMax * 0.05, xMax, -yMax * 0.08, yMax, size.width, size.height)
         val g0 = w.p(0.0, 0.0)
@@ -166,7 +199,7 @@ fun ProjectileSim() {
         // cannon
         val base = w.p(0.0, h0.d())
         rotate(-ang, base) { drawRoundRect(Color(0xFF455A64), base - Offset(4f, 7f), Size(36f, 14f), androidx.compose.ui.geometry.CornerRadius(5f)) }
-        drawCircle(Color(0xFF263238), 9f, base)
+        drawCircle(ink, 9f, base)
         val ip = Path().apply { idealPath.forEachIndexed { i, p -> val o = w.p(p.x, p.y); if (i == 0) moveTo(o.x, o.y) else lineTo(o.x, o.y) } }
         drawPath(ip, Color(0xFF1E88E5), style = Stroke(2.5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))))
         if (drag > 0) {
@@ -327,7 +360,7 @@ fun PendulumSim() {
         val arcR = len * w.s
         drawArc(Color(0xFF90A4AE), 90f - th0, 2 * th0, false, piv - Offset(arcR, arcR), Size(2 * arcR, 2 * arcR), style = Stroke(1.5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))))
         val bob = w.p(len * sin(st[0]), -len * cos(st[0]))
-        drawLine(Color(0xFF37474F), piv, bob, 2.5f)
+        drawLine(ink, piv, bob, 2.5f)
         ball(bob, 16f, Color(0xFFFFB300))
     }
     PlayPause(running) { st = doubleArrayOf(p.theta0, 0.0); time = 0.0; hist.clear() }
@@ -419,7 +452,7 @@ fun CircuitSim() {
         val sy = (top + bottom) / 2
         drawRect(Color(0xFFF5F5F5).copy(alpha = 0.0f), Offset(left - 20, sy - 30), Size(40f, 60f))
         if (mode == 0) {
-            drawLine(Color(0xFFE53935), Offset(left - 18, sy - 8), Offset(left + 18, sy - 8), 5f); drawLine(Color(0xFF263238), Offset(left - 10, sy + 8), Offset(left + 10, sy + 8), 5f)
+            drawLine(Color(0xFFE53935), Offset(left - 18, sy - 8), Offset(left + 18, sy - 8), 5f); drawLine(ink, Offset(left - 10, sy + 8), Offset(left + 10, sy + 8), 5f)
         } else {
             drawCircle(Color.White, 20f, Offset(left, sy)); drawCircle(wire, 20f, Offset(left, sy), style = Stroke(3f))
             drawPath(Path().apply { moveTo(left - 12, sy); for (i in 0..24) lineTo(left - 12 + i, sy - 8 * sin(i / 24f * 2 * PI).toFloat()) }, wire, style = Stroke(2f))
