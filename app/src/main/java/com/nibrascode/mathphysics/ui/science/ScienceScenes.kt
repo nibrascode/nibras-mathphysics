@@ -22,7 +22,9 @@ object ScienceScenes {
     fun molecule(m: Molecule, spaceFill: Boolean): Scene {
         val atoms = m.centred().atoms
         val balls = atoms.map { SceneBall(it.pos, atomRadius(it.element, spaceFill), elementColor(it.element)) }
-        if (spaceFill) return Scene(balls = balls)
+        // a soft shadow falls on an invisible plane just under the molecule
+        val shadowZ = atoms.minOf { it.pos.z - atomRadius(it.element, spaceFill) } - 0.25
+        if (spaceFill) return Scene(balls = balls, shadowZ = shadowZ)
         val meshes = ArrayList<SceneMesh>()
         for (b in m.bonds) {
             val pa = atoms[b.a].pos; val pb = atoms[b.b].pos
@@ -37,16 +39,26 @@ object ScienceScenes {
             // sticks start just inside each ball's surface, so the painter's algorithm never draws them across a ball
             val sa = pa + d * (atomRadius(atoms[b.a].element, false) * 0.8); val sb = pb - d * (atomRadius(atoms[b.b].element, false) * 0.8)
             for (o in offsets) {
-                meshes += SceneMesh(Meshes.cylinderBetween(sa + o, mid + o, r, 10), elementColor(atoms[b.a].element).lighterStick())
-                meshes += SceneMesh(Meshes.cylinderBetween(mid + o, sb + o, r, 10), elementColor(atoms[b.b].element).lighterStick())
+                meshes += SceneMesh(Meshes.cylinderBetween(sa + o, mid + o, r, 12), elementColor(atoms[b.a].element).lighterStick(), material = Material.PLASTIC, closed = true)
+                meshes += SceneMesh(Meshes.cylinderBetween(mid + o, sb + o, r, 12), elementColor(atoms[b.b].element).lighterStick(), material = Material.PLASTIC, closed = true)
             }
         }
-        return Scene(meshes = meshes, balls = balls)
+        return Scene(meshes = meshes, balls = balls, shadowZ = shadowZ)
     }
+
+    /** Small bright dots that travel along [lines] ([phase] is in line-lengths; the fractional part is used; [reverse] flows backwards). */
+    fun sparks(lines: List<List<V3>>, phase: Double, reverse: Boolean = false, perLine: Int = 2): List<SceneBall> =
+        lines.flatMapIndexed { i, l ->
+            if (l.size < 4) emptyList() else (0 until perLine).mapNotNull { k ->
+                val f0 = phase + k.toDouble() / perLine + i * 0.137
+                val f = f0 - floor(f0)
+                l.getOrNull((((if (reverse) 1 - f else f)) * (l.size - 1)).toInt())?.let { SceneBall(it, 0.035, Gold.lighter(0.55f), castShadow = false) }
+            }
+        }
     private fun Color.lighterStick() = if (red + green + blue > 2.6f) StickGrey else this
 
     /** Point charges with their field lines and a probe arrow showing E at [probe] (k = 1 units). */
-    fun charges(charges: List<PointCharge>, lines: List<List<V3>>, probe: V3?): Scene {
+    fun charges(charges: List<PointCharge>, lines: List<List<V3>>, probe: V3?, phase: Double = 0.0): Scene {
         val arrows = ArrayList<SceneArrow>()
         probe?.let { p ->
             val e = Fields3D.field(charges, p)
@@ -54,13 +66,13 @@ object ScienceScenes {
         }
         return Scene(
             lines = lines.map { SceneLine(it, Gold.copy(alpha = 0.85f), 2.5f) }, arrows = arrows,
-            balls = charges.map { SceneBall(it.pos, 0.12 + 0.08 * sqrt(abs(it.q)), if (it.q > 0) Coral else Steel) } +
-                listOfNotNull(probe?.let { SceneBall(it, 0.07, Color(0xFFFFD54F)) }),
+            balls = charges.map { SceneBall(it.pos, 0.12 + 0.08 * sqrt(abs(it.q)), if (it.q > 0) Coral else Steel, glow = true) } +
+                listOfNotNull(probe?.let { SceneBall(it, 0.07, Color(0xFFFFD54F)) }) + sparks(lines, phase),
         )
     }
 
     /** Long straight wire along z with circular field lines (direction by the right-hand rule) and a probe at distance [r]. */
-    fun wire(currentSign: Double, r: Double): Scene {
+    fun wire(currentSign: Double, r: Double, phase: Double = 0.0): Scene {
         val s = if (currentSign < 0) -1.0 else 1.0
         val lines = ArrayList<SceneLine>(); val arrows = ArrayList<SceneArrow>()
         for (z in listOf(-1.4, 0.0, 1.4)) for (rad in listOf(0.45, 0.9, 1.4)) {
@@ -73,18 +85,28 @@ object ScienceScenes {
         arrows += SceneArrow(V3(0.0, 0.0, -2.3), V3(0.0, 0.0, -2.3) + V3(0.0, 0.0, 0.9 * s), Coral, "I")
         arrows += SceneArrow(probe, probe + V3(0.0, 0.55 * s, 0.0), Color(0xFF6A1B9A), "B")
         return Scene(
-            meshes = listOf(SceneMesh(Meshes.cylinderBetween(V3(0.0, 0.0, -2.4), V3(0.0, 0.0, 2.4), 0.07, 14), Copper)),
+            meshes = listOf(SceneMesh(Meshes.cylinderBetween(V3(0.0, 0.0, -2.4), V3(0.0, 0.0, 2.4), 0.07, 14), Copper, material = Material.METAL, closed = true)),
             lines = lines + SceneLine(listOf(V3.ZERO, probe), Color.Gray, 1.2f), arrows = arrows,
-            balls = listOf(SceneBall(probe, 0.07, Color(0xFFFFD54F))),
+            // charge carriers drift along the wire in the direction of the current, and also circle with the field
+            balls = listOf(SceneBall(probe, 0.07, Color(0xFFFFD54F))) + (0 until 6).map { k ->
+                val f = (phase * 2 + k / 6.0).let { it - floor(it) }
+                SceneBall(V3(0.0, 0.0, (if (s > 0) -2.3 + 4.6 * f else 2.3 - 4.6 * f)), 0.06, Gold.lighter(0.5f), castShadow = false, glow = true)
+            } + circleSparks(s, phase),
         )
     }
 
+    private fun circleSparks(s: Double, phase: Double): List<SceneBall> = listOf(-1.4, 0.0, 1.4).flatMap { z -> listOf(0.45, 0.9, 1.4).map { rad ->
+        val a = s * (phase * 2 * PI * (0.9 / rad)) + z
+        SceneBall(V3(rad * cos(a), rad * sin(a), z), 0.03, Steel.lighter(0.6f), castShadow = false)
+    } }
+
     /** Solenoid coil (radius [radius], length [length], [turns] windings) with precomputed field [lines]. */
-    fun solenoid(radius: Double, length: Double, turns: Int, lines: List<List<V3>>, currentSign: Double): Scene {
+    fun solenoid(radius: Double, length: Double, turns: Int, lines: List<List<V3>>, currentSign: Double, phase: Double = 0.0): Scene {
         val coil = Meshes.helix(radius, -length / 2, length / 2, turns.toDouble(), turns * 24)
         val s = if (currentSign < 0) -1.0 else 1.0
         return Scene(
-            lines = lines.map { SceneLine(it, Steel.copy(alpha = 0.85f), 2f) } + SceneLine(coil, Copper, 4f),
+            lines = lines.map { SceneLine(it, Steel.copy(alpha = 0.85f), 2f) } + SceneLine(coil, Copper, 4.2f, tube = true),
+            balls = sparks(lines, phase * 0.6, reverse = s < 0),
             arrows = listOf(SceneArrow(V3(0.0, 0.0, -length * 0.3 * s), V3(0.0, 0.0, length * 0.3 * s), Color(0xFF6A1B9A), "B")),
         )
     }
@@ -109,8 +131,8 @@ object ScienceScenes {
         val mesh = Meshes.surface({ x, y -> if (amplitudeMode) 0.35 * w.amplitude(x, y) else 0.3 * w.height(x, y, t) }, -half to half, -half to half, n)
         val d = w.separation / 2
         return Scene(
-            meshes = listOf(SceneMesh(mesh, Color(0xFF4FA3E0))),
-            balls = listOf(SceneBall(V3(-d, 0.0, 0.8), 0.13, Coral), SceneBall(V3(d, 0.0, 0.8), 0.13, Coral)),
+            meshes = listOf(SceneMesh(mesh, Color(0xFF4FA3E0), material = Material.GLOSSY, castShadow = false)),
+            balls = listOf(SceneBall(V3(-d, 0.0, 0.8), 0.13, Coral, glow = true), SceneBall(V3(d, 0.0, 0.8), 0.13, Coral, glow = true)),
             lines = listOf(SceneLine(listOf(V3(-d, 0.0, 0.0), V3(-d, 0.0, 0.8)), Color.Gray, 1.5f), SceneLine(listOf(V3(d, 0.0, 0.0), V3(d, 0.0, 0.8)), Color.Gray, 1.5f)),
         )
     }
