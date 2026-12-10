@@ -1415,4 +1415,7 @@
     <string name="hist_search">Cari riwayat</string>
     <string name="hist_open">Buka lagi</string>
     <string name="hist_no_match">Tidak ada entri yang cocok dengan filter.</string>
+    <string name="pane_pick_item">Pilih item dari daftar</string>
+    <string name="theme_pure_black">Tema gelap hitam pekat</string>
+    <string name="theme_pure_black_desc">Latar hitam pada tema gelap; menghemat daya di layar OLED.</string>
 </resources>

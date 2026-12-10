@@ -86,13 +86,21 @@ inline fun <T> attempt(block: () -> T): Result<T> = try { Result.success(block()
 @Composable
 fun ToolScaffold(title: String, scroll: Boolean = true, topLevel: Boolean = false, actions: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
     val env = LocalEnv.current
+    val role = LocalPaneRole.current
     Scaffold(topBar = {
         TopAppBar(title = { Text(title, maxLines = 1) }, navigationIcon = {
-            if (!topLevel) IconButton(onClick = env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back)) }
-        }, actions = { LocalFavoriteId.current?.let { FavoriteStar(it) }; actions() })
-    }) { pad ->
+            if (!topLevel) IconButton(onClick = env.back) {
+                Icon(if (role == PaneRole.DETAIL) Icons.Default.Close else Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back))
+            }
+        }, actions = { LocalFavoriteId.current?.let { FavoriteStar(it) }; actions() },
+            colors = if (role == PaneRole.LIST) TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) else TopAppBarDefaults.topAppBarColors())
+    }, containerColor = if (role == PaneRole.LIST) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.background) { pad ->
         val m = Modifier.padding(pad).fillMaxSize().let { if (scroll) it.verticalScroll(rememberScrollState()) else it }
-        Column(m.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        // on wide windows the column keeps a readable width, centred
+        Box(m, contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.widthIn(max = Adaptive.MaxContentWidth).fillMaxWidth().let { if (scroll) it else it.fillMaxHeight() }.padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        }
     }
 }
 

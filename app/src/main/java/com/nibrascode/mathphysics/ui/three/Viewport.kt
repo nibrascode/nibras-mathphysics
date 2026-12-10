@@ -103,7 +103,7 @@ class ViewState(initial: Camera, val autoRotate: Boolean = false) {
 fun rememberViewState(distance: Double = 6.0, yaw: Double = 0.7, pitch: Double = 0.45, autoRotate: Boolean = false) =
     remember { ViewState(Camera(yaw = yaw, pitch = pitch, distance = distance), autoRotate) }
 
-private class Palette3D(val top: Color, val bottom: Color, val label: Color, val halo: Color)
+private class Palette3D(val top: Color, val bottom: Color, val label: Color, val halo: Color, val glow: Float = 0.22f, val vignette: Float = 0.10f)
 
 /**
  * Software 3D viewport: one finger rotates (with inertia), two fingers pinch-zoom and pan. Everything is projected,
@@ -202,7 +202,10 @@ private fun OverlayButton(icon: ImageVector, description: String, selected: Bool
 private fun SceneCanvas(scene: Scene, state: ViewState, modifier: Modifier) {
     val measurer = rememberTextMeasurer()
     val cs = MaterialTheme.colorScheme
-    val pal = Palette3D(cs.surfaceContainerLow.lighter(0.25f), cs.surfaceContainerHighest, cs.onSurface, cs.surface)
+    val dark = com.nibrascode.mathphysics.ui.theme.LocalDarkTheme.current
+    val pal = if (dark) Palette3D(cs.surfaceContainerHigh, cs.surfaceContainerLowest, cs.onSurface, cs.surface, glow = 0.07f, vignette = 0.28f)
+        else Palette3D(cs.surfaceContainerLow.lighter(0.25f), cs.surfaceContainerHighest, cs.onSurface, cs.surface)
+    val shown = if (dark) SceneTone.forDark(scene) else scene
     val path = remember { Path() }
     Canvas(
         modifier.pointerInput(state) {
@@ -236,7 +239,7 @@ private fun SceneCanvas(scene: Scene, state: ViewState, modifier: Modifier) {
             }
         }
     ) {
-        val dl = Render3D.build(scene, state.camera, size.width, size.height, density, if (state.busy) Detail.FAST else Detail.FULL)
+        val dl = Render3D.build(shown, state.camera, size.width, size.height, density, if (state.busy) Detail.FAST else Detail.FULL)
         paint(dl, pal, measurer, path)
     }
 }
@@ -257,8 +260,8 @@ private fun DrawScope.paint(dl: DrawList, pal: Palette3D, measurer: TextMeasurer
         }
     } else {
         drawRect(Brush.verticalGradient(listOf(pal.top, pal.bottom)))
-        drawRect(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.22f), Color.Transparent), Offset(w * 0.5f, h * 0.18f), max(w, h) * 0.65f))
-        drawRect(Brush.radialGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.10f), center = Offset(w / 2, h / 2), radius = hypot(w, h) * 0.62f))
+        drawRect(Brush.radialGradient(listOf(Color.White.copy(alpha = pal.glow), Color.Transparent), Offset(w * 0.5f, h * 0.18f), max(w, h) * 0.65f))
+        drawRect(Brush.radialGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = pal.vignette), center = Offset(w / 2, h / 2), radius = hypot(w, h) * 0.62f))
     }
     for (g in dl.ground) {
         fillPath(path, g.xs, g.ys)

@@ -14,6 +14,8 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 data class AppSettings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
+    /** Dark theme only: pure-black backgrounds (saves power on OLED screens). */
+    val pureBlack: Boolean = false,
     val angle: AngleMode = AngleMode.RAD,
     val precision: Int = 10,
     val memory: Double = 0.0,
@@ -25,6 +27,7 @@ private val Context.store by preferencesDataStore(name = "settings")
 class SettingsRepository(private val context: Context) {
     private object K {
         val theme = stringPreferencesKey("theme")
+        val pureBlack = booleanPreferencesKey("pure_black")
         val angle = stringPreferencesKey("angle")
         val precision = intPreferencesKey("precision")
         val memory = doublePreferencesKey("memory")
@@ -39,6 +42,7 @@ class SettingsRepository(private val context: Context) {
     val settings: Flow<AppSettings> = context.store.data.map { p ->
         AppSettings(
             theme = p[K.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
+            pureBlack = p[K.pureBlack] ?: false,
             angle = p[K.angle]?.let { runCatching { AngleMode.valueOf(it) }.getOrNull() } ?: AngleMode.RAD,
             precision = p[K.precision] ?: 10,
             memory = p[K.memory] ?: 0.0,
@@ -47,6 +51,7 @@ class SettingsRepository(private val context: Context) {
     }
 
     suspend fun setTheme(t: ThemeMode) = context.store.edit { it[K.theme] = t.name }
+    suspend fun setPureBlack(v: Boolean) = context.store.edit { it[K.pureBlack] = v }
     suspend fun setAngle(a: AngleMode) = context.store.edit { it[K.angle] = a.name }
     suspend fun setPrecision(n: Int) = context.store.edit { it[K.precision] = n.coerceIn(4, 16) }
     suspend fun setMemory(v: Double) = context.store.edit { it[K.memory] = v }

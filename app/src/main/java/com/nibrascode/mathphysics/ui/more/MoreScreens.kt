@@ -132,6 +132,13 @@ fun SettingsScreen() {
         ChipRow(ThemeMode.entries, env.settings.theme, { stringResource(when (it) { ThemeMode.SYSTEM -> R.string.theme_system; ThemeMode.LIGHT -> R.string.theme_light; ThemeMode.DARK -> R.string.theme_dark }) }) {
             scope.launch { repo.setTheme(it) }
         }
+        Row(Modifier.fillMaxWidth().clickable { scope.launch { repo.setPureBlack(!env.settings.pureBlack) } }, verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.theme_pure_black))
+                Text(stringResource(R.string.theme_pure_black_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(checked = env.settings.pureBlack, onCheckedChange = { v -> scope.launch { repo.setPureBlack(v) } })
+        }
         SectionTitle(stringResource(R.string.settings_angle))
         ChipRow(AngleMode.entries, env.settings.angle, { stringResource(when (it) { AngleMode.RAD -> R.string.angle_rad; AngleMode.DEG -> R.string.angle_deg; AngleMode.GRAD -> R.string.angle_grad }) }) {
             scope.launch { repo.setAngle(it) }

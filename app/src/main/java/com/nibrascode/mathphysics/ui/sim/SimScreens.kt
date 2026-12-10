@@ -94,10 +94,17 @@ class World(val x0: Double, val x1: Double, val y0: Double, val y1: Double, w: F
 }
 
 @Composable
-fun SimCanvas(height: Dp = 260.dp, draw: DrawScope.() -> Unit) {
+fun SimCanvas(height: Dp = 260.dp, draw: InkDrawScope.() -> Unit) {
     val bg = MaterialTheme.colorScheme.surfaceContainerHighest
-    Canvas(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp)).background(Brush.verticalGradient(listOf(Color(0xFFBFDDF5).copy(alpha = 0.35f), bg))), onDraw = draw)
+    val ink = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+    val dark = com.nibrascode.mathphysics.ui.theme.LocalDarkTheme.current
+    Canvas(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp)).background(Brush.verticalGradient(listOf(Color(0xFFBFDDF5).copy(alpha = if (dark) 0.10f else 0.35f), bg)))) {
+        InkDrawScope(this, ink).draw()
+    }
 }
+
+/** DrawScope for 2D figures plus [ink], the theme's foreground colour for strings, rods, pivots and wires (light on dark). */
+class InkDrawScope(scope: DrawScope, val ink: Color) : DrawScope by scope
 
 /** Scale for hand-tuned pixel sizes so strokes and balls look the same on every screen density. */
 val DrawScope.u: Float get() = density * 0.75f
@@ -192,7 +199,7 @@ fun ProjectileSim() {
         // cannon
         val base = w.p(0.0, h0.d())
         rotate(-ang, base) { drawRoundRect(Color(0xFF455A64), base - Offset(4f, 7f), Size(36f, 14f), androidx.compose.ui.geometry.CornerRadius(5f)) }
-        drawCircle(Color(0xFF263238), 9f, base)
+        drawCircle(ink, 9f, base)
         val ip = Path().apply { idealPath.forEachIndexed { i, p -> val o = w.p(p.x, p.y); if (i == 0) moveTo(o.x, o.y) else lineTo(o.x, o.y) } }
         drawPath(ip, Color(0xFF1E88E5), style = Stroke(2.5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))))
         if (drag > 0) {
@@ -353,7 +360,7 @@ fun PendulumSim() {
         val arcR = len * w.s
         drawArc(Color(0xFF90A4AE), 90f - th0, 2 * th0, false, piv - Offset(arcR, arcR), Size(2 * arcR, 2 * arcR), style = Stroke(1.5f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f))))
         val bob = w.p(len * sin(st[0]), -len * cos(st[0]))
-        drawLine(Color(0xFF37474F), piv, bob, 2.5f)
+        drawLine(ink, piv, bob, 2.5f)
         ball(bob, 16f, Color(0xFFFFB300))
     }
     PlayPause(running) { st = doubleArrayOf(p.theta0, 0.0); time = 0.0; hist.clear() }
@@ -445,7 +452,7 @@ fun CircuitSim() {
         val sy = (top + bottom) / 2
         drawRect(Color(0xFFF5F5F5).copy(alpha = 0.0f), Offset(left - 20, sy - 30), Size(40f, 60f))
         if (mode == 0) {
-            drawLine(Color(0xFFE53935), Offset(left - 18, sy - 8), Offset(left + 18, sy - 8), 5f); drawLine(Color(0xFF263238), Offset(left - 10, sy + 8), Offset(left + 10, sy + 8), 5f)
+            drawLine(Color(0xFFE53935), Offset(left - 18, sy - 8), Offset(left + 18, sy - 8), 5f); drawLine(ink, Offset(left - 10, sy + 8), Offset(left + 10, sy + 8), 5f)
         } else {
             drawCircle(Color.White, 20f, Offset(left, sy)); drawCircle(wire, 20f, Offset(left, sy), style = Stroke(3f))
             drawPath(Path().apply { moveTo(left - 12, sy); for (i in 0..24) lineTo(left - 12 + i, sy - 8 * sin(i / 24f * 2 * PI).toFloat()) }, wire, style = Stroke(2f))

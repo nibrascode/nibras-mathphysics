@@ -1415,4 +1415,7 @@
     <string name="hist_search">Search history</string>
     <string name="hist_open">Open again</string>
     <string name="hist_no_match">No entries match the filter.</string>
+    <string name="pane_pick_item">Choose an item from the list</string>
+    <string name="theme_pure_black">Pure black dark theme</string>
+    <string name="theme_pure_black_desc">Black backgrounds in the dark theme; saves power on OLED screens.</string>
 </resources>

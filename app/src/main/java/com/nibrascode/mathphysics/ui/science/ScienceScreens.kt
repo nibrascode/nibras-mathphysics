@@ -258,7 +258,7 @@ private fun Schematic(rs: List<Double>, parallel: Boolean, res: CircuitResult?) 
         val sy = (top + bottom) / 2
         drawLine(wire, Offset(l, bottom), Offset(l, sy + 10 * u), 3f * u); drawLine(wire, Offset(l, sy - 10 * u), Offset(l, top), 3f * u)
         drawLine(Color(0xFFE53935), Offset(l - 16 * u, sy - 6 * u), Offset(l + 16 * u, sy - 6 * u), 4f * u)
-        drawLine(Color(0xFF263238), Offset(l - 9 * u, sy + 6 * u), Offset(l + 9 * u, sy + 6 * u), 4f * u)
+        drawLine(ink, Offset(l - 9 * u, sy + 6 * u), Offset(l + 9 * u, sy + 6 * u), 4f * u)
         drawLine(wire, Offset(l, bottom), Offset(r, bottom), 3f * u); drawLine(wire, Offset(r, bottom), Offset(r, top), 3f * u)
         val maxR = rs.maxOrNull() ?: 1.0
         if (!parallel) {
@@ -400,7 +400,7 @@ private fun RayDiagram(kind: OpticKind, img: OpticImage, dO: Double, hO: Double)
             val bulge = (if (kind.converging) 1f else -1f) * 14f * u
             val p = Path().apply { moveTo(top.x - bulge, top.y); quadraticTo(top.x + bulge, ay, bot.x - bulge, bot.y) }
             drawPath(p, Color(0xFF90A4AE), style = Stroke(6f * u))
-            drawPath(Path().apply { moveTo(top.x - bulge + 5 * u, top.y); quadraticTo(top.x + bulge + 5 * u, ay, bot.x - bulge + 5 * u, bot.y) }, Color(0xFF37474F), style = Stroke(2f * u, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 5f))))
+            drawPath(Path().apply { moveTo(top.x - bulge + 5 * u, top.y); quadraticTo(top.x + bulge + 5 * u, ay, bot.x - bulge + 5 * u, bot.y) }, ink, style = Stroke(2f * u, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 5f))))
         } else {
             val b = (if (kind.converging) 1.6f else -1.0f) * 10f * u
             val lens = Path().apply {

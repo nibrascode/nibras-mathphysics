@@ -127,7 +127,7 @@ object FormulaFigures {
         SimCanvas(220.dp) {
             val w = World(-ref * 1.6, ref * 1.6, -ref * 2.6, ref * 0.2, size.width, size.height)
             val piv = w.p(0.0, 0.0); drawRect(Color(0xFF6D4C41), piv - Offset(40f, 6f), Size(80f, 6f))
-            val bob = w.p(len * sin(th), -len * cos(th)); drawLine(Color(0xFF37474F), piv, bob, 2.5f); ball(bob, 14f, Color(0xFFFFB300))
+            val bob = w.p(len * sin(th), -len * cos(th)); drawLine(ink, piv, bob, 2.5f); ball(bob, 14f, Color(0xFFFFB300))
         }
     }
 
@@ -185,7 +185,7 @@ object FormulaFigures {
             val wire = Color(0xFF455A64)
             drawLine(wire, Offset(l, bottom), Offset(l, top), 3f); drawLine(wire, Offset(l, bottom), Offset(r, bottom), 3f); drawLine(wire, Offset(r, bottom), Offset(r, top), 3f)
             val sy = (top + bottom) / 2
-            drawLine(Color(0xFFE53935), Offset(l - 16, sy - 6), Offset(l + 16, sy - 6), 5f); drawLine(Color(0xFF263238), Offset(l - 9, sy + 6), Offset(l + 9, sy + 6), 5f)
+            drawLine(Color(0xFFE53935), Offset(l - 16, sy - 6), Offset(l + 16, sy - 6), 5f); drawLine(ink, Offset(l - 9, sy + 6), Offset(l + 9, sy + 6), 5f)
             val maxR = rs.maxOrNull()?.coerceAtLeast(1e-12) ?: 1.0
             if (!parallel) {
                 drawLine(wire, Offset(l, top), Offset(r, top), 3f)
@@ -256,10 +256,10 @@ object FormulaFigures {
             val c = w.p(0.0, 0.0); val rad = (r * w.s).toFloat()
             drawCircle(Color(0xFF90A4AE), rad, c, style = Stroke(2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))))
             val pos = w.p(r * cos(ang), r * sin(ang))
-            drawLine(Color(0xFF37474F), c, pos, 2f)
+            drawLine(ink, c, pos, 2f)
             val tang = Offset(-sin(ang).toFloat(), -cos(ang).toFloat()) * (40f * sign(om).toFloat())
             arrow(pos, pos + tang, Color(0xFF6A1B9A)); arrow(pos, pos + (c - pos) * (30f / rad.coerceAtLeast(1f)), Color(0xFFE53935))
-            drawCircle(Color.DarkGray, 4f, c); ball(pos, 12f, Color(0xFF42A5F5))
+            drawCircle(ink, 4f, c); ball(pos, 12f, Color(0xFF42A5F5))
         }
     }
 

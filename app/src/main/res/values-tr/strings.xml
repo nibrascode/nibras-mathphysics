@@ -1415,4 +1415,7 @@
     <string name="hist_search">Geçmişte ara</string>
     <string name="hist_open">Yeniden aç</string>
     <string name="hist_no_match">Filtreye uyan kayıt yok.</string>
+    <string name="pane_pick_item">Listeden bir öğe seçin</string>
+    <string name="theme_pure_black">Saf siyah koyu tema</string>
+    <string name="theme_pure_black_desc">Koyu temada siyah arka plan; OLED ekranlarda güç tasarrufu sağlar.</string>
 </resources>

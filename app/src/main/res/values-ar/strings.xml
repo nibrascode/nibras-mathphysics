@@ -1415,4 +1415,7 @@
     <string name="hist_search">البحث في السجل</string>
     <string name="hist_open">فتح مجددًا</string>
     <string name="hist_no_match">لا توجد إدخالات تطابق عامل التصفية.</string>
+    <string name="pane_pick_item">اختر عنصرًا من القائمة</string>
+    <string name="theme_pure_black">سمة داكنة بالأسود الخالص</string>
+    <string name="theme_pure_black_desc">خلفيات سوداء في السمة الداكنة؛ توفر الطاقة على شاشات OLED.</string>
 </resources>

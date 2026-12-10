@@ -1415,4 +1415,7 @@
     <string name="hist_search">Buscar en el historial</string>
     <string name="hist_open">Volver a abrir</string>
     <string name="hist_no_match">Ninguna entrada coincide con el filtro.</string>
+    <string name="pane_pick_item">Elige un elemento de la lista</string>
+    <string name="theme_pure_black">Tema oscuro negro puro</string>
+    <string name="theme_pure_black_desc">Fondos negros en el tema oscuro; ahorra energía en pantallas OLED.</string>
 </resources>
