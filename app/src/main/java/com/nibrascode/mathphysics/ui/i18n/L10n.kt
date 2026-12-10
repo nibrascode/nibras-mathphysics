@@ -5,6 +5,7 @@ import com.nibrascode.mathphysics.R
 import com.nibrascode.mathphysics.engine.core.ErrorCode
 import com.nibrascode.mathphysics.engine.core.StepKind
 import com.nibrascode.mathphysics.engine.physics.Module
+import com.nibrascode.mathphysics.engine.physics.RefTable
 import com.nibrascode.mathphysics.engine.physics.Topic
 import com.nibrascode.mathphysics.engine.three.SolidKind
 import com.nibrascode.mathphysics.engine.units.Quantity
@@ -80,6 +81,16 @@ object L10n {
         StepKind.COMPLEX_ROOT_NOTE -> R.string.step_COMPLEX_ROOT_NOTE
         StepKind.SEARCH_RANGE -> R.string.step_SEARCH_RANGE
         StepKind.DOUBLING_EFFECT -> R.string.step_DOUBLING_EFFECT
+        StepKind.LINEAR_MOVE_CONSTANT -> R.string.step_LINEAR_MOVE_CONSTANT
+        StepKind.LINEAR_DIVIDE -> R.string.step_LINEAR_DIVIDE
+        StepKind.QUADRATIC_COEFFS -> R.string.step_QUADRATIC_COEFFS
+        StepKind.QUADRATIC_ROOTS -> R.string.step_QUADRATIC_ROOTS
+        StepKind.QUADRATIC_FACTORED -> R.string.step_QUADRATIC_FACTORED
+        StepKind.VIETA_CHECK -> R.string.step_VIETA_CHECK
+        StepKind.VERIFY_SUBSTITUTE -> R.string.step_VERIFY_SUBSTITUTE
+        StepKind.SYSTEM_DETERMINANT -> R.string.step_SYSTEM_DETERMINANT
+        StepKind.CRAMER_RULE -> R.string.step_CRAMER_RULE
+        StepKind.SYSTEM_CHECK -> R.string.step_SYSTEM_CHECK
     }
     fun error(v: ErrorCode): Int = when (v) {
         ErrorCode.SYNTAX -> R.string.err_SYNTAX
@@ -427,6 +438,281 @@ object L10n {
         "quotient" -> R.string.rule_quotient
         "trig" -> R.string.rule_trig
         "substitution" -> R.string.rule_substitution
+        else -> null
+    }
+    fun refTable(v: RefTable): Int = when (v) {
+        RefTable.CONSTANTS -> R.string.ref_table_CONSTANTS
+        RefTable.DENSITY -> R.string.ref_table_DENSITY
+        RefTable.SPECIFIC_HEAT -> R.string.ref_table_SPECIFIC_HEAT
+        RefTable.LATENT_HEAT -> R.string.ref_table_LATENT_HEAT
+        RefTable.RESISTIVITY -> R.string.ref_table_RESISTIVITY
+        RefTable.THERMAL_CONDUCTIVITY -> R.string.ref_table_THERMAL_CONDUCTIVITY
+        RefTable.THERMAL_EXPANSION -> R.string.ref_table_THERMAL_EXPANSION
+        RefTable.REFRACTIVE_INDEX -> R.string.ref_table_REFRACTIVE_INDEX
+        RefTable.FRICTION -> R.string.ref_table_FRICTION
+        RefTable.SOUND_SPEED -> R.string.ref_table_SOUND_SPEED
+        RefTable.GRAVITY -> R.string.ref_table_GRAVITY
+    }
+    fun refItem(id: String): Int? = when (id) {
+        "water" -> R.string.ref_item_water
+        "seawater" -> R.string.ref_item_seawater
+        "ice" -> R.string.ref_item_ice
+        "air" -> R.string.ref_item_air
+        "helium" -> R.string.ref_item_helium
+        "ethanol" -> R.string.ref_item_ethanol
+        "mercury" -> R.string.ref_item_mercury
+        "aluminium" -> R.string.ref_item_aluminium
+        "iron" -> R.string.ref_item_iron
+        "steel" -> R.string.ref_item_steel
+        "copper" -> R.string.ref_item_copper
+        "silver" -> R.string.ref_item_silver
+        "gold" -> R.string.ref_item_gold
+        "lead" -> R.string.ref_item_lead
+        "tungsten" -> R.string.ref_item_tungsten
+        "glass" -> R.string.ref_item_glass
+        "wood" -> R.string.ref_item_wood
+        "concrete" -> R.string.ref_item_concrete
+        "diamond" -> R.string.ref_item_diamond
+        "rubber" -> R.string.ref_item_rubber
+        "nichrome" -> R.string.ref_item_nichrome
+        "teflon" -> R.string.ref_item_teflon
+        "planet_earth" -> R.string.ref_item_planet_earth
+        "planet_moon" -> R.string.ref_item_planet_moon
+        "planet_mercury" -> R.string.ref_item_planet_mercury
+        "planet_venus" -> R.string.ref_item_planet_venus
+        "planet_mars" -> R.string.ref_item_planet_mars
+        "planet_jupiter" -> R.string.ref_item_planet_jupiter
+        "planet_saturn" -> R.string.ref_item_planet_saturn
+        "planet_uranus" -> R.string.ref_item_planet_uranus
+        "planet_neptune" -> R.string.ref_item_planet_neptune
+        "planet_sun" -> R.string.ref_item_planet_sun
+        "c_0" -> R.string.ref_item_c_0
+        "G_N" -> R.string.ref_item_G_N
+        "h_P" -> R.string.ref_item_h_P
+        "hbar" -> R.string.ref_item_hbar
+        "k_B" -> R.string.ref_item_k_B
+        "N_A" -> R.string.ref_item_N_A
+        "R_gas" -> R.string.ref_item_R_gas
+        "q_e" -> R.string.ref_item_q_e
+        "m_e" -> R.string.ref_item_m_e
+        "m_p" -> R.string.ref_item_m_p
+        "m_n" -> R.string.ref_item_m_n
+        "m_u" -> R.string.ref_item_m_u
+        "F_far" -> R.string.ref_item_F_far
+        "eps_0" -> R.string.ref_item_eps_0
+        "mu_0" -> R.string.ref_item_mu_0
+        "k_e" -> R.string.ref_item_k_e
+        "sigma_SB" -> R.string.ref_item_sigma_SB
+        "b_W" -> R.string.ref_item_b_W
+        "R_inf" -> R.string.ref_item_R_inf
+        "E_R" -> R.string.ref_item_E_R
+        "I_0" -> R.string.ref_item_I_0
+        "a_0" -> R.string.ref_item_a_0
+        "v_s0" -> R.string.ref_item_v_s0
+        "T_ref" -> R.string.ref_item_T_ref
+        "g_n" -> R.string.ref_item_g_n
+        "m_mu" -> R.string.ref_item_m_mu
+        "m_tau" -> R.string.ref_item_m_tau
+        "m_d" -> R.string.ref_item_m_d
+        "m_alpha" -> R.string.ref_item_m_alpha
+        "alpha_fs" -> R.string.ref_item_alpha_fs
+        "mp_me" -> R.string.ref_item_mp_me
+        "e_me" -> R.string.ref_item_e_me
+        "Z_0" -> R.string.ref_item_Z_0
+        "Phi_0" -> R.string.ref_item_Phi_0
+        "K_J" -> R.string.ref_item_K_J
+        "R_K" -> R.string.ref_item_R_K
+        "G_0" -> R.string.ref_item_G_0
+        "mu_B" -> R.string.ref_item_mu_B
+        "mu_N" -> R.string.ref_item_mu_N
+        "lambda_C" -> R.string.ref_item_lambda_C
+        "r_e" -> R.string.ref_item_r_e
+        "sigma_e" -> R.string.ref_item_sigma_e
+        "E_h" -> R.string.ref_item_E_h
+        "eV" -> R.string.ref_item_eV
+        "c_1" -> R.string.ref_item_c_1
+        "c_2" -> R.string.ref_item_c_2
+        "V_m" -> R.string.ref_item_V_m
+        "n_0" -> R.string.ref_item_n_0
+        "M_u" -> R.string.ref_item_M_u
+        "atm" -> R.string.ref_item_atm
+        else -> null
+    }
+    fun refNote(id: String): Int? = when (id) {
+        "FUSION" -> R.string.ref_note_FUSION
+        "VAPORIZATION" -> R.string.ref_note_VAPORIZATION
+        "STATIC" -> R.string.ref_note_STATIC
+        "KINETIC" -> R.string.ref_note_KINETIC
+        else -> null
+    }
+    fun quizQuestion(id: String): Int? = when (id) {
+        "unit_force" -> R.string.quizq_unit_force
+        "unit_power" -> R.string.quizq_unit_power
+        "unit_resistance" -> R.string.quizq_unit_resistance
+        "light_speed" -> R.string.quizq_light_speed
+        "earth_g" -> R.string.quizq_earth_g
+        "wave_speed" -> R.string.quizq_wave_speed
+        "newton_law" -> R.string.quizq_newton_law
+        "deriv_sin" -> R.string.quizq_deriv_sin
+        "int_inv" -> R.string.quizq_int_inv
+        "pi_digits" -> R.string.quizq_pi_digits
+        "log_rule" -> R.string.quizq_log_rule
+        "triangle_sum" -> R.string.quizq_triangle_sum
+        "circle_area" -> R.string.quizq_circle_area
+        "sphere_volume" -> R.string.quizq_sphere_volume
+        "pythagoras" -> R.string.quizq_pythagoras
+        "avogadro" -> R.string.quizq_avogadro
+        "electronegative" -> R.string.quizq_electronegative
+        "ph_water" -> R.string.quizq_ph_water
+        "noble_gas" -> R.string.quizq_noble_gas
+        else -> null
+    }
+    fun element(id: String): Int? = when (id) {
+        "1" -> R.string.el_1
+        "2" -> R.string.el_2
+        "3" -> R.string.el_3
+        "4" -> R.string.el_4
+        "5" -> R.string.el_5
+        "6" -> R.string.el_6
+        "7" -> R.string.el_7
+        "8" -> R.string.el_8
+        "9" -> R.string.el_9
+        "10" -> R.string.el_10
+        "11" -> R.string.el_11
+        "12" -> R.string.el_12
+        "13" -> R.string.el_13
+        "14" -> R.string.el_14
+        "15" -> R.string.el_15
+        "16" -> R.string.el_16
+        "17" -> R.string.el_17
+        "18" -> R.string.el_18
+        "19" -> R.string.el_19
+        "20" -> R.string.el_20
+        "21" -> R.string.el_21
+        "22" -> R.string.el_22
+        "23" -> R.string.el_23
+        "24" -> R.string.el_24
+        "25" -> R.string.el_25
+        "26" -> R.string.el_26
+        "27" -> R.string.el_27
+        "28" -> R.string.el_28
+        "29" -> R.string.el_29
+        "30" -> R.string.el_30
+        "31" -> R.string.el_31
+        "32" -> R.string.el_32
+        "33" -> R.string.el_33
+        "34" -> R.string.el_34
+        "35" -> R.string.el_35
+        "36" -> R.string.el_36
+        "37" -> R.string.el_37
+        "38" -> R.string.el_38
+        "39" -> R.string.el_39
+        "40" -> R.string.el_40
+        "41" -> R.string.el_41
+        "42" -> R.string.el_42
+        "43" -> R.string.el_43
+        "44" -> R.string.el_44
+        "45" -> R.string.el_45
+        "46" -> R.string.el_46
+        "47" -> R.string.el_47
+        "48" -> R.string.el_48
+        "49" -> R.string.el_49
+        "50" -> R.string.el_50
+        "51" -> R.string.el_51
+        "52" -> R.string.el_52
+        "53" -> R.string.el_53
+        "54" -> R.string.el_54
+        "55" -> R.string.el_55
+        "56" -> R.string.el_56
+        "57" -> R.string.el_57
+        "58" -> R.string.el_58
+        "59" -> R.string.el_59
+        "60" -> R.string.el_60
+        "61" -> R.string.el_61
+        "62" -> R.string.el_62
+        "63" -> R.string.el_63
+        "64" -> R.string.el_64
+        "65" -> R.string.el_65
+        "66" -> R.string.el_66
+        "67" -> R.string.el_67
+        "68" -> R.string.el_68
+        "69" -> R.string.el_69
+        "70" -> R.string.el_70
+        "71" -> R.string.el_71
+        "72" -> R.string.el_72
+        "73" -> R.string.el_73
+        "74" -> R.string.el_74
+        "75" -> R.string.el_75
+        "76" -> R.string.el_76
+        "77" -> R.string.el_77
+        "78" -> R.string.el_78
+        "79" -> R.string.el_79
+        "80" -> R.string.el_80
+        "81" -> R.string.el_81
+        "82" -> R.string.el_82
+        "83" -> R.string.el_83
+        "84" -> R.string.el_84
+        "85" -> R.string.el_85
+        "86" -> R.string.el_86
+        "87" -> R.string.el_87
+        "88" -> R.string.el_88
+        "89" -> R.string.el_89
+        "90" -> R.string.el_90
+        "91" -> R.string.el_91
+        "92" -> R.string.el_92
+        "93" -> R.string.el_93
+        "94" -> R.string.el_94
+        "95" -> R.string.el_95
+        "96" -> R.string.el_96
+        "97" -> R.string.el_97
+        "98" -> R.string.el_98
+        "99" -> R.string.el_99
+        "100" -> R.string.el_100
+        "101" -> R.string.el_101
+        "102" -> R.string.el_102
+        "103" -> R.string.el_103
+        "104" -> R.string.el_104
+        "105" -> R.string.el_105
+        "106" -> R.string.el_106
+        "107" -> R.string.el_107
+        "108" -> R.string.el_108
+        "109" -> R.string.el_109
+        "110" -> R.string.el_110
+        "111" -> R.string.el_111
+        "112" -> R.string.el_112
+        "113" -> R.string.el_113
+        "114" -> R.string.el_114
+        "115" -> R.string.el_115
+        "116" -> R.string.el_116
+        "117" -> R.string.el_117
+        "118" -> R.string.el_118
+        else -> null
+    }
+    fun elementCategory(id: String): Int? = when (id) {
+        "ALKALI_METAL" -> R.string.elcat_ALKALI_METAL
+        "ALKALINE_EARTH" -> R.string.elcat_ALKALINE_EARTH
+        "TRANSITION_METAL" -> R.string.elcat_TRANSITION_METAL
+        "POST_TRANSITION" -> R.string.elcat_POST_TRANSITION
+        "METALLOID" -> R.string.elcat_METALLOID
+        "NONMETAL" -> R.string.elcat_NONMETAL
+        "HALOGEN" -> R.string.elcat_HALOGEN
+        "NOBLE_GAS" -> R.string.elcat_NOBLE_GAS
+        "LANTHANIDE" -> R.string.elcat_LANTHANIDE
+        "ACTINIDE" -> R.string.elcat_ACTINIDE
+        else -> null
+    }
+    fun matterState(id: String): Int? = when (id) {
+        "SOLID" -> R.string.elstate_SOLID
+        "LIQUID" -> R.string.elstate_LIQUID
+        "GAS" -> R.string.elstate_GAS
+        else -> null
+    }
+    fun constCategory(id: String): Int? = when (id) {
+        "UNIVERSAL" -> R.string.constcat_UNIVERSAL
+        "ELECTROMAGNETIC" -> R.string.constcat_ELECTROMAGNETIC
+        "ATOMIC_NUCLEAR" -> R.string.constcat_ATOMIC_NUCLEAR
+        "PHYSICO_CHEMICAL" -> R.string.constcat_PHYSICO_CHEMICAL
+        "ADOPTED" -> R.string.constcat_ADOPTED
         else -> null
     }
 }

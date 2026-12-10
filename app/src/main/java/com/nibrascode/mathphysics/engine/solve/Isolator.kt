@@ -90,6 +90,13 @@ object Isolator {
                             }
                             return listOf(State(l.base, root, per))
                         }
+                        // decimal exponents (b^9.4521 = r) give huge numerators/denominators: invert in one
+                        // step, b = r^(1/q), instead of splitting into a root and a power (which overflows)
+                        if (q.num.abs() > java.math.BigInteger.valueOf(12) || q.den > java.math.BigInteger.valueOf(12)) {
+                            val rv = numeric(r)
+                            if (q.den.testBit(0).not() && rv != null && rv < 0) return reject("${Printer.pretty(l)} = ${Printer.pretty(r)} < 0")
+                            return listOf(State(l.base, s(Pow(r, Num(Rational.ONE / q))), per))
+                        }
                         val num = q.num.toInt(); val den = q.den.toInt()
                         if (num != 1) return listOf(State(Pow(Pow(l.base, Num(Rational.of(1, den.toLong()))), Num(Rational.of(num.toLong()))), r, per))
                         // b^(1/k) = r → b = r^k (for even k we need r ≥ 0)
