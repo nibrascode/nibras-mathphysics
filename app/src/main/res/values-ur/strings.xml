@@ -1424,6 +1424,10 @@
     <string name="graph_lower">نچلی حد a</string>
     <string name="graph_upper">اوپری حد b</string>
     <string name="graph_area_note">علامتی رقبہ: x محور سے نیچے والے حصے منفی شمار ہوتے ہیں۔</string>
+    <string name="mat_solve">A·x = b حل کریں</string>
+    <string name="mat_rows">قطاریں</string>
+    <string name="mat_cols">کالم</string>
+    <string name="mat_grid_hint">زیادہ سے زیادہ 6 × 6۔ خانوں میں 2/3 یا sqrt(2) جیسے کسر اور اظہار لکھے جا سکتے ہیں؛ جہاں ممکن ہو نتائج بالکل درست رہتے ہیں۔</string>
     <string name="conv_search">اکائی تلاش کریں یا “5 ft to m” لکھیں</string>
     <string name="conv_use">کنورٹر میں کھولیں</string>
     <string name="conv_no_match">کوئی مماثل اکائی نہیں</string>

@@ -1424,6 +1424,10 @@
     <string name="graph_lower">Borne inférieure a</string>
     <string name="graph_upper">Borne supérieure b</string>
     <string name="graph_area_note">Aire algébrique : les parties sous l\'axe des x comptent négativement.</string>
+    <string name="mat_solve">Résoudre A·x = b</string>
+    <string name="mat_rows">Lignes</string>
+    <string name="mat_cols">Colonnes</string>
+    <string name="mat_grid_hint">Jusqu\'à 6 × 6. Les cellules acceptent des fractions et des expressions comme 2/3 ou sqrt(2) ; les résultats restent exacts si possible.</string>
     <string name="conv_search">Cherchez une unité ou tapez « 5 ft to m »</string>
     <string name="conv_use">Ouvrir dans le convertisseur</string>
     <string name="conv_no_match">Aucune unité correspondante</string>

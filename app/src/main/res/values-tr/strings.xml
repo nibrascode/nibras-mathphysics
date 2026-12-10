@@ -1424,6 +1424,10 @@
     <string name="graph_lower">Alt sınır a</string>
     <string name="graph_upper">Üst sınır b</string>
     <string name="graph_area_note">İşaretli alan: x ekseninin altındaki kısımlar negatif sayılır.</string>
+    <string name="mat_solve">A·x = b çöz</string>
+    <string name="mat_rows">Satırlar</string>
+    <string name="mat_cols">Sütunlar</string>
+    <string name="mat_grid_hint">6 × 6\'ya kadar. Hücreler 2/3 veya sqrt(2) gibi kesir ve ifadeleri kabul eder; sonuçlar mümkün olduğunda tam kalır.</string>
     <string name="conv_search">Birim arayın veya “5 ft to m” yazın</string>
     <string name="conv_use">Dönüştürücüde aç</string>
     <string name="conv_no_match">Eşleşen birim yok</string>

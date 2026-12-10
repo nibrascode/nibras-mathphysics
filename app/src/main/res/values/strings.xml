@@ -1424,6 +1424,10 @@
     <string name="graph_lower">Lower bound a</string>
     <string name="graph_upper">Upper bound b</string>
     <string name="graph_area_note">Signed area: parts below the x-axis count as negative.</string>
+    <string name="mat_solve">Solve A·x = b</string>
+    <string name="mat_rows">Rows</string>
+    <string name="mat_cols">Columns</string>
+    <string name="mat_grid_hint">Up to 6 × 6. Cells accept fractions and expressions such as 2/3 or sqrt(2); results stay exact when possible.</string>
     <string name="conv_search">Search units or type “5 ft to m”</string>
     <string name="conv_use">Open in converter</string>
     <string name="conv_no_match">No matching units</string>

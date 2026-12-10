@@ -1424,6 +1424,10 @@
     <string name="graph_lower">Нижний предел a</string>
     <string name="graph_upper">Верхний предел b</string>
     <string name="graph_area_note">Ориентированная площадь: части ниже оси x считаются отрицательными.</string>
+    <string name="mat_solve">Решить A·x = b</string>
+    <string name="mat_rows">Строки</string>
+    <string name="mat_cols">Столбцы</string>
+    <string name="mat_grid_hint">До 6 × 6. В ячейки можно вводить дроби и выражения, например 2/3 или sqrt(2); результаты по возможности точные.</string>
     <string name="conv_search">Найдите единицу или введите «5 ft to m»</string>
     <string name="conv_use">Открыть в конвертере</string>
     <string name="conv_no_match">Подходящих единиц нет</string>

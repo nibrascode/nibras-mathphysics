@@ -1424,6 +1424,10 @@
     <string name="graph_lower">الحد الأدنى a</string>
     <string name="graph_upper">الحد الأعلى b</string>
     <string name="graph_area_note">مساحة بإشارة: الأجزاء أسفل محور x تُحسب سالبة.</string>
+    <string name="mat_solve">حل A·x = b</string>
+    <string name="mat_rows">الصفوف</string>
+    <string name="mat_cols">الأعمدة</string>
+    <string name="mat_grid_hint">حتى 6 × 6. تقبل الخلايا الكسور والتعابير مثل 2/3 أو sqrt(2)؛ وتبقى النتائج دقيقة متى أمكن.</string>
     <string name="conv_search">ابحث عن وحدة أو اكتب “5 ft to m”</string>
     <string name="conv_use">افتح في المحوّل</string>
     <string name="conv_no_match">لا توجد وحدات مطابقة</string>

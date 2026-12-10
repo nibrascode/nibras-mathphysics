@@ -1424,6 +1424,10 @@
     <string name="graph_lower">Límite inferior a</string>
     <string name="graph_upper">Límite superior b</string>
     <string name="graph_area_note">Área con signo: las partes bajo el eje x cuentan como negativas.</string>
+    <string name="mat_solve">Resolver A·x = b</string>
+    <string name="mat_rows">Filas</string>
+    <string name="mat_cols">Columnas</string>
+    <string name="mat_grid_hint">Hasta 6 × 6. Las celdas aceptan fracciones y expresiones como 2/3 o sqrt(2); los resultados son exactos cuando es posible.</string>
     <string name="conv_search">Busca una unidad o escribe “5 ft to m”</string>
     <string name="conv_use">Abrir en el conversor</string>
     <string name="conv_no_match">No hay unidades que coincidan</string>

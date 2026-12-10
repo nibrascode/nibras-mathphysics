@@ -1424,6 +1424,10 @@
     <string name="graph_lower">Untere Grenze a</string>
     <string name="graph_upper">Obere Grenze b</string>
     <string name="graph_area_note">Vorzeichenbehaftete Fläche: Teile unterhalb der x-Achse zählen negativ.</string>
+    <string name="mat_solve">A·x = b lösen</string>
+    <string name="mat_rows">Zeilen</string>
+    <string name="mat_cols">Spalten</string>
+    <string name="mat_grid_hint">Bis 6 × 6. Zellen akzeptieren Brüche und Ausdrücke wie 2/3 oder sqrt(2); Ergebnisse bleiben nach Möglichkeit exakt.</string>
     <string name="conv_search">Einheit suchen oder „5 ft to m“ eingeben</string>
     <string name="conv_use">Im Umrechner öffnen</string>
     <string name="conv_no_match">Keine passenden Einheiten</string>
