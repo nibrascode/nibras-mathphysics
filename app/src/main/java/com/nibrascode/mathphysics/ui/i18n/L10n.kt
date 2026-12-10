@@ -5,6 +5,7 @@ import com.nibrascode.mathphysics.R
 import com.nibrascode.mathphysics.engine.core.ErrorCode
 import com.nibrascode.mathphysics.engine.core.StepKind
 import com.nibrascode.mathphysics.engine.physics.Module
+import com.nibrascode.mathphysics.engine.physics.RefTable
 import com.nibrascode.mathphysics.engine.physics.Topic
 import com.nibrascode.mathphysics.engine.three.SolidKind
 import com.nibrascode.mathphysics.engine.units.Quantity
@@ -80,6 +81,16 @@ object L10n {
         StepKind.COMPLEX_ROOT_NOTE -> R.string.step_COMPLEX_ROOT_NOTE
         StepKind.SEARCH_RANGE -> R.string.step_SEARCH_RANGE
         StepKind.DOUBLING_EFFECT -> R.string.step_DOUBLING_EFFECT
+        StepKind.LINEAR_MOVE_CONSTANT -> R.string.step_LINEAR_MOVE_CONSTANT
+        StepKind.LINEAR_DIVIDE -> R.string.step_LINEAR_DIVIDE
+        StepKind.QUADRATIC_COEFFS -> R.string.step_QUADRATIC_COEFFS
+        StepKind.QUADRATIC_ROOTS -> R.string.step_QUADRATIC_ROOTS
+        StepKind.QUADRATIC_FACTORED -> R.string.step_QUADRATIC_FACTORED
+        StepKind.VIETA_CHECK -> R.string.step_VIETA_CHECK
+        StepKind.VERIFY_SUBSTITUTE -> R.string.step_VERIFY_SUBSTITUTE
+        StepKind.SYSTEM_DETERMINANT -> R.string.step_SYSTEM_DETERMINANT
+        StepKind.CRAMER_RULE -> R.string.step_CRAMER_RULE
+        StepKind.SYSTEM_CHECK -> R.string.step_SYSTEM_CHECK
     }
     fun error(v: ErrorCode): Int = when (v) {
         ErrorCode.SYNTAX -> R.string.err_SYNTAX
@@ -427,6 +438,108 @@ object L10n {
         "quotient" -> R.string.rule_quotient
         "trig" -> R.string.rule_trig
         "substitution" -> R.string.rule_substitution
+        else -> null
+    }
+    fun refTable(v: RefTable): Int = when (v) {
+        RefTable.CONSTANTS -> R.string.ref_table_CONSTANTS
+        RefTable.DENSITY -> R.string.ref_table_DENSITY
+        RefTable.SPECIFIC_HEAT -> R.string.ref_table_SPECIFIC_HEAT
+        RefTable.LATENT_HEAT -> R.string.ref_table_LATENT_HEAT
+        RefTable.RESISTIVITY -> R.string.ref_table_RESISTIVITY
+        RefTable.THERMAL_CONDUCTIVITY -> R.string.ref_table_THERMAL_CONDUCTIVITY
+        RefTable.THERMAL_EXPANSION -> R.string.ref_table_THERMAL_EXPANSION
+        RefTable.REFRACTIVE_INDEX -> R.string.ref_table_REFRACTIVE_INDEX
+        RefTable.FRICTION -> R.string.ref_table_FRICTION
+        RefTable.SOUND_SPEED -> R.string.ref_table_SOUND_SPEED
+        RefTable.GRAVITY -> R.string.ref_table_GRAVITY
+    }
+    fun refItem(id: String): Int? = when (id) {
+        "water" -> R.string.ref_item_water
+        "seawater" -> R.string.ref_item_seawater
+        "ice" -> R.string.ref_item_ice
+        "air" -> R.string.ref_item_air
+        "helium" -> R.string.ref_item_helium
+        "ethanol" -> R.string.ref_item_ethanol
+        "mercury" -> R.string.ref_item_mercury
+        "aluminium" -> R.string.ref_item_aluminium
+        "iron" -> R.string.ref_item_iron
+        "steel" -> R.string.ref_item_steel
+        "copper" -> R.string.ref_item_copper
+        "silver" -> R.string.ref_item_silver
+        "gold" -> R.string.ref_item_gold
+        "lead" -> R.string.ref_item_lead
+        "tungsten" -> R.string.ref_item_tungsten
+        "glass" -> R.string.ref_item_glass
+        "wood" -> R.string.ref_item_wood
+        "concrete" -> R.string.ref_item_concrete
+        "diamond" -> R.string.ref_item_diamond
+        "rubber" -> R.string.ref_item_rubber
+        "nichrome" -> R.string.ref_item_nichrome
+        "teflon" -> R.string.ref_item_teflon
+        "planet_earth" -> R.string.ref_item_planet_earth
+        "planet_moon" -> R.string.ref_item_planet_moon
+        "planet_mercury" -> R.string.ref_item_planet_mercury
+        "planet_venus" -> R.string.ref_item_planet_venus
+        "planet_mars" -> R.string.ref_item_planet_mars
+        "planet_jupiter" -> R.string.ref_item_planet_jupiter
+        "planet_saturn" -> R.string.ref_item_planet_saturn
+        "planet_uranus" -> R.string.ref_item_planet_uranus
+        "planet_neptune" -> R.string.ref_item_planet_neptune
+        "planet_sun" -> R.string.ref_item_planet_sun
+        "c_0" -> R.string.ref_item_c_0
+        "G_N" -> R.string.ref_item_G_N
+        "h_P" -> R.string.ref_item_h_P
+        "hbar" -> R.string.ref_item_hbar
+        "k_B" -> R.string.ref_item_k_B
+        "N_A" -> R.string.ref_item_N_A
+        "R_gas" -> R.string.ref_item_R_gas
+        "q_e" -> R.string.ref_item_q_e
+        "m_e" -> R.string.ref_item_m_e
+        "m_p" -> R.string.ref_item_m_p
+        "m_n" -> R.string.ref_item_m_n
+        "m_u" -> R.string.ref_item_m_u
+        "F_far" -> R.string.ref_item_F_far
+        "eps_0" -> R.string.ref_item_eps_0
+        "mu_0" -> R.string.ref_item_mu_0
+        "k_e" -> R.string.ref_item_k_e
+        "sigma_SB" -> R.string.ref_item_sigma_SB
+        "b_W" -> R.string.ref_item_b_W
+        "R_inf" -> R.string.ref_item_R_inf
+        "E_R" -> R.string.ref_item_E_R
+        "I_0" -> R.string.ref_item_I_0
+        "a_0" -> R.string.ref_item_a_0
+        "v_s0" -> R.string.ref_item_v_s0
+        "T_ref" -> R.string.ref_item_T_ref
+        "g_n" -> R.string.ref_item_g_n
+        else -> null
+    }
+    fun refNote(id: String): Int? = when (id) {
+        "FUSION" -> R.string.ref_note_FUSION
+        "VAPORIZATION" -> R.string.ref_note_VAPORIZATION
+        "STATIC" -> R.string.ref_note_STATIC
+        "KINETIC" -> R.string.ref_note_KINETIC
+        else -> null
+    }
+    fun quizQuestion(id: String): Int? = when (id) {
+        "unit_force" -> R.string.quizq_unit_force
+        "unit_power" -> R.string.quizq_unit_power
+        "unit_resistance" -> R.string.quizq_unit_resistance
+        "light_speed" -> R.string.quizq_light_speed
+        "earth_g" -> R.string.quizq_earth_g
+        "wave_speed" -> R.string.quizq_wave_speed
+        "newton_law" -> R.string.quizq_newton_law
+        "deriv_sin" -> R.string.quizq_deriv_sin
+        "int_inv" -> R.string.quizq_int_inv
+        "pi_digits" -> R.string.quizq_pi_digits
+        "log_rule" -> R.string.quizq_log_rule
+        "triangle_sum" -> R.string.quizq_triangle_sum
+        "circle_area" -> R.string.quizq_circle_area
+        "sphere_volume" -> R.string.quizq_sphere_volume
+        "pythagoras" -> R.string.quizq_pythagoras
+        "avogadro" -> R.string.quizq_avogadro
+        "electronegative" -> R.string.quizq_electronegative
+        "ph_water" -> R.string.quizq_ph_water
+        "noble_gas" -> R.string.quizq_noble_gas
         else -> null
     }
 }
