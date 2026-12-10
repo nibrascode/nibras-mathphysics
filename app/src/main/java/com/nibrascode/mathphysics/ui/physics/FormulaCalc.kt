@@ -38,11 +38,24 @@ fun refName(r: RefValue): String {
 /** The SI unit a row is shown in (from its table, or matched by dimension for constants). */
 fun refUnit(r: RefValue): UnitDef? {
     if (r.table != RefTable.CONSTANTS) return r.table.quantity.siUnit.takeIf { it.symbol.isNotEmpty() }
-    return Quantity.entries.firstOrNull { it.dim == r.dim && it.siUnit.dim == r.dim }?.siUnit?.takeIf { it.symbol.isNotEmpty() }
+    return Quantity.entries.firstOrNull { it != Quantity.OPTICAL_POWER && it.dim == r.dim && it.siUnit.dim == r.dim }?.siUnit?.takeIf { it.symbol.isNotEmpty() }
         ?: Units.allUnits.firstOrNull { it.dim == r.dim && it.factorD == 1.0 && it.offsetD == 0.0 && it.symbol.isNotEmpty() }
 }
 
-fun refValueText(r: RefValue, sig: Int = 10): String = NumberFormatter.format(r.valueSI, sig) + (refUnit(r)?.let { " " + it.symbol } ?: "")
+/** SI base-unit text for a dimension with no named unit, e.g. m³·kg⁻¹·s⁻² for G. */
+fun siBaseText(d: com.nibrascode.mathphysics.engine.units.Dim): String {
+    val sym = listOf("m", "kg", "s", "A", "K", "mol", "cd", "bit")
+    val sup = mapOf('-' to '⁻', '0' to '⁰', '1' to '¹', '2' to '²', '3' to '³', '4' to '⁴', '5' to '⁵', '6' to '⁶', '7' to '⁷', '8' to '⁸', '9' to '⁹')
+    return d.e.indices.filter { !d.e[it].isZero }.joinToString("·") { i ->
+        val p = d.e[i]
+        if (p.isInteger && p.num == java.math.BigInteger.ONE) sym[i] else sym[i] + p.toString().map { sup[it] ?: it }.joinToString("")
+    }
+}
+
+fun refValueText(r: RefValue, sig: Int = 10): String {
+    val unit = refUnit(r)?.symbol ?: siBaseText(r.dim)
+    return NumberFormatter.format(r.valueSI, sig) + if (unit.isNotEmpty()) " $unit" else ""
+}
 
 /** Short message under a formula input when its value cannot be used. */
 @Composable

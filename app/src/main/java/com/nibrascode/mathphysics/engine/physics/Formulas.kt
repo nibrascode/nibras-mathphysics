@@ -233,9 +233,9 @@ object FormulaLibrary {
         f("sound_speed_air", Topic.SOUND, "v = v_s0*sqrt(T/T_ref)", v("v", SPEED, P), v("T", TEMPERATURE), premium = true),
         f("beats", Topic.SOUND, "f_b = abs(f1 - f2)", v("f_b", FREQUENCY, NN), v("f1", FREQUENCY), v("f2", FREQUENCY)),
         // ---------------- optics
-        f("snell", Topic.OPTICS, "n1*sin(theta1) = n2*sin(theta2)", v("n1", DIMENSIONLESS, P, 1.0), v("theta1", ANGLE, AC), v("n2", DIMENSIONLESS, P), v("theta2", ANGLE, AC)),
-        f("refr_index", Topic.OPTICS, "n = c_0/v", v("n", DIMENSIONLESS, P), v("v", SPEED, P)),
-        f("critical_angle", Topic.OPTICS, "sin(theta_c) = n2/n1", v("theta_c", ANGLE, AC), v("n2", DIMENSIONLESS, P, 1.0), v("n1", DIMENSIONLESS, P)),
+        f("snell", Topic.OPTICS, "n1*sin(theta1) = n2*sin(theta2)", v("n1", DIMENSIONLESS, P, 1.0), v("theta1", ANGLE, AC), v("n2", DIMENSIONLESS, P, 1.33), v("theta2", ANGLE, AC)),
+        f("refr_index", Topic.OPTICS, "n = c_0/v", v("n", DIMENSIONLESS, P, 1.5), v("v", SPEED, P)),
+        f("critical_angle", Topic.OPTICS, "sin(theta_c) = n2/n1", v("theta_c", ANGLE, AC), v("n2", DIMENSIONLESS, P, 1.0), v("n1", DIMENSIONLESS, P, 1.5)),
         f("thin_lens", Topic.OPTICS, "1/f = 1/d_o + 1/d_i", v("f", LENGTH), v("d_o", LENGTH), v("d_i", LENGTH)),
         f("magnification", Topic.OPTICS, "M = -d_i/d_o", v("M", DIMENSIONLESS), v("d_i", LENGTH), v("d_o", LENGTH)),
         f("lens_power", Topic.OPTICS, "D = 1/f", v("D", OPTICAL_POWER), v("f", LENGTH)),

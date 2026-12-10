@@ -267,9 +267,10 @@ fun UnitPicker(q: Quantity, selected: UnitDef, onSelect: (UnitDef) -> Unit) {
     var open by remember { mutableStateOf(false) }
     if (q.units.size <= 1) { Text(selected.symbol, style = MaterialTheme.typography.bodyLarge); return }
     Box {
-        AssistChip(onClick = { open = true }, label = { Text(selected.symbol) }, trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) })
+        // the plain-number unit has no symbol: show "1" so the chip is not empty
+        AssistChip(onClick = { open = true }, label = { Text(selected.symbol.ifEmpty { "1" }) }, trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) })
         DropdownMenu(open, { open = false }) {
-            q.units.forEach { u -> DropdownMenuItem(text = { Text(u.symbol) }, onClick = { onSelect(u); open = false }) }
+            q.units.forEach { u -> DropdownMenuItem(text = { Text(u.symbol.ifEmpty { "1" }) }, onClick = { onSelect(u); open = false }) }
         }
     }
 }
