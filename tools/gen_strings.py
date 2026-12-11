@@ -57,6 +57,7 @@ import com.nibrascode.mathphysics.R
 import com.nibrascode.mathphysics.engine.core.ErrorCode
 import com.nibrascode.mathphysics.engine.core.StepKind
 import com.nibrascode.mathphysics.engine.physics.Module
+import com.nibrascode.mathphysics.engine.physics.RefTable
 import com.nibrascode.mathphysics.engine.physics.Topic
 import com.nibrascode.mathphysics.engine.three.SolidKind
 import com.nibrascode.mathphysics.engine.units.Quantity
@@ -64,7 +65,8 @@ import com.nibrascode.mathphysics.engine.units.Quantity
 object L10n {
 ''' + mapping('step_', 'StepKind', 'step') + mapping('err_', 'ErrorCode', 'error') + mapping('mod_', 'Module', 'module') \
     + mapping('topic_', 'Topic', 'topic') + mapping('q_', 'Quantity', 'quantity') + mapping('td_solid_', 'SolidKind', 'solid') \
-    + strmap('f_', 'formula') + strmap('rule_', 'rule') + '}\n'
+    + strmap('f_', 'formula') + strmap('rule_', 'rule') \
+    + mapping('ref_table_', 'RefTable', 'refTable') + strmap('ref_item_', 'refItem') + strmap('ref_note_', 'refNote') + strmap('quizq_', 'quizQuestion') + strmap('el_', 'element') + strmap('elcat_', 'elementCategory') + strmap('elstate_', 'matterState') + strmap('constcat_', 'constCategory') + '}\n'
 kdir = os.path.join(ROOT, 'app/src/main/java/com/nibrascode/mathphysics/ui/i18n')
 os.makedirs(kdir, exist_ok=True)
 open(os.path.join(kdir, 'L10n.kt'), 'w', encoding='utf-8').write(kt)

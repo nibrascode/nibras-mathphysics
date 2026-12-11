@@ -15,8 +15,8 @@ enum class Topic(val module: Module) {
     HEAT(Module.THERMODYNAMICS), GAS_LAWS(Module.THERMODYNAMICS), THERMO_LAWS(Module.THERMODYNAMICS),
     WAVES(Module.WAVES_OPTICS), SOUND(Module.WAVES_OPTICS), OPTICS(Module.WAVES_OPTICS),
     RELATIVITY(Module.MODERN), QUANTUM(Module.MODERN), ATOMIC(Module.MODERN), NUCLEAR(Module.MODERN),
-    GEOMETRY_2D(Module.MATHEMATICS), GEOMETRY_3D(Module.MATHEMATICS), TRIGONOMETRY(Module.MATHEMATICS),
-    COORDINATE(Module.MATHEMATICS), FINANCE(Module.MATHEMATICS)
+    ALGEBRA(Module.MATHEMATICS), GEOMETRY_2D(Module.MATHEMATICS), GEOMETRY_3D(Module.MATHEMATICS), TRIGONOMETRY(Module.MATHEMATICS),
+    COORDINATE(Module.MATHEMATICS), SEQUENCES(Module.MATHEMATICS), PROBABILITY(Module.MATHEMATICS), FINANCE(Module.MATHEMATICS)
 }
 
 /** ACUTE: an angle between 0 and 90° (incidence, launch and incline angles). */
@@ -29,9 +29,15 @@ data class Formula(val id: String, val topic: Topic, val equation: String, val v
     fun variable(sym: String) = vars.first { it.symbol == sym }
 }
 
-/** Physical constants usable inside formulas (CODATA 2018; exact where defined by SI). */
+/** A physical constant usable inside formulas (see [PhysConstants]). */
 data class PhysConst(val symbol: String, val value: Double, val dim: Dim, val display: String)
 
+/**
+ * Physical constants, CODATA 2022 recommended values as published by NIST
+ * (https://physics.nist.gov/cuu/Constants/Table/allascii.txt, "2022 CODATA adjustment").
+ * c, h, e, k_B, N_A (and so R, ħ, σ, b) are exact by the 2019 SI definition. v_s0, T_ref and I_0 are
+ * conventional reference values, not CODATA constants.
+ */
 object PhysConstants {
     val all = listOf(
         PhysConst("c_0", 299792458.0, Dim.of(L = 1, T = -1), "c"),
@@ -42,17 +48,17 @@ object PhysConstants {
         PhysConst("N_A", 6.02214076e23, Dim.of(mol = -1), "N_A"),
         PhysConst("R_gas", 8.314462618, Dim.of(L = 2, M = 1, T = -2, K = -1, mol = -1), "R"),
         PhysConst("q_e", 1.602176634e-19, Dim.of(T = 1, I = 1), "e"),
-        PhysConst("m_e", 9.1093837015e-31, Dim.of(M = 1), "mₑ"),
-        PhysConst("m_p", 1.67262192369e-27, Dim.of(M = 1), "mₚ"),
-        PhysConst("eps_0", 8.8541878128e-12, Dim.of(L = -3, M = -1, T = 4, I = 2), "ε₀"),
-        PhysConst("mu_0", 1.25663706212e-6, Dim.of(L = 1, M = 1, T = -2, I = -2), "μ₀"),
-        PhysConst("k_e", 8.9875517923e9, Dim.of(L = 3, M = 1, T = -4, I = -2), "k"),
+        PhysConst("m_e", 9.1093837139e-31, Dim.of(M = 1), "mₑ"),
+        PhysConst("m_p", 1.67262192595e-27, Dim.of(M = 1), "mₚ"),
+        PhysConst("eps_0", 8.8541878188e-12, Dim.of(L = -3, M = -1, T = 4, I = 2), "ε₀"),
+        PhysConst("mu_0", 1.25663706127e-6, Dim.of(L = 1, M = 1, T = -2, I = -2), "μ₀"),
+        PhysConst("k_e", 8.9875517862e9, Dim.of(L = 3, M = 1, T = -4, I = -2), "k"),
         PhysConst("sigma_SB", 5.670374419e-8, Dim.of(M = 1, T = -3, K = -4), "σ"),
         PhysConst("b_W", 2.897771955e-3, Dim.of(L = 1, K = 1), "b"),
-        PhysConst("R_inf", 10973731.568160, Dim.of(L = -1), "R∞"),
-        PhysConst("E_R", 2.1798723611035e-18, Dim.of(L = 2, M = 1, T = -2), "R_E"),
+        PhysConst("R_inf", 10973731.568157, Dim.of(L = -1), "R∞"),
+        PhysConst("E_R", 2.1798723611030e-18, Dim.of(L = 2, M = 1, T = -2), "R_E"),
         PhysConst("I_0", 1e-12, Dim.of(M = 1, T = -3), "I₀"),
-        PhysConst("a_0", 5.29177210903e-11, Dim.of(L = 1), "a₀"),
+        PhysConst("a_0", 5.29177210544e-11, Dim.of(L = 1), "a₀"),
         PhysConst("v_s0", 331.3, Dim.of(L = 1, T = -1), "v₀"),
         PhysConst("T_ref", 273.15, Dim.of(K = 1), "T₀"),
         PhysConst("g_n", 9.80665, Dim.of(L = 1, T = -2), "gₙ")
@@ -227,9 +233,9 @@ object FormulaLibrary {
         f("sound_speed_air", Topic.SOUND, "v = v_s0*sqrt(T/T_ref)", v("v", SPEED, P), v("T", TEMPERATURE), premium = true),
         f("beats", Topic.SOUND, "f_b = abs(f1 - f2)", v("f_b", FREQUENCY, NN), v("f1", FREQUENCY), v("f2", FREQUENCY)),
         // ---------------- optics
-        f("snell", Topic.OPTICS, "n1*sin(theta1) = n2*sin(theta2)", v("n1", DIMENSIONLESS, P, 1.0), v("theta1", ANGLE, AC), v("n2", DIMENSIONLESS, P), v("theta2", ANGLE, AC)),
-        f("refr_index", Topic.OPTICS, "n = c_0/v", v("n", DIMENSIONLESS, P), v("v", SPEED, P)),
-        f("critical_angle", Topic.OPTICS, "sin(theta_c) = n2/n1", v("theta_c", ANGLE, AC), v("n2", DIMENSIONLESS, P, 1.0), v("n1", DIMENSIONLESS, P)),
+        f("snell", Topic.OPTICS, "n1*sin(theta1) = n2*sin(theta2)", v("n1", DIMENSIONLESS, P, 1.0), v("theta1", ANGLE, AC), v("n2", DIMENSIONLESS, P, 1.33), v("theta2", ANGLE, AC)),
+        f("refr_index", Topic.OPTICS, "n = c_0/v", v("n", DIMENSIONLESS, P, 1.5), v("v", SPEED, P)),
+        f("critical_angle", Topic.OPTICS, "sin(theta_c) = n2/n1", v("theta_c", ANGLE, AC), v("n2", DIMENSIONLESS, P, 1.0), v("n1", DIMENSIONLESS, P, 1.5)),
         f("thin_lens", Topic.OPTICS, "1/f = 1/d_o + 1/d_i", v("f", LENGTH), v("d_o", LENGTH), v("d_i", LENGTH)),
         f("magnification", Topic.OPTICS, "M = -d_i/d_o", v("M", DIMENSIONLESS), v("d_i", LENGTH), v("d_o", LENGTH)),
         f("lens_power", Topic.OPTICS, "D = 1/f", v("D", OPTICAL_POWER), v("f", LENGTH)),
@@ -294,7 +300,82 @@ object FormulaLibrary {
         // ---------------- finance (exponential growth)
         f("simple_interest", Topic.FINANCE, "A_m = P_0*(1 + r_i*t_y)", v("A_m", MONEY, NN), v("P_0", MONEY, P), v("r_i", RATE, NN), v("t_y", DIMENSIONLESS, NN)),
         f("compound_interest", Topic.FINANCE, "A_m = P_0*(1 + r_i/n_c)^(n_c*t_y)", v("A_m", MONEY, NN), v("P_0", MONEY, P), v("r_i", RATE, NN), v("n_c", DIMENSIONLESS, P, 12.0), v("t_y", DIMENSIONLESS, NN)),
-        f("continuous_growth", Topic.FINANCE, "A_m = P_0*e^(r_i*t_y)", v("A_m", MONEY, NN), v("P_0", MONEY, P), v("r_i", RATE), v("t_y", DIMENSIONLESS, NN), premium = true)
+        f("continuous_growth", Topic.FINANCE, "A_m = P_0*e^(r_i*t_y)", v("A_m", MONEY, NN), v("P_0", MONEY, P), v("r_i", RATE), v("t_y", DIMENSIONLESS, NN), premium = true),
+        // ---------------- more mathematics: algebra
+        f("discriminant", Topic.ALGEBRA, "D = b^2 - 4*a*c", v("D", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY), v("c", DIMENSIONLESS, ANY)),
+        f("quad_vertex_x", Topic.ALGEBRA, "x_v = -b/(2*a)", v("x_v", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY)),
+        f("quad_vertex_y", Topic.ALGEBRA, "y_v = c - b^2/(4*a)", v("y_v", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY), v("c", DIMENSIONLESS, ANY)),
+        f("vieta_sum", Topic.ALGEBRA, "x1 + x2 = -b/a", v("x1", DIMENSIONLESS, ANY), v("x2", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY)),
+        f("vieta_product", Topic.ALGEBRA, "x1*x2 = c/a", v("x1", DIMENSIONLESS, ANY), v("x2", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("c", DIMENSIONLESS, ANY)),
+        f("diff_squares", Topic.ALGEBRA, "S = a^2 - b^2", v("S", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY)),
+        f("binom_square", Topic.ALGEBRA, "S = (a + b)^2", v("S", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY)),
+        f("binom_cube", Topic.ALGEBRA, "S = (a + b)^3", v("S", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY)),
+        f("sum_cubes", Topic.ALGEBRA, "S = a^3 + b^3", v("S", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY)),
+        f("diff_cubes", Topic.ALGEBRA, "S = a^3 - b^3", v("S", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY)),
+        f("log_base", Topic.ALGEBRA, "L = ln(x)/ln(b)", v("L", DIMENSIONLESS, ANY), v("x", DIMENSIONLESS, P), v("b", DIMENSIONLESS, P)),
+        f("mean_arith", Topic.ALGEBRA, "M = (a + b)/2", v("M", DIMENSIONLESS, ANY), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY)),
+        f("mean_geo", Topic.ALGEBRA, "M = sqrt(a*b)", v("M", DIMENSIONLESS, P), v("a", DIMENSIONLESS, P), v("b", DIMENSIONLESS, P)),
+        f("mean_harm", Topic.ALGEBRA, "M = 2*a*b/(a + b)", v("M", DIMENSIONLESS, P), v("a", DIMENSIONLESS, P), v("b", DIMENSIONLESS, P)),
+        // ---------------- more mathematics: geometry_2d
+        f("heron", Topic.GEOMETRY_2D, "A = sqrt((a + b + c)*(b + c - a)*(a + c - b)*(a + b - c))/4", v("A", AREA), v("a", LENGTH, P), v("b", LENGTH, P), v("c", LENGTH, P)),
+        f("equilateral_area", Topic.GEOMETRY_2D, "A = sqrt(3)*a^2/4", v("A", AREA), v("a", LENGTH, P)),
+        f("equilateral_height", Topic.GEOMETRY_2D, "h = sqrt(3)*a/2", v("h", LENGTH, P), v("a", LENGTH, P)),
+        f("rhombus_area", Topic.GEOMETRY_2D, "A = d1*d2/2", v("A", AREA), v("d1", LENGTH, P), v("d2", LENGTH, P)),
+        f("parallelogram_area", Topic.GEOMETRY_2D, "A = b*h", v("A", AREA), v("b", LENGTH, P), v("h", LENGTH, P)),
+        f("regular_polygon_area", Topic.GEOMETRY_2D, "A = n*s^2/(4*tan(pi/n))", v("A", AREA), v("n", DIMENSIONLESS, P), v("s", LENGTH, P)),
+        f("polygon_interior_angle", Topic.GEOMETRY_2D, "alpha_i = (n - 2)*pi/n", v("alpha_i", ANGLE, P), v("n", DIMENSIONLESS, P)),
+        f("ellipse_perimeter", Topic.GEOMETRY_2D, "P_e = pi*(3*(a + b) - sqrt((3*a + b)*(a + 3*b)))", v("P_e", LENGTH, P), v("a", LENGTH, P), v("b", LENGTH, P)),
+        f("annulus_area", Topic.GEOMETRY_2D, "A = pi*(R^2 - r^2)", v("A", AREA), v("R", LENGTH, P), v("r", LENGTH, P)),
+        f("triangle_inradius", Topic.GEOMETRY_2D, "r = 2*A/(a + b + c)", v("r", LENGTH, P), v("A", AREA), v("a", LENGTH, P), v("b", LENGTH, P), v("c", LENGTH, P)),
+        f("triangle_circumradius", Topic.GEOMETRY_2D, "R = a*b*c/(4*A)", v("R", LENGTH, P), v("a", LENGTH, P), v("b", LENGTH, P), v("c", LENGTH, P), v("A", AREA)),
+        // ---------------- more mathematics: geometry_3d
+        f("cone_area", Topic.GEOMETRY_3D, "A = pi*r*(r + sqrt(r^2 + h^2))", v("A", AREA), v("r", LENGTH, P), v("h", LENGTH, P)),
+        f("cone_frustum", Topic.GEOMETRY_3D, "V = pi*h*(R^2 + R*r + r^2)/3", v("V", VOLUME), v("R", LENGTH, P), v("r", LENGTH, P), v("h", LENGTH, P)),
+        f("pyramid_frustum", Topic.GEOMETRY_3D, "V = h*(A1 + sqrt(A1*A2) + A2)/3", v("V", VOLUME), v("A1", AREA), v("A2", AREA), v("h", LENGTH, P), premium = true),
+        f("cap_volume", Topic.GEOMETRY_3D, "V = pi*h^2*(3*r - h)/3", v("V", VOLUME), v("r", LENGTH, P), v("h", LENGTH, P), premium = true),
+        f("torus_volume", Topic.GEOMETRY_3D, "V = 2*pi^2*R*r^2", v("V", VOLUME), v("R", LENGTH, P), v("r", LENGTH, P), premium = true),
+        f("torus_area", Topic.GEOMETRY_3D, "A = 4*pi^2*R*r", v("A", AREA), v("R", LENGTH, P), v("r", LENGTH, P), premium = true),
+        f("ellipsoid_volume", Topic.GEOMETRY_3D, "V = 4*pi*a*b*c/3", v("V", VOLUME), v("a", LENGTH, P), v("b", LENGTH, P), v("c", LENGTH, P), premium = true),
+        f("tetra_volume", Topic.GEOMETRY_3D, "V = sqrt(2)*a^3/12", v("V", VOLUME), v("a", LENGTH, P)),
+        f("tetra_area", Topic.GEOMETRY_3D, "A = sqrt(3)*a^2", v("A", AREA), v("a", LENGTH, P)),
+        f("octa_volume", Topic.GEOMETRY_3D, "V = sqrt(2)*a^3/3", v("V", VOLUME), v("a", LENGTH, P)),
+        f("octa_area", Topic.GEOMETRY_3D, "A = 2*sqrt(3)*a^2", v("A", AREA), v("a", LENGTH, P)),
+        // ---------------- more mathematics: trigonometry
+        f("double_sin", Topic.TRIGONOMETRY, "S = 2*sin(alpha)*cos(alpha)", v("S", DIMENSIONLESS, ANY), v("alpha", ANGLE, P)),
+        f("double_cos", Topic.TRIGONOMETRY, "K = cos(alpha)^2 - sin(alpha)^2", v("K", DIMENSIONLESS, ANY), v("alpha", ANGLE, P)),
+        f("double_tan", Topic.TRIGONOMETRY, "T = 2*tan(alpha)/(1 - tan(alpha)^2)", v("T", DIMENSIONLESS, ANY), v("alpha", ANGLE, P)),
+        f("half_sin", Topic.TRIGONOMETRY, "S_h = sqrt((1 - cos(alpha))/2)", v("S_h", DIMENSIONLESS, NN), v("alpha", ANGLE, P)),
+        f("angle_sum_sin", Topic.TRIGONOMETRY, "S = sin(alpha)*cos(beta) + cos(alpha)*sin(beta)", v("S", DIMENSIONLESS, ANY), v("alpha", ANGLE, P), v("beta", ANGLE, P)),
+        f("angle_sum_cos", Topic.TRIGONOMETRY, "K = cos(alpha)*cos(beta) - sin(alpha)*sin(beta)", v("K", DIMENSIONLESS, ANY), v("alpha", ANGLE, P), v("beta", ANGLE, P)),
+        f("sum_to_product", Topic.TRIGONOMETRY, "P_s = 2*sin((alpha + beta)/2)*cos((alpha - beta)/2)", v("P_s", DIMENSIONLESS, ANY), v("alpha", ANGLE, P), v("beta", ANGLE, P), premium = true),
+        f("rad_to_deg", Topic.TRIGONOMETRY, "d_g = r_d*180/pi", v("d_g", DIMENSIONLESS, ANY), v("r_d", DIMENSIONLESS, ANY)),
+        // ---------------- more mathematics: coordinate
+        f("distance3d", Topic.COORDINATE, "d = sqrt((x2 - x1)^2 + (y2 - y1)^2 + (z2 - z1)^2)", v("d", DIMENSIONLESS, NN), v("x1", DIMENSIONLESS, ANY), v("y1", DIMENSIONLESS, ANY), v("z1", DIMENSIONLESS, ANY), v("x2", DIMENSIONLESS, ANY), v("y2", DIMENSIONLESS, ANY), v("z2", DIMENSIONLESS, ANY)),
+        f("midpoint", Topic.COORDINATE, "x_m = (x1 + x2)/2", v("x_m", DIMENSIONLESS, ANY), v("x1", DIMENSIONLESS, ANY), v("x2", DIMENSIONLESS, ANY)),
+        f("point_line_distance", Topic.COORDINATE, "d = abs(a*x0 + b*y0 + c)/sqrt(a^2 + b^2)", v("d", DIMENSIONLESS, NN), v("a", DIMENSIONLESS, ANY), v("b", DIMENSIONLESS, ANY), v("c", DIMENSIONLESS, ANY), v("x0", DIMENSIONLESS, ANY), v("y0", DIMENSIONLESS, ANY)),
+        f("dot2d", Topic.COORDINATE, "p = x1*x2 + y1*y2", v("p", DIMENSIONLESS, ANY), v("x1", DIMENSIONLESS, ANY), v("y1", DIMENSIONLESS, ANY), v("x2", DIMENSIONLESS, ANY), v("y2", DIMENSIONLESS, ANY)),
+        f("angle2d", Topic.COORDINATE, "theta = acos((x1*x2 + y1*y2)/(sqrt(x1^2 + y1^2)*sqrt(x2^2 + y2^2)))", v("theta", ANGLE, P), v("x1", DIMENSIONLESS, ANY), v("y1", DIMENSIONLESS, ANY), v("x2", DIMENSIONLESS, ANY), v("y2", DIMENSIONLESS, ANY)),
+        // ---------------- more mathematics: sequences
+        f("arith_term", Topic.SEQUENCES, "a_n = a1 + (n - 1)*d", v("a_n", DIMENSIONLESS, ANY), v("a1", DIMENSIONLESS, ANY), v("n", DIMENSIONLESS, P), v("d", DIMENSIONLESS, ANY)),
+        f("arith_sum", Topic.SEQUENCES, "S_n = n*(a1 + a_n)/2", v("S_n", DIMENSIONLESS, ANY), v("n", DIMENSIONLESS, P), v("a1", DIMENSIONLESS, ANY), v("a_n", DIMENSIONLESS, ANY)),
+        f("geo_term", Topic.SEQUENCES, "a_n = a1*q^(n - 1)", v("a_n", DIMENSIONLESS, ANY), v("a1", DIMENSIONLESS, ANY), v("q", DIMENSIONLESS, P), v("n", DIMENSIONLESS, P)),
+        f("geo_sum", Topic.SEQUENCES, "S_n = a1*(1 - q^n)/(1 - q)", v("S_n", DIMENSIONLESS, ANY), v("a1", DIMENSIONLESS, ANY), v("q", DIMENSIONLESS, P), v("n", DIMENSIONLESS, P)),
+        f("geo_inf", Topic.SEQUENCES, "S_s = a1/(1 - q)", v("S_s", DIMENSIONLESS, ANY), v("a1", DIMENSIONLESS, ANY), v("q", DIMENSIONLESS, ANY)),
+        f("sum_naturals", Topic.SEQUENCES, "S_n = n*(n + 1)/2", v("S_n", DIMENSIONLESS, P), v("n", DIMENSIONLESS, P)),
+        f("sum_squares", Topic.SEQUENCES, "S_n = n*(n + 1)*(2*n + 1)/6", v("S_n", DIMENSIONLESS, P), v("n", DIMENSIONLESS, P)),
+        // ---------------- more mathematics: probability
+        f("cond_prob", Topic.PROBABILITY, "P_AgB = P_AnB/P_B", v("P_AgB", RATE, NN), v("P_AnB", RATE, NN), v("P_B", RATE, P)),
+        f("bayes", Topic.PROBABILITY, "P_AgB = P_BgA*P_A/P_B", v("P_AgB", RATE, NN), v("P_BgA", RATE, NN), v("P_A", RATE, P), v("P_B", RATE, P), premium = true),
+        f("z_score", Topic.PROBABILITY, "z = (x - mu)/sigma", v("z", DIMENSIONLESS, ANY), v("x", DIMENSIONLESS, ANY), v("mu", DIMENSIONLESS, ANY), v("sigma", DIMENSIONLESS, P)),
+        f("std_error", Topic.PROBABILITY, "SE = sigma/sqrt(n)", v("SE", DIMENSIONLESS, P), v("sigma", DIMENSIONLESS, P), v("n", DIMENSIONLESS, P)),
+        f("binom_mean", Topic.PROBABILITY, "E_b = n*p", v("E_b", DIMENSIONLESS, NN), v("n", DIMENSIONLESS, P), v("p", RATE, NN)),
+        f("binom_var", Topic.PROBABILITY, "V_b = n*p*(1 - p)", v("V_b", DIMENSIONLESS, NN), v("n", DIMENSIONLESS, P), v("p", RATE, NN)),
+        f("normal_pdf", Topic.PROBABILITY, "f_x = e^(-(x - mu)^2/(2*sigma^2))/(sigma*sqrt(2*pi))", v("f_x", DIMENSIONLESS, P), v("x", DIMENSIONLESS, ANY), v("mu", DIMENSIONLESS, ANY), v("sigma", DIMENSIONLESS, P), premium = true),
+        // ---------------- more mathematics: finance
+        f("exp_growth", Topic.FINANCE, "y = y0*(1 + r_g)^t", v("y", DIMENSIONLESS, P), v("y0", DIMENSIONLESS, P), v("r_g", RATE, NN), v("t", DIMENSIONLESS, NN)),
+        f("exp_decay", Topic.FINANCE, "y = y0*(1 - r_g)^t", v("y", DIMENSIONLESS, P), v("y0", DIMENSIONLESS, P), v("r_g", RATE, NN), v("t", DIMENSIONLESS, NN)),
+        f("doubling_time", Topic.FINANCE, "t_d = ln(2)/ln(1 + r_g)", v("t_d", DIMENSIONLESS, P), v("r_g", RATE, P)),
+        f("loan_payment", Topic.FINANCE, "pmt = L_0*r_m/(1 - (1 + r_m)^(-n_p))", v("pmt", MONEY, P), v("L_0", MONEY, P), v("r_m", RATE, P), v("n_p", DIMENSIONLESS, P), premium = true),
     )
 
     val byId = all.associateBy { it.id }

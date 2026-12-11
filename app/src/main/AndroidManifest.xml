@@ -2,11 +2,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The app declares no permissions itself: every calculation runs on the device and the camera scanner uses the
-         system camera app (ACTION_IMAGE_CAPTURE), so no CAMERA permission is requested. The merged manifest still
-         contains INTERNET and ACCESS_NETWORK_STATE because Google ML Kit (text recognition) adds them; the app
-         makes no network requests of its own. This is disclosed in the privacy policy (m.nibrascode.com). -->
+    <!-- The only permission the app declares is CAMERA, used solely by the optional AR viewer (ArActivity, ARCore)
+         and requested at runtime only when the user opens it; the camera scanner keeps using the system camera app
+         (ACTION_IMAGE_CAPTURE). AR is optional: devices without ARCore can install the app and simply never see the
+         "View in AR" button. The merged manifest still contains INTERNET and ACCESS_NETWORK_STATE because Google ML Kit
+         (text recognition) adds them; the app makes no network requests of its own. Disclosed in the privacy policy
+         (m.nibrascode.com). -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.ar" android:required="false" />
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
 
     <application
         android:name=".NibrasApp"
@@ -33,6 +38,15 @@
             </intent-filter>
         </activity>
 
+        <!-- AR is optional: Play Store does not require ARCore; the AR button only appears when it is supported. -->
+        <meta-data android:name="com.google.ar.core" android:value="optional" />
+
+        <activity
+            android:name=".ui.ar.ArActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Nibras"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"
@@ -51,5 +65,13 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+        <receiver android:name=".widget.FormulaOfTheDayReceiver" android:exported="false" android:label="@string/widget_fotd_title">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_formula_of_the_day" />
+        </receiver>
+        <receiver android:name=".widget.QuickCalcReceiver" android:exported="false" android:label="@string/widget_calc_title">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quick_calc" />
+        </receiver>
     </application>
 </manifest>
