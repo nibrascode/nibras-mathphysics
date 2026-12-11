@@ -400,6 +400,76 @@
     <string name="f_simple_interest">Bunga tunggal</string>
     <string name="f_compound_interest">Bunga majemuk</string>
     <string name="f_continuous_growth">Pertumbuhan kontinu</string>
+    <string name="topic_ALGEBRA">Aljabar</string>
+    <string name="topic_SEQUENCES">Barisan dan deret</string>
+    <string name="topic_PROBABILITY">Peluang dan statistika</string>
+    <string name="f_discriminant">Diskriminan ax² + bx + c</string>
+    <string name="f_quad_vertex_x">Titik puncak parabola x = −b/(2a)</string>
+    <string name="f_quad_vertex_y">Titik puncak parabola y = c − b²/(4a)</string>
+    <string name="f_vieta_sum">Vieta: jumlah akar</string>
+    <string name="f_vieta_product">Vieta: hasil kali akar</string>
+    <string name="f_diff_squares">Selisih kuadrat a² − b² = (a − b)(a + b)</string>
+    <string name="f_binom_square">Kuadrat jumlah (a + b)² = a² + 2ab + b²</string>
+    <string name="f_binom_cube">Kubus jumlah (a + b)³ = a³ + 3a²b + 3ab² + b³</string>
+    <string name="f_sum_cubes">Jumlah kubus a³ + b³ = (a + b)(a² − ab + b²)</string>
+    <string name="f_diff_cubes">Selisih kubus a³ − b³ = (a − b)(a² + ab + b²)</string>
+    <string name="f_log_base">Perubahan basis logaritma log_b(x) = ln x / ln b</string>
+    <string name="f_mean_arith">Rata-rata aritmetika dua bilangan</string>
+    <string name="f_mean_geo">Rata-rata geometri dua bilangan</string>
+    <string name="f_mean_harm">Rata-rata harmonik dua bilangan</string>
+    <string name="f_heron">Rumus Heron (luas segitiga dari tiga sisi)</string>
+    <string name="f_equilateral_area">Luas segitiga sama sisi</string>
+    <string name="f_equilateral_height">Tinggi segitiga sama sisi</string>
+    <string name="f_rhombus_area">Luas belah ketupat (dari diagonal)</string>
+    <string name="f_parallelogram_area">Luas jajar genjang</string>
+    <string name="f_regular_polygon_area">Luas segibanyak beraturan (n sisi sepanjang s)</string>
+    <string name="f_polygon_interior_angle">Sudut dalam segi-n beraturan</string>
+    <string name="f_ellipse_perimeter">Keliling elips (pendekatan Ramanujan)</string>
+    <string name="f_annulus_area">Luas cincin (annulus)</string>
+    <string name="f_triangle_inradius">Jari-jari lingkaran dalam segitiga</string>
+    <string name="f_triangle_circumradius">Jari-jari lingkaran luar segitiga</string>
+    <string name="f_cone_area">Luas permukaan kerucut</string>
+    <string name="f_cone_frustum">Volume kerucut terpancung</string>
+    <string name="f_pyramid_frustum">Volume limas terpancung</string>
+    <string name="f_cap_volume">Volume tembereng bola (jari-jari r, tinggi h)</string>
+    <string name="f_torus_volume">Volume torus (jari-jari besar R, jari-jari tabung r)</string>
+    <string name="f_torus_area">Luas permukaan torus</string>
+    <string name="f_ellipsoid_volume">Volume elipsoid</string>
+    <string name="f_tetra_volume">Volume tetrahedron beraturan</string>
+    <string name="f_tetra_area">Luas permukaan tetrahedron beraturan</string>
+    <string name="f_octa_volume">Volume oktahedron beraturan</string>
+    <string name="f_octa_area">Luas permukaan oktahedron beraturan</string>
+    <string name="f_double_sin">Sudut ganda: sin 2α = 2 sin α cos α</string>
+    <string name="f_double_cos">Sudut ganda: cos 2α = cos² α − sin² α</string>
+    <string name="f_double_tan">Sudut ganda: tan 2α = 2 tan α / (1 − tan² α)</string>
+    <string name="f_half_sin">Sudut setengah: sin(α/2) = √((1 − cos α)/2)</string>
+    <string name="f_angle_sum_sin">Penjumlahan sudut: sin(α + β)</string>
+    <string name="f_angle_sum_cos">Penjumlahan sudut: cos(α + β)</string>
+    <string name="f_sum_to_product">Jumlah ke hasil kali: sin α + sin β = 2 sin((α+β)/2) cos((α−β)/2)</string>
+    <string name="f_rad_to_deg">Radian ↔ derajat: derajat = radian · 180/π</string>
+    <string name="f_distance3d">Jarak dua titik di ruang 3D</string>
+    <string name="f_midpoint">Titik tengah ruas garis (satu koordinat)</string>
+    <string name="f_point_line_distance">Jarak titik ke garis ax + by + c = 0</string>
+    <string name="f_dot2d">Hasil kali titik vektor 2D</string>
+    <string name="f_angle2d">Sudut antara dua vektor 2D</string>
+    <string name="f_arith_term">Barisan aritmetika: suku ke-n</string>
+    <string name="f_arith_sum">Barisan aritmetika: jumlah n suku</string>
+    <string name="f_geo_term">Barisan geometri: suku ke-n</string>
+    <string name="f_geo_sum">Barisan geometri: jumlah n suku (q ≠ 1)</string>
+    <string name="f_geo_inf">Deret geometri tak hingga (hanya untuk ∣q∣ &lt; 1)</string>
+    <string name="f_sum_naturals">Jumlah n bilangan asli pertama</string>
+    <string name="f_sum_squares">Jumlah kuadrat n bilangan asli pertama</string>
+    <string name="f_cond_prob">Peluang bersyarat P(A∣B) = P(A∩B) / P(B)</string>
+    <string name="f_bayes">Teorema Bayes P(A∣B) = P(B∣A)·P(A) / P(B)</string>
+    <string name="f_z_score">Skor z (nilai baku)</string>
+    <string name="f_std_error">Galat baku rata-rata SE = σ/√n</string>
+    <string name="f_binom_mean">Distribusi binomial: rata-rata np</string>
+    <string name="f_binom_var">Distribusi binomial: varians np(1 − p)</string>
+    <string name="f_normal_pdf">Fungsi kepadatan distribusi normal</string>
+    <string name="f_exp_growth">Pertumbuhan eksponensial y = y₀(1 + r)ᵗ</string>
+    <string name="f_exp_decay">Peluruhan eksponensial y = y₀(1 − r)ᵗ</string>
+    <string name="f_doubling_time">Waktu penggandaan pada laju pertumbuhan r per periode</string>
+    <string name="f_loan_payment">Cicilan pinjaman per periode (anuitas)</string>
     <string name="sim_incline_lab">Lab bidang miring: energi dan gesekan</string>
     <string name="sim_collisions">Tumbukan (1D dan 2D)</string>
     <string name="sim_heat">Perpindahan kalor dan kesetimbangan termal</string>

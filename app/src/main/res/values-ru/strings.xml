@@ -400,6 +400,76 @@
     <string name="f_simple_interest">Простые проценты</string>
     <string name="f_compound_interest">Сложные проценты</string>
     <string name="f_continuous_growth">Непрерывный рост</string>
+    <string name="topic_ALGEBRA">Алгебра</string>
+    <string name="topic_SEQUENCES">Последовательности и ряды</string>
+    <string name="topic_PROBABILITY">Вероятность и статистика</string>
+    <string name="f_discriminant">Дискриминант ax² + bx + c</string>
+    <string name="f_quad_vertex_x">Вершина параболы x = −b/(2a)</string>
+    <string name="f_quad_vertex_y">Вершина параболы y = c − b²/(4a)</string>
+    <string name="f_vieta_sum">Виета: сумма корней</string>
+    <string name="f_vieta_product">Виета: произведение корней</string>
+    <string name="f_diff_squares">Разность квадратов a² − b² = (a − b)(a + b)</string>
+    <string name="f_binom_square">Квадрат суммы (a + b)² = a² + 2ab + b²</string>
+    <string name="f_binom_cube">Куб суммы (a + b)³ = a³ + 3a²b + 3ab² + b³</string>
+    <string name="f_sum_cubes">Сумма кубов a³ + b³ = (a + b)(a² − ab + b²)</string>
+    <string name="f_diff_cubes">Разность кубов a³ − b³ = (a − b)(a² + ab + b²)</string>
+    <string name="f_log_base">Смена основания логарифма log_b(x) = ln x / ln b</string>
+    <string name="f_mean_arith">Среднее арифметическое двух чисел</string>
+    <string name="f_mean_geo">Среднее геометрическое двух чисел</string>
+    <string name="f_mean_harm">Среднее гармоническое двух чисел</string>
+    <string name="f_heron">Формула Герона (площадь треугольника по трём сторонам)</string>
+    <string name="f_equilateral_area">Площадь равностороннего треугольника</string>
+    <string name="f_equilateral_height">Высота равностороннего треугольника</string>
+    <string name="f_rhombus_area">Площадь ромба (по диагоналям)</string>
+    <string name="f_parallelogram_area">Площадь параллелограмма</string>
+    <string name="f_regular_polygon_area">Площадь правильного многоугольника (n сторон длины s)</string>
+    <string name="f_polygon_interior_angle">Внутренний угол правильного n-угольника</string>
+    <string name="f_ellipse_perimeter">Периметр эллипса (приближение Рамануджана)</string>
+    <string name="f_annulus_area">Площадь кольца</string>
+    <string name="f_triangle_inradius">Радиус вписанной окружности треугольника</string>
+    <string name="f_triangle_circumradius">Радиус описанной окружности треугольника</string>
+    <string name="f_cone_area">Площадь полной поверхности конуса</string>
+    <string name="f_cone_frustum">Объём усечённого конуса</string>
+    <string name="f_pyramid_frustum">Объём усечённой пирамиды</string>
+    <string name="f_cap_volume">Объём шарового сегмента (радиус шара r, высота h)</string>
+    <string name="f_torus_volume">Объём тора (большой радиус R, радиус трубки r)</string>
+    <string name="f_torus_area">Площадь поверхности тора</string>
+    <string name="f_ellipsoid_volume">Объём эллипсоида</string>
+    <string name="f_tetra_volume">Объём правильного тетраэдра</string>
+    <string name="f_tetra_area">Площадь поверхности правильного тетраэдра</string>
+    <string name="f_octa_volume">Объём правильного октаэдра</string>
+    <string name="f_octa_area">Площадь поверхности правильного октаэдра</string>
+    <string name="f_double_sin">Двойной угол: sin 2α = 2 sin α cos α</string>
+    <string name="f_double_cos">Двойной угол: cos 2α = cos² α − sin² α</string>
+    <string name="f_double_tan">Двойной угол: tan 2α = 2 tan α / (1 − tan² α)</string>
+    <string name="f_half_sin">Половинный угол: sin(α/2) = √((1 − cos α)/2)</string>
+    <string name="f_angle_sum_sin">Сумма углов: sin(α + β)</string>
+    <string name="f_angle_sum_cos">Сумма углов: cos(α + β)</string>
+    <string name="f_sum_to_product">Сумма в произведение: sin α + sin β = 2 sin((α+β)/2) cos((α−β)/2)</string>
+    <string name="f_rad_to_deg">Радианы ↔ градусы: градусы = радианы · 180/π</string>
+    <string name="f_distance3d">Расстояние между двумя точками в пространстве</string>
+    <string name="f_midpoint">Середина отрезка (одна координата)</string>
+    <string name="f_point_line_distance">Расстояние от точки до прямой ax + by + c = 0</string>
+    <string name="f_dot2d">Скалярное произведение векторов на плоскости</string>
+    <string name="f_angle2d">Угол между двумя векторами на плоскости</string>
+    <string name="f_arith_term">Арифметическая прогрессия: n-й член</string>
+    <string name="f_arith_sum">Арифметическая прогрессия: сумма n членов</string>
+    <string name="f_geo_term">Геометрическая прогрессия: n-й член</string>
+    <string name="f_geo_sum">Геометрическая прогрессия: сумма n членов (q ≠ 1)</string>
+    <string name="f_geo_inf">Сумма бесконечной геометрической прогрессии (только при ∣q∣ &lt; 1)</string>
+    <string name="f_sum_naturals">Сумма первых n натуральных чисел</string>
+    <string name="f_sum_squares">Сумма квадратов первых n натуральных чисел</string>
+    <string name="f_cond_prob">Условная вероятность P(A∣B) = P(A∩B) / P(B)</string>
+    <string name="f_bayes">Теорема Байеса P(A∣B) = P(B∣A)·P(A) / P(B)</string>
+    <string name="f_z_score">z-оценка (стандартная оценка)</string>
+    <string name="f_std_error">Стандартная ошибка среднего SE = σ/√n</string>
+    <string name="f_binom_mean">Биномиальное распределение: среднее np</string>
+    <string name="f_binom_var">Биномиальное распределение: дисперсия np(1 − p)</string>
+    <string name="f_normal_pdf">Плотность нормального распределения</string>
+    <string name="f_exp_growth">Экспоненциальный рост y = y₀(1 + r)ᵗ</string>
+    <string name="f_exp_decay">Экспоненциальный спад y = y₀(1 − r)ᵗ</string>
+    <string name="f_doubling_time">Время удвоения при темпе роста r за период</string>
+    <string name="f_loan_payment">Платёж по кредиту за период (аннуитет)</string>
     <string name="sim_incline_lab">Лаборатория: наклонная плоскость, энергия и трение</string>
     <string name="sim_collisions">Столкновения (1D и 2D)</string>
     <string name="sim_heat">Теплопередача и тепловое равновесие</string>

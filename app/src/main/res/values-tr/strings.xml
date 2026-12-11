@@ -400,6 +400,76 @@
     <string name="f_simple_interest">Basit faiz</string>
     <string name="f_compound_interest">Bileşik faiz</string>
     <string name="f_continuous_growth">Sürekli büyüme</string>
+    <string name="topic_ALGEBRA">Cebir</string>
+    <string name="topic_SEQUENCES">Diziler ve seriler</string>
+    <string name="topic_PROBABILITY">Olasılık ve istatistik</string>
+    <string name="f_discriminant">ax² + bx + c ifadesinin diskriminantı</string>
+    <string name="f_quad_vertex_x">Parabolün tepe noktası x = −b/(2a)</string>
+    <string name="f_quad_vertex_y">Parabolün tepe noktası y = c − b²/(4a)</string>
+    <string name="f_vieta_sum">Vieta: köklerin toplamı</string>
+    <string name="f_vieta_product">Vieta: köklerin çarpımı</string>
+    <string name="f_diff_squares">İki kare farkı a² − b² = (a − b)(a + b)</string>
+    <string name="f_binom_square">Toplamın karesi (a + b)² = a² + 2ab + b²</string>
+    <string name="f_binom_cube">Toplamın küpü (a + b)³ = a³ + 3a²b + 3ab² + b³</string>
+    <string name="f_sum_cubes">Küplerin toplamı a³ + b³ = (a + b)(a² − ab + b²)</string>
+    <string name="f_diff_cubes">Küplerin farkı a³ − b³ = (a − b)(a² + ab + b²)</string>
+    <string name="f_log_base">Logaritmada taban değiştirme log_b(x) = ln x / ln b</string>
+    <string name="f_mean_arith">İki sayının aritmetik ortalaması</string>
+    <string name="f_mean_geo">İki sayının geometrik ortalaması</string>
+    <string name="f_mean_harm">İki sayının harmonik ortalaması</string>
+    <string name="f_heron">Heron formülü (üç kenardan üçgen alanı)</string>
+    <string name="f_equilateral_area">Eşkenar üçgenin alanı</string>
+    <string name="f_equilateral_height">Eşkenar üçgenin yüksekliği</string>
+    <string name="f_rhombus_area">Eşkenar dörtgenin alanı (köşegenlerden)</string>
+    <string name="f_parallelogram_area">Paralelkenarın alanı</string>
+    <string name="f_regular_polygon_area">Düzgün çokgenin alanı (n kenar, uzunluk s)</string>
+    <string name="f_polygon_interior_angle">Düzgün n-genin iç açısı</string>
+    <string name="f_ellipse_perimeter">Elipsin çevresi (Ramanujan yaklaşımı)</string>
+    <string name="f_annulus_area">Halkanın alanı</string>
+    <string name="f_triangle_inradius">Üçgenin iç teğet çemberinin yarıçapı</string>
+    <string name="f_triangle_circumradius">Üçgenin çevrel çemberinin yarıçapı</string>
+    <string name="f_cone_area">Koninin toplam yüzey alanı</string>
+    <string name="f_cone_frustum">Kesik koninin hacmi</string>
+    <string name="f_pyramid_frustum">Kesik piramidin hacmi</string>
+    <string name="f_cap_volume">Küre kapağının hacmi (küre yarıçapı r, kapak yüksekliği h)</string>
+    <string name="f_torus_volume">Torus hacmi (büyük yarıçap R, tüp yarıçapı r)</string>
+    <string name="f_torus_area">Torus yüzey alanı</string>
+    <string name="f_ellipsoid_volume">Elipsoidin hacmi</string>
+    <string name="f_tetra_volume">Düzgün dörtyüzlünün hacmi</string>
+    <string name="f_tetra_area">Düzgün dörtyüzlünün yüzey alanı</string>
+    <string name="f_octa_volume">Düzgün sekizyüzlünün hacmi</string>
+    <string name="f_octa_area">Düzgün sekizyüzlünün yüzey alanı</string>
+    <string name="f_double_sin">Çift açı: sin 2α = 2 sin α cos α</string>
+    <string name="f_double_cos">Çift açı: cos 2α = cos² α − sin² α</string>
+    <string name="f_double_tan">Çift açı: tan 2α = 2 tan α / (1 − tan² α)</string>
+    <string name="f_half_sin">Yarım açı: sin(α/2) = √((1 − cos α)/2)</string>
+    <string name="f_angle_sum_sin">Açı toplama: sin(α + β)</string>
+    <string name="f_angle_sum_cos">Açı toplama: cos(α + β)</string>
+    <string name="f_sum_to_product">Toplamdan çarpıma: sin α + sin β = 2 sin((α+β)/2) cos((α−β)/2)</string>
+    <string name="f_rad_to_deg">Radyan ↔ derece: derece = radyan · 180/π</string>
+    <string name="f_distance3d">Uzayda iki nokta arasındaki uzaklık</string>
+    <string name="f_midpoint">Doğru parçasının orta noktası (bir koordinat)</string>
+    <string name="f_point_line_distance">Bir noktanın ax + by + c = 0 doğrusuna uzaklığı</string>
+    <string name="f_dot2d">İki boyutlu vektörlerin iç çarpımı</string>
+    <string name="f_angle2d">İki vektör arasındaki açı</string>
+    <string name="f_arith_term">Aritmetik dizi: n. terim</string>
+    <string name="f_arith_sum">Aritmetik dizi: n terimin toplamı</string>
+    <string name="f_geo_term">Geometrik dizi: n. terim</string>
+    <string name="f_geo_sum">Geometrik dizi: n terimin toplamı (q ≠ 1)</string>
+    <string name="f_geo_inf">Sonsuz geometrik serinin toplamı (yalnızca ∣q∣ &lt; 1)</string>
+    <string name="f_sum_naturals">İlk n doğal sayının toplamı</string>
+    <string name="f_sum_squares">İlk n karenin toplamı</string>
+    <string name="f_cond_prob">Koşullu olasılık P(A∣B) = P(A∩B) / P(B)</string>
+    <string name="f_bayes">Bayes teoremi P(A∣B) = P(B∣A)·P(A) / P(B)</string>
+    <string name="f_z_score">z-puanı (standart puan)</string>
+    <string name="f_std_error">Ortalamanın standart hatası SE = σ/√n</string>
+    <string name="f_binom_mean">Binom dağılımı: ortalama np</string>
+    <string name="f_binom_var">Binom dağılımı: varyans np(1 − p)</string>
+    <string name="f_normal_pdf">Normal dağılımın yoğunluk fonksiyonu</string>
+    <string name="f_exp_growth">Üstel büyüme y = y₀(1 + r)ᵗ</string>
+    <string name="f_exp_decay">Üstel azalma y = y₀(1 − r)ᵗ</string>
+    <string name="f_doubling_time">r büyüme oranında ikiye katlanma süresi</string>
+    <string name="f_loan_payment">Dönem başına kredi taksiti (anüite)</string>
     <string name="sim_incline_lab">Eğik düzlem laboratuvarı: enerji ve sürtünme</string>
     <string name="sim_collisions">Çarpışmalar (1B ve 2B)</string>
     <string name="sim_heat">Isı aktarımı ve ısıl denge</string>

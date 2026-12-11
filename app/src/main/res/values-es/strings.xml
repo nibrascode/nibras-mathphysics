@@ -400,6 +400,76 @@
     <string name="f_simple_interest">Interés simple</string>
     <string name="f_compound_interest">Interés compuesto</string>
     <string name="f_continuous_growth">Crecimiento continuo</string>
+    <string name="topic_ALGEBRA">Álgebra</string>
+    <string name="topic_SEQUENCES">Sucesiones y series</string>
+    <string name="topic_PROBABILITY">Probabilidad y estadística</string>
+    <string name="f_discriminant">Discriminante de ax² + bx + c</string>
+    <string name="f_quad_vertex_x">Vértice de la parábola x = −b/(2a)</string>
+    <string name="f_quad_vertex_y">Vértice de la parábola y = c − b²/(4a)</string>
+    <string name="f_vieta_sum">Vieta: suma de raíces</string>
+    <string name="f_vieta_product">Vieta: producto de raíces</string>
+    <string name="f_diff_squares">Diferencia de cuadrados a² − b² = (a − b)(a + b)</string>
+    <string name="f_binom_square">Cuadrado de una suma (a + b)² = a² + 2ab + b²</string>
+    <string name="f_binom_cube">Cubo de una suma (a + b)³ = a³ + 3a²b + 3ab² + b³</string>
+    <string name="f_sum_cubes">Suma de cubos a³ + b³ = (a + b)(a² − ab + b²)</string>
+    <string name="f_diff_cubes">Diferencia de cubos a³ − b³ = (a − b)(a² + ab + b²)</string>
+    <string name="f_log_base">Cambio de base del logaritmo log_b(x) = ln x / ln b</string>
+    <string name="f_mean_arith">Media aritmética de dos números</string>
+    <string name="f_mean_geo">Media geométrica de dos números</string>
+    <string name="f_mean_harm">Media armónica de dos números</string>
+    <string name="f_heron">Fórmula de Herón (área del triángulo por sus tres lados)</string>
+    <string name="f_equilateral_area">Área del triángulo equilátero</string>
+    <string name="f_equilateral_height">Altura del triángulo equilátero</string>
+    <string name="f_rhombus_area">Área del rombo (por las diagonales)</string>
+    <string name="f_parallelogram_area">Área del paralelogramo</string>
+    <string name="f_regular_polygon_area">Área de un polígono regular (n lados de longitud s)</string>
+    <string name="f_polygon_interior_angle">Ángulo interior de un polígono regular de n lados</string>
+    <string name="f_ellipse_perimeter">Perímetro de la elipse (aproximación de Ramanujan)</string>
+    <string name="f_annulus_area">Área de la corona circular</string>
+    <string name="f_triangle_inradius">Radio de la circunferencia inscrita en un triángulo</string>
+    <string name="f_triangle_circumradius">Radio de la circunferencia circunscrita a un triángulo</string>
+    <string name="f_cone_area">Área total del cono</string>
+    <string name="f_cone_frustum">Volumen del tronco de cono</string>
+    <string name="f_pyramid_frustum">Volumen del tronco de pirámide</string>
+    <string name="f_cap_volume">Volumen de un casquete esférico (radio r, altura h)</string>
+    <string name="f_torus_volume">Volumen del toro (radio mayor R, radio del tubo r)</string>
+    <string name="f_torus_area">Área de la superficie del toro</string>
+    <string name="f_ellipsoid_volume">Volumen del elipsoide</string>
+    <string name="f_tetra_volume">Volumen del tetraedro regular</string>
+    <string name="f_tetra_area">Área del tetraedro regular</string>
+    <string name="f_octa_volume">Volumen del octaedro regular</string>
+    <string name="f_octa_area">Área del octaedro regular</string>
+    <string name="f_double_sin">Ángulo doble: sin 2α = 2 sin α cos α</string>
+    <string name="f_double_cos">Ángulo doble: cos 2α = cos² α − sin² α</string>
+    <string name="f_double_tan">Ángulo doble: tan 2α = 2 tan α / (1 − tan² α)</string>
+    <string name="f_half_sin">Ángulo mitad: sin(α/2) = √((1 − cos α)/2)</string>
+    <string name="f_angle_sum_sin">Suma de ángulos: sin(α + β)</string>
+    <string name="f_angle_sum_cos">Suma de ángulos: cos(α + β)</string>
+    <string name="f_sum_to_product">Suma a producto: sin α + sin β = 2 sin((α+β)/2) cos((α−β)/2)</string>
+    <string name="f_rad_to_deg">Radianes ↔ grados: grados = radianes · 180/π</string>
+    <string name="f_distance3d">Distancia entre dos puntos en el espacio</string>
+    <string name="f_midpoint">Punto medio de un segmento (una coordenada)</string>
+    <string name="f_point_line_distance">Distancia de un punto a la recta ax + by + c = 0</string>
+    <string name="f_dot2d">Producto escalar de vectores 2D</string>
+    <string name="f_angle2d">Ángulo entre dos vectores 2D</string>
+    <string name="f_arith_term">Progresión aritmética: término n</string>
+    <string name="f_arith_sum">Progresión aritmética: suma de n términos</string>
+    <string name="f_geo_term">Progresión geométrica: término n</string>
+    <string name="f_geo_sum">Progresión geométrica: suma de n términos (q ≠ 1)</string>
+    <string name="f_geo_inf">Serie geométrica infinita (solo si ∣q∣ &lt; 1)</string>
+    <string name="f_sum_naturals">Suma de los primeros n números naturales</string>
+    <string name="f_sum_squares">Suma de los cuadrados de los primeros n números</string>
+    <string name="f_cond_prob">Probabilidad condicional P(A∣B) = P(A∩B) / P(B)</string>
+    <string name="f_bayes">Teorema de Bayes P(A∣B) = P(B∣A)·P(A) / P(B)</string>
+    <string name="f_z_score">Puntuación z (valor estándar)</string>
+    <string name="f_std_error">Error estándar de la media SE = σ/√n</string>
+    <string name="f_binom_mean">Distribución binomial: media np</string>
+    <string name="f_binom_var">Distribución binomial: varianza np(1 − p)</string>
+    <string name="f_normal_pdf">Densidad de la distribución normal</string>
+    <string name="f_exp_growth">Crecimiento exponencial y = y₀(1 + r)ᵗ</string>
+    <string name="f_exp_decay">Decaimiento exponencial y = y₀(1 − r)ᵗ</string>
+    <string name="f_doubling_time">Tiempo de duplicación con tasa de crecimiento r por periodo</string>
+    <string name="f_loan_payment">Cuota del préstamo por periodo (anualidad)</string>
     <string name="sim_incline_lab">Laboratorio de plano inclinado: energía y rozamiento</string>
     <string name="sim_collisions">Colisiones (1D y 2D)</string>
     <string name="sim_heat">Transferencia de calor y equilibrio térmico</string>

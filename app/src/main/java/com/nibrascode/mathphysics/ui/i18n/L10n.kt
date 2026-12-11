@@ -130,6 +130,9 @@ object L10n {
         Module.MATHEMATICS -> R.string.mod_MATHEMATICS
     }
     fun topic(v: Topic): Int = when (v) {
+        Topic.ALGEBRA -> R.string.topic_ALGEBRA
+        Topic.SEQUENCES -> R.string.topic_SEQUENCES
+        Topic.PROBABILITY -> R.string.topic_PROBABILITY
         Topic.KINEMATICS -> R.string.topic_KINEMATICS
         Topic.DYNAMICS -> R.string.topic_DYNAMICS
         Topic.FRICTION -> R.string.topic_FRICTION
@@ -419,6 +422,73 @@ object L10n {
         "simple_interest" -> R.string.f_simple_interest
         "compound_interest" -> R.string.f_compound_interest
         "continuous_growth" -> R.string.f_continuous_growth
+        "discriminant" -> R.string.f_discriminant
+        "quad_vertex_x" -> R.string.f_quad_vertex_x
+        "quad_vertex_y" -> R.string.f_quad_vertex_y
+        "vieta_sum" -> R.string.f_vieta_sum
+        "vieta_product" -> R.string.f_vieta_product
+        "diff_squares" -> R.string.f_diff_squares
+        "binom_square" -> R.string.f_binom_square
+        "binom_cube" -> R.string.f_binom_cube
+        "sum_cubes" -> R.string.f_sum_cubes
+        "diff_cubes" -> R.string.f_diff_cubes
+        "log_base" -> R.string.f_log_base
+        "mean_arith" -> R.string.f_mean_arith
+        "mean_geo" -> R.string.f_mean_geo
+        "mean_harm" -> R.string.f_mean_harm
+        "heron" -> R.string.f_heron
+        "equilateral_area" -> R.string.f_equilateral_area
+        "equilateral_height" -> R.string.f_equilateral_height
+        "rhombus_area" -> R.string.f_rhombus_area
+        "parallelogram_area" -> R.string.f_parallelogram_area
+        "regular_polygon_area" -> R.string.f_regular_polygon_area
+        "polygon_interior_angle" -> R.string.f_polygon_interior_angle
+        "ellipse_perimeter" -> R.string.f_ellipse_perimeter
+        "annulus_area" -> R.string.f_annulus_area
+        "triangle_inradius" -> R.string.f_triangle_inradius
+        "triangle_circumradius" -> R.string.f_triangle_circumradius
+        "cone_area" -> R.string.f_cone_area
+        "cone_frustum" -> R.string.f_cone_frustum
+        "pyramid_frustum" -> R.string.f_pyramid_frustum
+        "cap_volume" -> R.string.f_cap_volume
+        "torus_volume" -> R.string.f_torus_volume
+        "torus_area" -> R.string.f_torus_area
+        "ellipsoid_volume" -> R.string.f_ellipsoid_volume
+        "tetra_volume" -> R.string.f_tetra_volume
+        "tetra_area" -> R.string.f_tetra_area
+        "octa_volume" -> R.string.f_octa_volume
+        "octa_area" -> R.string.f_octa_area
+        "double_sin" -> R.string.f_double_sin
+        "double_cos" -> R.string.f_double_cos
+        "double_tan" -> R.string.f_double_tan
+        "half_sin" -> R.string.f_half_sin
+        "angle_sum_sin" -> R.string.f_angle_sum_sin
+        "angle_sum_cos" -> R.string.f_angle_sum_cos
+        "sum_to_product" -> R.string.f_sum_to_product
+        "rad_to_deg" -> R.string.f_rad_to_deg
+        "distance3d" -> R.string.f_distance3d
+        "midpoint" -> R.string.f_midpoint
+        "point_line_distance" -> R.string.f_point_line_distance
+        "dot2d" -> R.string.f_dot2d
+        "angle2d" -> R.string.f_angle2d
+        "arith_term" -> R.string.f_arith_term
+        "arith_sum" -> R.string.f_arith_sum
+        "geo_term" -> R.string.f_geo_term
+        "geo_sum" -> R.string.f_geo_sum
+        "geo_inf" -> R.string.f_geo_inf
+        "sum_naturals" -> R.string.f_sum_naturals
+        "sum_squares" -> R.string.f_sum_squares
+        "cond_prob" -> R.string.f_cond_prob
+        "bayes" -> R.string.f_bayes
+        "z_score" -> R.string.f_z_score
+        "std_error" -> R.string.f_std_error
+        "binom_mean" -> R.string.f_binom_mean
+        "binom_var" -> R.string.f_binom_var
+        "normal_pdf" -> R.string.f_normal_pdf
+        "exp_growth" -> R.string.f_exp_growth
+        "exp_decay" -> R.string.f_exp_decay
+        "doubling_time" -> R.string.f_doubling_time
+        "loan_payment" -> R.string.f_loan_payment
         else -> null
     }
     fun rule(id: String): Int? = when (id) {

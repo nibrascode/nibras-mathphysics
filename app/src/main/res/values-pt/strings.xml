@@ -400,6 +400,76 @@
     <string name="f_simple_interest">Juros simples</string>
     <string name="f_compound_interest">Juros compostos</string>
     <string name="f_continuous_growth">Crescimento contínuo</string>
+    <string name="topic_ALGEBRA">Álgebra</string>
+    <string name="topic_SEQUENCES">Sequências e séries</string>
+    <string name="topic_PROBABILITY">Probabilidade e estatística</string>
+    <string name="f_discriminant">Discriminante de ax² + bx + c</string>
+    <string name="f_quad_vertex_x">Vértice da parábola x = −b/(2a)</string>
+    <string name="f_quad_vertex_y">Vértice da parábola y = c − b²/(4a)</string>
+    <string name="f_vieta_sum">Vieta: soma das raízes</string>
+    <string name="f_vieta_product">Vieta: produto das raízes</string>
+    <string name="f_diff_squares">Diferença de quadrados a² − b² = (a − b)(a + b)</string>
+    <string name="f_binom_square">Quadrado da soma (a + b)² = a² + 2ab + b²</string>
+    <string name="f_binom_cube">Cubo da soma (a + b)³ = a³ + 3a²b + 3ab² + b³</string>
+    <string name="f_sum_cubes">Soma de cubos a³ + b³ = (a + b)(a² − ab + b²)</string>
+    <string name="f_diff_cubes">Diferença de cubos a³ − b³ = (a − b)(a² + ab + b²)</string>
+    <string name="f_log_base">Mudança de base do logaritmo log_b(x) = ln x / ln b</string>
+    <string name="f_mean_arith">Média aritmética de dois números</string>
+    <string name="f_mean_geo">Média geométrica de dois números</string>
+    <string name="f_mean_harm">Média harmônica de dois números</string>
+    <string name="f_heron">Fórmula de Heron (área do triângulo pelos três lados)</string>
+    <string name="f_equilateral_area">Área do triângulo equilátero</string>
+    <string name="f_equilateral_height">Altura do triângulo equilátero</string>
+    <string name="f_rhombus_area">Área do losango (pelas diagonais)</string>
+    <string name="f_parallelogram_area">Área do paralelogramo</string>
+    <string name="f_regular_polygon_area">Área de um polígono regular (n lados de comprimento s)</string>
+    <string name="f_polygon_interior_angle">Ângulo interno de um polígono regular de n lados</string>
+    <string name="f_ellipse_perimeter">Perímetro da elipse (aproximação de Ramanujan)</string>
+    <string name="f_annulus_area">Área da coroa circular</string>
+    <string name="f_triangle_inradius">Raio da circunferência inscrita num triângulo</string>
+    <string name="f_triangle_circumradius">Raio da circunferência circunscrita a um triângulo</string>
+    <string name="f_cone_area">Área total do cone</string>
+    <string name="f_cone_frustum">Volume do tronco de cone</string>
+    <string name="f_pyramid_frustum">Volume do tronco de pirâmide</string>
+    <string name="f_cap_volume">Volume de uma calota esférica (raio r, altura h)</string>
+    <string name="f_torus_volume">Volume do toro (raio maior R, raio do tubo r)</string>
+    <string name="f_torus_area">Área da superfície do toro</string>
+    <string name="f_ellipsoid_volume">Volume do elipsoide</string>
+    <string name="f_tetra_volume">Volume do tetraedro regular</string>
+    <string name="f_tetra_area">Área do tetraedro regular</string>
+    <string name="f_octa_volume">Volume do octaedro regular</string>
+    <string name="f_octa_area">Área do octaedro regular</string>
+    <string name="f_double_sin">Ângulo duplo: sin 2α = 2 sin α cos α</string>
+    <string name="f_double_cos">Ângulo duplo: cos 2α = cos² α − sin² α</string>
+    <string name="f_double_tan">Ângulo duplo: tan 2α = 2 tan α / (1 − tan² α)</string>
+    <string name="f_half_sin">Ângulo metade: sin(α/2) = √((1 − cos α)/2)</string>
+    <string name="f_angle_sum_sin">Soma de ângulos: sin(α + β)</string>
+    <string name="f_angle_sum_cos">Soma de ângulos: cos(α + β)</string>
+    <string name="f_sum_to_product">Soma em produto: sin α + sin β = 2 sin((α+β)/2) cos((α−β)/2)</string>
+    <string name="f_rad_to_deg">Radianos ↔ graus: graus = radianos · 180/π</string>
+    <string name="f_distance3d">Distância entre dois pontos no espaço</string>
+    <string name="f_midpoint">Ponto médio de um segmento (uma coordenada)</string>
+    <string name="f_point_line_distance">Distância de um ponto à reta ax + by + c = 0</string>
+    <string name="f_dot2d">Produto escalar de vetores 2D</string>
+    <string name="f_angle2d">Ângulo entre dois vetores 2D</string>
+    <string name="f_arith_term">Progressão aritmética: n-ésimo termo</string>
+    <string name="f_arith_sum">Progressão aritmética: soma de n termos</string>
+    <string name="f_geo_term">Progressão geométrica: n-ésimo termo</string>
+    <string name="f_geo_sum">Progressão geométrica: soma de n termos (q ≠ 1)</string>
+    <string name="f_geo_inf">Série geométrica infinita (apenas se ∣q∣ &lt; 1)</string>
+    <string name="f_sum_naturals">Soma dos n primeiros números naturais</string>
+    <string name="f_sum_squares">Soma dos quadrados dos n primeiros números</string>
+    <string name="f_cond_prob">Probabilidade condicional P(A∣B) = P(A∩B) / P(B)</string>
+    <string name="f_bayes">Teorema de Bayes P(A∣B) = P(B∣A)·P(A) / P(B)</string>
+    <string name="f_z_score">Escore z (valor padronizado)</string>
+    <string name="f_std_error">Erro padrão da média SE = σ/√n</string>
+    <string name="f_binom_mean">Distribuição binomial: média np</string>
+    <string name="f_binom_var">Distribuição binomial: variância np(1 − p)</string>
+    <string name="f_normal_pdf">Densidade da distribuição normal</string>
+    <string name="f_exp_growth">Crescimento exponencial y = y₀(1 + r)ᵗ</string>
+    <string name="f_exp_decay">Decaimento exponencial y = y₀(1 − r)ᵗ</string>
+    <string name="f_doubling_time">Tempo de duplicação com taxa de crescimento r por período</string>
+    <string name="f_loan_payment">Prestação do empréstimo por período (anuidade)</string>
     <string name="sim_incline_lab">Laboratório de plano inclinado: energia e atrito</string>
     <string name="sim_collisions">Colisões (1D e 2D)</string>
     <string name="sim_heat">Transferência de calor e equilíbrio térmico</string>

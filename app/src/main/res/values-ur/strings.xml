@@ -400,6 +400,76 @@
     <string name="f_simple_interest">سادہ سود</string>
     <string name="f_compound_interest">مرکب سود</string>
     <string name="f_continuous_growth">مسلسل نمو</string>
+    <string name="topic_ALGEBRA">الجبرا</string>
+    <string name="topic_SEQUENCES">ترتیبیں اور سلسلے</string>
+    <string name="topic_PROBABILITY">احتمال اور شماریات</string>
+    <string name="f_discriminant">ax² + bx + c کا امتیازی</string>
+    <string name="f_quad_vertex_x">قطع مکافی کا راس x = −b/(2a)</string>
+    <string name="f_quad_vertex_y">قطع مکافی کا راس y = c − b²/(4a)</string>
+    <string name="f_vieta_sum">وییٹا: جڑوں کا مجموعہ</string>
+    <string name="f_vieta_product">وییٹا: جڑوں کا حاصلِ ضرب</string>
+    <string name="f_diff_squares">مربعوں کا فرق a² − b² = (a − b)(a + b)</string>
+    <string name="f_binom_square">مجموعے کا مربع (a + b)² = a² + 2ab + b²</string>
+    <string name="f_binom_cube">مجموعے کا مکعب (a + b)³ = a³ + 3a²b + 3ab² + b³</string>
+    <string name="f_sum_cubes">مکعبوں کا مجموعہ a³ + b³ = (a + b)(a² − ab + b²)</string>
+    <string name="f_diff_cubes">مکعبوں کا فرق a³ − b³ = (a − b)(a² + ab + b²)</string>
+    <string name="f_log_base">لوگارتھم کی بنیاد کی تبدیلی log_b(x) = ln x / ln b</string>
+    <string name="f_mean_arith">دو اعداد کا اوسط (حسابی)</string>
+    <string name="f_mean_geo">دو اعداد کا ہندسی اوسط</string>
+    <string name="f_mean_harm">دو اعداد کا ہارمونک اوسط</string>
+    <string name="f_heron">ہیرون کا کلیہ (تین اضلاع سے مثلث کا رقبہ)</string>
+    <string name="f_equilateral_area">مساوی الاضلاع مثلث کا رقبہ</string>
+    <string name="f_equilateral_height">مساوی الاضلاع مثلث کی اونچائی</string>
+    <string name="f_rhombus_area">معین کا رقبہ (اقطار سے)</string>
+    <string name="f_parallelogram_area">متوازی الاضلاع کا رقبہ</string>
+    <string name="f_regular_polygon_area">باقاعدہ کثیر الاضلاع کا رقبہ (n اضلاع، لمبائی s)</string>
+    <string name="f_polygon_interior_angle">باقاعدہ n-اضلاعی کثیر الاضلاع کا اندرونی زاویہ</string>
+    <string name="f_ellipse_perimeter">بیضے کا محیط (رامانجن کا تخمینہ)</string>
+    <string name="f_annulus_area">چھلّے (حلقے) کا رقبہ</string>
+    <string name="f_triangle_inradius">مثلث کے اندرونی دائرے کا رداس</string>
+    <string name="f_triangle_circumradius">مثلث کے بیرونی دائرے کا رداس</string>
+    <string name="f_cone_area">مخروط کا کل سطحی رقبہ</string>
+    <string name="f_cone_frustum">کٹے ہوئے مخروط کا حجم</string>
+    <string name="f_pyramid_frustum">کٹے ہوئے اہرام کا حجم</string>
+    <string name="f_cap_volume">کرے کی ٹوپی کا حجم (کرے کا رداس r، اونچائی h)</string>
+    <string name="f_torus_volume">ٹورس کا حجم (بڑا رداس R، نلکی کا رداس r)</string>
+    <string name="f_torus_area">ٹورس کا سطحی رقبہ</string>
+    <string name="f_ellipsoid_volume">بیضوی (ایلپسائیڈ) کا حجم</string>
+    <string name="f_tetra_volume">باقاعدہ چوکور (ٹیٹراہیڈرن) کا حجم</string>
+    <string name="f_tetra_area">باقاعدہ ٹیٹراہیڈرن کا سطحی رقبہ</string>
+    <string name="f_octa_volume">باقاعدہ آکٹاہیڈرن کا حجم</string>
+    <string name="f_octa_area">باقاعدہ آکٹاہیڈرن کا سطحی رقبہ</string>
+    <string name="f_double_sin">دوہرا زاویہ: sin 2α = 2 sin α cos α</string>
+    <string name="f_double_cos">دوہرا زاویہ: cos 2α = cos² α − sin² α</string>
+    <string name="f_double_tan">دوہرا زاویہ: tan 2α = 2 tan α / (1 − tan² α)</string>
+    <string name="f_half_sin">آدھا زاویہ: sin(α/2) = √((1 − cos α)/2)</string>
+    <string name="f_angle_sum_sin">زاویوں کا جمع: sin(α + β)</string>
+    <string name="f_angle_sum_cos">زاویوں کا جمع: cos(α + β)</string>
+    <string name="f_sum_to_product">مجموعے سے حاصلِ ضرب: sin α + sin β = 2 sin((α+β)/2) cos((α−β)/2)</string>
+    <string name="f_rad_to_deg">ریڈین ↔ ڈگری: ڈگری = ریڈین · 180/π</string>
+    <string name="f_distance3d">تین ابعاد میں دو نقاط کے درمیان فاصلہ</string>
+    <string name="f_midpoint">قطعہ خط کا وسطی نقطہ (ایک محدد)</string>
+    <string name="f_point_line_distance">نقطے سے خط ax + by + c = 0 تک فاصلہ</string>
+    <string name="f_dot2d">دو ابعادی سمتیات کا ضرب نقطہ</string>
+    <string name="f_angle2d">دو دو ابعادی سمتیات کے درمیان زاویہ</string>
+    <string name="f_arith_term">حسابی ترتیب: n واں رکن</string>
+    <string name="f_arith_sum">حسابی ترتیب: n ارکان کا مجموعہ</string>
+    <string name="f_geo_term">ہندسی ترتیب: n واں رکن</string>
+    <string name="f_geo_sum">ہندسی ترتیب: n ارکان کا مجموعہ (q ≠ 1)</string>
+    <string name="f_geo_inf">لامحدود ہندسی سلسلہ (صرف ∣q∣ &lt; 1 کے لیے)</string>
+    <string name="f_sum_naturals">پہلے n قدرتی اعداد کا مجموعہ</string>
+    <string name="f_sum_squares">پہلے n اعداد کے مربعوں کا مجموعہ</string>
+    <string name="f_cond_prob">مشروط احتمال P(A∣B) = P(A∩B) / P(B)</string>
+    <string name="f_bayes">بیز کا مسئلہ P(A∣B) = P(B∣A)·P(A) / P(B)</string>
+    <string name="f_z_score">z-اسکور (معیاری قدر)</string>
+    <string name="f_std_error">اوسط کی معیاری غلطی SE = σ/√n</string>
+    <string name="f_binom_mean">دو رقمی تقسیم: اوسط np</string>
+    <string name="f_binom_var">دو رقمی تقسیم: تغیر np(1 − p)</string>
+    <string name="f_normal_pdf">عمومی (نارمل) تقسیم کی کثافت</string>
+    <string name="f_exp_growth">قوت نمائی اضافہ y = y₀(1 + r)ᵗ</string>
+    <string name="f_exp_decay">قوت نمائی کمی y = y₀(1 − r)ᵗ</string>
+    <string name="f_doubling_time">شرحِ نمو r فی مدت پر دگنا ہونے کا وقت</string>
+    <string name="f_loan_payment">فی مدت قرض کی قسط (اینیوٹی)</string>
     <string name="sim_incline_lab">ڈھلوان سطح لیب: توانائی اور رگڑ</string>
     <string name="sim_collisions">تصادم (1D اور 2D)</string>
     <string name="sim_heat">حرارت کی منتقلی اور حرارتی توازن</string>

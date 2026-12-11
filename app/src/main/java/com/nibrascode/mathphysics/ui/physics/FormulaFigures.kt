@@ -25,7 +25,7 @@ object FormulaFigures {
         "ohm", "elec_power", "elec_power_r", "elec_power_v", "series2", "series3", "parallel2", "parallel3", "snell", "critical_angle",
         "wave_speed", "wave_period", "string_harmonic", "centripetal_acc", "centripetal_force", "angular_speed", "period_circular",
         "gravity_law", "orbital_speed", "escape_speed", "kepler3", "sphere_volume", "sphere_area", "cylinder_volume", "cylinder_area",
-        "cone_volume", "cube_volume", "box_volume", "box_diagonal", "pyramid_volume", "free_fall_h", "free_fall_v", "newton2", "weight", "incline_accel", "friction_flat",
+        "cone_volume", "cone_area", "cone_frustum", "torus_volume", "torus_area", "ellipsoid_volume", "cap_volume", "cube_volume", "box_volume", "box_diagonal", "pyramid_volume", "free_fall_h", "free_fall_v", "newton2", "weight", "incline_accel", "friction_flat",
     )
     /** Figures that also have a 3D scene; they show a 2D/3D switch and open in 3D. */
     private val ids3d = setOf(
@@ -80,6 +80,18 @@ object FormulaFigures {
             "sphere_volume", "sphere_area" -> SolidFig { s -> Meshes.parametric(64, 32, 0.0, 2 * PI, 0.0, PI) { a, b -> V3(sin(b) * cos(a), sin(b) * sin(a), cos(b)) * (g("r", 1.0) * s) } to g("r", 1.0) }
             "cylinder_volume", "cylinder_area" -> SolidFig { s -> Meshes.frustum(g("r", 1.0) * s, g("r", 1.0) * s, g("h", 2.0) * s, 64) to max(g("r", 1.0), g("h", 2.0) / 2) }
             "cone_volume" -> SolidFig { s -> Meshes.frustum(g("r", 1.0) * s, 0.0, g("h", 2.0) * s, 64) to max(g("r", 1.0), g("h", 2.0) / 2) }
+            "cone_area" -> SolidFig { s -> Meshes.frustum(g("r", 1.0) * s, 0.0, g("h", 2.0) * s, 64) to max(g("r", 1.0), g("h", 2.0) / 2) }
+            "cone_frustum" -> SolidFig { s -> Meshes.frustum(g("R", 1.5) * s, g("r", 0.8) * s, g("h", 2.0) * s, 64) to max(max(g("R", 1.5), g("r", 0.8)), g("h", 2.0) / 2) }
+            "torus_volume", "torus_area" -> SolidFig { s ->
+                val bigR = g("R", 2.0); val smallR = g("r", 0.6)
+                Meshes.parametric(64, 32, 0.0, 2 * PI, 0.0, 2 * PI) { a, b -> V3((bigR + smallR * cos(b)) * cos(a), (bigR + smallR * cos(b)) * sin(a), smallR * sin(b)) * s } to (bigR + smallR)
+            }
+            "ellipsoid_volume" -> SolidFig { s -> Meshes.parametric(64, 32, 0.0, 2 * PI, 0.0, PI) { a, b -> V3(g("a", 1.5) * sin(b) * cos(a), g("b", 1.0) * sin(b) * sin(a), g("c", 0.7) * cos(b)) * s } to maxOf(g("a", 1.5), g("b", 1.0), g("c", 0.7)) }
+            "cap_volume" -> SolidFig { s ->
+                val rr = g("r", 1.0); val hh = g("h", 0.5).coerceIn(1e-6, 2 * rr)
+                val lim = acos(((rr - hh) / rr).coerceIn(-1.0, 1.0))
+                Meshes.parametric(64, 24, 0.0, 2 * PI, 0.0, lim) { a, b -> V3(rr * sin(b) * cos(a), rr * sin(b) * sin(a), rr * cos(b) - (rr - hh)) * s } to rr
+            }
             "cube_volume" -> SolidFig(true) { s -> Meshes.box(g("a", 1.0) * s, g("a", 1.0) * s, g("a", 1.0) * s) to g("a", 1.0) / 2 }
             "box_volume", "box_diagonal" -> SolidFig(true) { s -> Meshes.box(g("a", 1.0) * s, g("b", 1.0) * s, g("c", 1.0) * s) to maxOf(g("a", 1.0), g("b", 1.0), g("c", 1.0)) / 2 }
             "pyramid_volume" -> SolidFig(true) { s -> val a = sqrt(g("A_b", 1.0).coerceAtLeast(0.0)); Meshes.pyramid(a * s, a * s, g("h", 1.0) * s) to max(a, g("h", 1.0)) / 2 }

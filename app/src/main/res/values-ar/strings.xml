@@ -400,6 +400,76 @@
     <string name="f_simple_interest">الفائدة البسيطة</string>
     <string name="f_compound_interest">الفائدة المركبة</string>
     <string name="f_continuous_growth">النمو المستمر</string>
+    <string name="topic_ALGEBRA">الجبر</string>
+    <string name="topic_SEQUENCES">المتتاليات والمتسلسلات</string>
+    <string name="topic_PROBABILITY">الاحتمال والإحصاء</string>
+    <string name="f_discriminant">المميِّز للمعادلة ax² + bx + c</string>
+    <string name="f_quad_vertex_x">رأس القطع المكافئ x = −b/(2a)</string>
+    <string name="f_quad_vertex_y">رأس القطع المكافئ y = c − b²/(4a)</string>
+    <string name="f_vieta_sum">فييت: مجموع الجذرين</string>
+    <string name="f_vieta_product">فييت: جداء الجذرين</string>
+    <string name="f_diff_squares">فرق مربعين a² − b² = (a − b)(a + b)</string>
+    <string name="f_binom_square">مربع المجموع (a + b)² = a² + 2ab + b²</string>
+    <string name="f_binom_cube">مكعب المجموع (a + b)³ = a³ + 3a²b + 3ab² + b³</string>
+    <string name="f_sum_cubes">مجموع مكعبين a³ + b³ = (a + b)(a² − ab + b²)</string>
+    <string name="f_diff_cubes">فرق مكعبين a³ − b³ = (a − b)(a² + ab + b²)</string>
+    <string name="f_log_base">تغيير أساس اللوغاريتم log_b(x) = ln x / ln b</string>
+    <string name="f_mean_arith">الوسط الحسابي لعددين</string>
+    <string name="f_mean_geo">الوسط الهندسي لعددين</string>
+    <string name="f_mean_harm">الوسط التوافقي لعددين</string>
+    <string name="f_heron">صيغة هيرون (مساحة المثلث من أضلاعه)</string>
+    <string name="f_equilateral_area">مساحة المثلث المتساوي الأضلاع</string>
+    <string name="f_equilateral_height">ارتفاع المثلث المتساوي الأضلاع</string>
+    <string name="f_rhombus_area">مساحة المعين (من القطرين)</string>
+    <string name="f_parallelogram_area">مساحة متوازي الأضلاع</string>
+    <string name="f_regular_polygon_area">مساحة مضلع منتظم (n ضلعًا طول كل منها s)</string>
+    <string name="f_polygon_interior_angle">الزاوية الداخلية لمضلع منتظم ذي n ضلعًا</string>
+    <string name="f_ellipse_perimeter">محيط القطع الناقص (تقريب رامانوجان)</string>
+    <string name="f_annulus_area">مساحة الحلقة</string>
+    <string name="f_triangle_inradius">نصف قطر الدائرة المحاطة بالمثلث</string>
+    <string name="f_triangle_circumradius">نصف قطر الدائرة المارة برؤوس المثلث</string>
+    <string name="f_cone_area">المساحة الكلية للمخروط</string>
+    <string name="f_cone_frustum">حجم المخروط الناقص</string>
+    <string name="f_pyramid_frustum">حجم الهرم الناقص</string>
+    <string name="f_cap_volume">حجم القبة الكروية (نصف قطر الكرة r، ارتفاع القبة h)</string>
+    <string name="f_torus_volume">حجم الطور (نصف القطر الكبير R، نصف قطر الأنبوب r)</string>
+    <string name="f_torus_area">مساحة سطح الطور</string>
+    <string name="f_ellipsoid_volume">حجم المجسم الناقص</string>
+    <string name="f_tetra_volume">حجم رباعي الأوجه المنتظم</string>
+    <string name="f_tetra_area">مساحة سطح رباعي الأوجه المنتظم</string>
+    <string name="f_octa_volume">حجم ثماني الأوجه المنتظم</string>
+    <string name="f_octa_area">مساحة سطح ثماني الأوجه المنتظم</string>
+    <string name="f_double_sin">ضعف الزاوية: sin 2α = 2 sin α cos α</string>
+    <string name="f_double_cos">ضعف الزاوية: cos 2α = cos² α − sin² α</string>
+    <string name="f_double_tan">ضعف الزاوية: tan 2α = 2 tan α / (1 − tan² α)</string>
+    <string name="f_half_sin">نصف الزاوية: sin(α/2) = √((1 − cos α)/2)</string>
+    <string name="f_angle_sum_sin">جمع الزاويتين: sin(α + β)</string>
+    <string name="f_angle_sum_cos">جمع الزاويتين: cos(α + β)</string>
+    <string name="f_sum_to_product">من مجموع إلى جداء: sin α + sin β = 2 sin((α+β)/2) cos((α−β)/2)</string>
+    <string name="f_rad_to_deg">راديان ↔ درجات: الدرجات = راديان · 180/π</string>
+    <string name="f_distance3d">المسافة بين نقطتين في الفضاء</string>
+    <string name="f_midpoint">منتصف القطعة (إحداثي واحد)</string>
+    <string name="f_point_line_distance">المسافة من نقطة إلى المستقيم ax + by + c = 0</string>
+    <string name="f_dot2d">الجداء السلمي لمتجهين في المستوى</string>
+    <string name="f_angle2d">الزاوية بين متجهين في المستوى</string>
+    <string name="f_arith_term">المتتالية الحسابية: الحد النوني</string>
+    <string name="f_arith_sum">المتتالية الحسابية: مجموع n حدًا</string>
+    <string name="f_geo_term">المتتالية الهندسية: الحد النوني</string>
+    <string name="f_geo_sum">المتتالية الهندسية: مجموع n حدًا (q ≠ 1)</string>
+    <string name="f_geo_inf">مجموع متسلسلة هندسية لا نهائية (فقط عندما ∣q∣ &lt; 1)</string>
+    <string name="f_sum_naturals">مجموع أول n عددًا طبيعيًا</string>
+    <string name="f_sum_squares">مجموع مربعات أول n عددًا</string>
+    <string name="f_cond_prob">الاحتمال الشرطي P(A∣B) = P(A∩B) / P(B)</string>
+    <string name="f_bayes">مبرهنة بايز P(A∣B) = P(B∣A)·P(A) / P(B)</string>
+    <string name="f_z_score">الدرجة المعيارية z</string>
+    <string name="f_std_error">الخطأ المعياري للمتوسط SE = σ/√n</string>
+    <string name="f_binom_mean">التوزيع ذو الحدين: المتوسط np</string>
+    <string name="f_binom_var">التوزيع ذو الحدين: التباين np(1 − p)</string>
+    <string name="f_normal_pdf">كثافة التوزيع الطبيعي</string>
+    <string name="f_exp_growth">النمو الأسي y = y₀(1 + r)ᵗ</string>
+    <string name="f_exp_decay">الاضمحلال الأسي y = y₀(1 − r)ᵗ</string>
+    <string name="f_doubling_time">زمن المضاعفة عند معدل نمو r لكل فترة</string>
+    <string name="f_loan_payment">قسط القرض لكل فترة (دفعات متساوية)</string>
     <string name="sim_incline_lab">مختبر المستوى المائل: الطاقة والاحتكاك</string>
     <string name="sim_collisions">التصادمات (بُعد واحد وبُعدان)</string>
     <string name="sim_heat">انتقال الحرارة والاتزان الحراري</string>
